@@ -1,0 +1,7 @@
+# Loads fictional sample data into an empty database: ./mvnw spring-boot:run -Dspring-boot.run.profiles=demo
+# Loaded once into an empty database; see sample/DemoMode. With DEMO_RESET_CRON set, it is reset on every start too.
+app:
+  demo:
+    # Hosted public demos only: wipe and reload the sample data on this schedule (cron), so visitors' edits
+    # don't accumulate. Never enable this against a database holding real data.
+    reset-cron: ${DEMO_RESET_CRON:-}

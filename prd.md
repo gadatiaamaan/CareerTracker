@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD): Career Tracker
+# Product Requirements Document (PRD): CareerTracker
 
 ## 1. Problem
 
@@ -6,25 +6,24 @@ Job hunting across LinkedIn, Indeed, and company portals scatters information. O
 
 ## 2. Solution
 
-A personal web application that serves as the single source of truth for a job search. It stores each opportunity and its materials, tracks progress from saved to closed, and shows what needs attention next.
+A personal web application that serves as the single source of truth for a job search. It stores each opportunity and its materials, tracks progress from saved to closed, and shows what needs attention next. A profile of the user's experience, education, and skills lets it tailor a resume and cover letter to each posting, using only facts the user entered.
 
 ### Success criteria
 
 - A job can be saved in under a minute, with only a title and company required.
-- No `Wishlist` job passes its deadline without having appeared on the dashboard first.
+- No `Wishlist` job passes its deadline without first appearing on the dashboard.
 - The job description and cover letter for any application can be found within a few clicks, even after the original listing is gone.
+- A tailored, printable resume for a saved job takes under a minute once the profile is filled in, and never contains an employer, title, date, or skill the user did not enter.
+- A job applied to outside the app can be added by pasting the posting text, from any site.
 
 ## 3. Users & Scope
 
-- **Users:** The owner, plus one shared demo account. There is no sign-up page, no roles, and no sharing between accounts.
-- **Owner account:** Created at startup from environment variables if it does not exist. Changing those variables later does not change an existing account.
-- **Sign-in:** Email and password. Passwords are stored only as hashes. Signing in creates a server-side session stored in PostgreSQL with Spring Session JDBC, and the session ID changes at sign-in. Flyway creates the session tables; Spring Session does not create them itself. The session cookie is `HttpOnly`, `Secure`, and `SameSite`, and every state-changing request needs a CSRF token. A session expires after 7 days without use. Signing out ends only that session; the user's other sessions stay signed in.
-- **Sign-in throttling:** After 5 failed sign-ins for the same email and IP address within 15 minutes, every sign-in for that email from that IP returns 429 for the next 15 minutes, even with the correct password. Unknown emails are counted the same way, so the limit does not reveal which emails exist. On Render, the IP address is the visitor's real address as recorded by Render's proxy, never a forwarded-for value the visitor can set.
-- **Password changes:** There is no in-app password or email change in v1. The owner resets their password with a documented command that hashes the new password before saving it and ends all of the owner's sessions. The command refuses the demo account.
-- **Data isolation:** Companies and jobs belong to a user. Interviews, notes, and status changes belong to a user through their job. Every query is limited to the signed-in user, and a request for another user's record returns 404, exactly as if it did not exist.
-- **Demo account:** Holds fake data only. Visitors enter it with a "Try the demo" button on the sign-in page, without a password. Password sign-in is disabled for the demo account: it has no password, and signing in with its email fails the same way as an unknown email. Its email cannot be changed. The sign-in page says demo data is shared and reset daily, so visitors should not enter real information.
-- **Demo reset:** The first demo sign-in on a new UTC date resets the demo data before the session starts, so the reset works even if the hosted app was asleep. The reset runs in one transaction: if it fails, the demo data is left unchanged and the sign-in fails. If two visitors sign in at the same time, the reset runs only once and both see the reset data. Everyone signed in to the demo on the same day shares one copy and sees each other's changes. Demo data is never added by the main Flyway migrations, and a reset never touches other users' data.
-- **Not in v1:** Self sign-up, email password reset, AI features, URL autofill, scraping or auto-importing listings, CSV import, email or calendar integration, push or email reminders, file uploads, and a native mobile app.
+- **User:** A single person. There is no sign-up and no multi-user account system.
+- **Where it runs:** Locally, or hosted as a single Docker image (Section 5.9). When hosted, setting `APP_PASSWORD` requires one shared password to sign in. Without it, the app is open to anyone who can reach it, which is meant only for a local machine.
+- **Data:** Stored in PostgreSQL. Sample data is never loaded by the main migrations. A fictional job search can be loaded on request into an empty tracker, and removed again without touching the user's own data (Section 5.10).
+- **AI helpers (optional):** When `OPENAI_API_KEY` is set: autofill (job postings from a URL or pasted text, company details from a website, interview details from a pasted invitation), profile import from a PDF or pasted text, fit analysis, tailored resumes, and cover letter drafts. Without the key, the rest of the app works normally, including the LinkedIn data-export import, which uses no AI, and AI controls are disabled with an explanation.
+- **File uploads:** Only for profile import (a PDF up to 5 MB, or a LinkedIn export ZIP). Files are read in memory and never stored.
+- **Not in scope:** Multiple users, email or calendar integration, scraping LinkedIn, CSV import, and a mobile app. See Section 11.
 
 ## 4. Status Workflow
 
@@ -41,124 +40,148 @@ Rules:
 
 - The usual path is `Wishlist` → `Applied` → `Interview` → `Offer`, but any status can change to any other. Real searches skip steps, and mistakes need correcting.
 - New jobs default to `Wishlist`.
-- When a job is created in or changed to `Applied`, `Interview`, `Offer`, or `Rejected`, `applied_date` is set to the date of that status change (today by default) if it is empty.
+- When a job is created in, or changed to, `Applied`, `Interview`, `Offer`, or `Rejected`, an empty `applied_date` is set to today.
+- `Wishlist` jobs never have an `applied_date`. Changing back to `Wishlist` clears it.
+- Changing to `Withdrawn` never sets an `applied_date`.
 - `applied_date` cannot be in the future. `deadline` may be earlier than `applied_date`, with no warning, since late applications happen.
-- `applied_date` can be edited in any status except `Wishlist`, where it is always empty. It can be cleared in any status except `Applied`, where it is required. Clearing it on an `Interview`, `Offer`, or `Rejected` job is intentional: it means the user never formally applied, so the job does not count in Applications Submitted.
-- Changing to `Withdrawn` never sets or clears `applied_date`.
-- Changing back to `Wishlist` clears `applied_date`.
-- Every status change is recorded in `STATUS_CHANGES`, including the initial status. A job's `applied_status` always equals its latest entry.
-- The date of a status change defaults to now and can be edited, so existing jobs can be entered by hand with their real dates. It cannot be in the future, before the previous entry, or after the next entry. Editing it later does not change `applied_date`.
-- Deleting the latest entry returns the job to the previous entry's status and applies the `applied_date` rules above, using the previous entry's date. This does not record a new change.
-- Deleting an earlier entry does not affect the current status. A job's only entry cannot be deleted.
-- Logging an interview for a `Wishlist` or `Applied` job prompts the user to move it to `Interview`. It does not change the status silently.
+- An `Applied` job must have an `applied_date`. On `Interview`, `Offer`, `Rejected`, and `Withdrawn` jobs it can be cleared deliberately.
+- Every status change, including the status a job is created with, is recorded in its history with a timestamp.
+- Moving a job to `Applied` plans a follow-up 7 days later if none is set. Moving it to `Wishlist`, `Rejected`, or `Withdrawn` clears the follow-up.
 
 ## 5. Core Features
 
-### 5.1 Dashboard (Home)
+### 5.1 Dashboard
 
-**Summary cards**
-
-| Card | Definition |
-| --- | --- |
-| Applications Submitted | Jobs with an `applied_date`, whatever their current status |
-| Active Interviews | Jobs currently in `Interview` |
-| Offers Received | Jobs that have ever reached `Offer`, based on `STATUS_CHANGES` |
-| Rejections | Jobs currently in `Rejected` |
-| Urgent Deadlines | `Wishlist` jobs with a deadline from today through 3 days from now, inclusive |
-
-**Needs attention**
-
-- **Urgent:** The same jobs counted by the Urgent Deadlines card, soonest first.
-- **Overdue:** `Wishlist` jobs whose deadline has passed, shown as a separate group so they can be applied to late or withdrawn.
+- **Status cards:** One card per status, counting active (non-archived) jobs.
+- **Upcoming deadlines:** `Wishlist` jobs with a deadline from today through 3 days from now, inclusive, soonest first.
+- **Overdue:** `Wishlist` jobs whose deadline has passed, shown as a separate group so they can be applied to late or marked `Withdrawn`.
 - **Upcoming interviews:** Interviews dated from today through 7 days from now, inclusive, soonest first.
+- **Follow-ups due:** Active jobs whose follow-up date is today or earlier, most overdue first. Hidden when there are none.
+- **Search progress:** Applications this week (weeks start Monday) against the weekly goal from the profile; total applications (archived included); interview rate (jobs that ever reached `Interview` or `Offer`, divided by jobs with an `applied_date`); and offers received.
+- **Paste a posting:** Opens AI autofill for a new application from a job link or the posting's text (when configured).
 
 Each row links to its job. Empty groups show a short message rather than a blank space.
 
 ### 5.2 Job Directory (All Jobs)
 
-- **List:** Shows job title, company, status, deadline, and applied date.
+- **List:** Job title, company, status, applied date, deadline, source, salary, and entry date.
 - **Pagination:** 10 jobs per page.
-- **Default sort:**
-  1. `Wishlist` jobs with a deadline, soonest first. Overdue jobs appear at the top.
-  2. All other jobs, most recently updated first.
-- **Search:** Filters as the user types. Case-insensitive partial match on `job_title` and `company_name` only.
-- **Status filter:** Select one or more statuses. Combines with search.
-- Changing the search or filter returns to page 1. Search, filter, and page are kept in the URL, so the browser's back button restores the list.
+- **Default sort:** Deadline, soonest first. Can be sorted by deadline or entry date, ascending or descending.
+- **Search:** Case-insensitive partial match on job title and company name only.
+- **Filters:** By status and by company. Changing the search or a filter returns to page 1.
+- **Archive:** Jobs can be archived to hide them from the directory, status counts, and the dashboard, and restored later from the Archived tab.
+- **CSV export:** All applications, or those applied to this week, last week, or in the last 30 days. Each row has the employer, position, dates, status, source, URL, salary, and interview rounds, so a weekly export can serve as an unemployment work-search log. Values that a spreadsheet would treat as formulas are neutralized.
 
 ### 5.3 Job Detail & Management
 
-- **Create, view, edit, and delete jobs.** Only `job_title` and company are required.
-- **Company selection:** Pick an existing company or type a new name to create one without leaving the job form. An existing job can be moved to a different company.
-- **Duplicate warning:** Warn if another of the user's jobs has the same `job_url`, but allow saving. The comparison ignores the host's letter case, the fragment (`#…`), trailing slashes, and known tracking parameters (`utm_*`, `trk`, `trackingId`, `refId`, `gclid`, `fbclid`). All other parameters are kept, because some sites put the job ID there. The URL is saved as entered, and the comparison is done in code, with no extra column.
+- **Create, view, edit, and delete jobs.** Only the job title and company are required.
+- **Company selection:** Pick an existing company or create one without leaving the job form.
+- **Duplicate warning:** Warn if another job has the same `job_url`, but allow saving. The comparison ignores the host's letter case, the fragment (`#…`), trailing slashes, and known tracking parameters (`utm_*`, `trk`, `trackingId`, `refId`, `gclid`, `fbclid`). All other parameters are kept, because some sites put the job ID there. The URL is saved exactly as entered.
+- **Job URL:** Must start with `http://` or `https://`.
 - **Quick status change:** Available from the detail page without opening the edit form.
 - **Interviews:** Add, edit, and delete interview rounds, listed by date.
-- **Activity log:** Notes and status changes in one timeline, newest first. Notes can be added, edited, and deleted. Status changes can be re-dated and deleted within the rules in Section 4.
+- **Notes:** A running log of timestamped notes, newest first. Notes can be edited (marked "edited") and deleted.
+- **Follow-up:** A date to check in on the application, with quick "in 3 days" and "in 1 week" options and a "done" action that clears it.
+- **Activity:** The status history, oldest first. For a `Rejected` or `Withdrawn` job, the pipeline marks the stages the job reached before it closed.
+- **Autofill from pasted text:** The New Application form can be filled from the posting text, for sites that block automated access.
+- **Autofill on edit:** The Edit Job form can be filled from the posting link or text, but only fields that are still empty are filled; nothing the user entered is overwritten.
+- **Interview autofill:** The New Interview form can be filled from a pasted invitation: round name, date (relative dates such as "next Thursday" are resolved against today), and notes (time, format, link, interviewers). When no job is chosen yet, the tracked job is picked by company and title if exactly one matches. A date that can't be read is left empty rather than guessed.
 
 ### 5.4 Companies
 
-- View and edit a company's details and see all jobs tracked there.
-- Renaming a company to a name the user already has, ignoring case and surrounding spaces, is blocked with an error. There is no merge: move the jobs to the other company, then delete the empty one.
-- A company can be deleted only when it has no jobs.
+- Create, view, edit, and delete companies, and open a filtered list of a company's jobs.
+- Company names are unique, ignoring case and surrounding spaces. Adding or renaming to an existing name is blocked with an error.
+- A company can be deleted only when it has no jobs, active or archived.
+- **Website autofill:** The Add Company dialog can read a company's website and fill the name (if empty) and a 2–4 sentence summary of facts stated on the page. It opens with the name already filled in when started from an unmatched company in New Application.
 
 ### 5.5 Deletion
 
 - All deletions ask for confirmation and are permanent.
-- Deleting a job also deletes its interviews, notes, and status changes. The confirmation says so.
-- When deleting a job's latest status change, the confirmation names the status the job will return to.
+- Deleting a job also deletes its interviews, notes, and status history.
+
+### 5.6 Profile
+
+The profile is the only source of facts for tailored resumes and cover letters.
+
+- **Contact details:** Name, headline, email, phone, location, LinkedIn, GitHub, website, and summary. Contact details appear on resumes but are never sent to the AI.
+- **Skills:** A list with duplicates removed, ignoring case.
+- **Entries:** Experience, projects, education, certifications, and volunteering, each with a title, organization, location, month-precision dates or "current", a description (one bullet per line), and a link. Entries can be added, edited, deleted, and reordered within their section. An end date cannot precede the start date.
+- **Weekly goal:** Applications per week (0–100), shown on the dashboard.
+- **Profile strength:** A checklist of what tailoring needs (name and headline, contact, summary, at least 5 skills, experience with accomplishments, education or certifications).
+
+### 5.7 Profile Import
+
+Importing always shows a preview first. The user can uncheck contact details, skills, or individual entries before applying.
+
+- **Resume or LinkedIn PDF** (AI): Text is extracted from the PDF (LinkedIn's "Save to PDF" works). Encrypted, image-only, oversized (over 5 MB or 20 pages), and non-PDF files are rejected with an explanation.
+- **LinkedIn data export ZIP** (no AI): The CSV files from LinkedIn's "Get a copy of your data" export are read directly. Missing files produce warnings; a ZIP with no LinkedIn data is rejected.
+- **Pasted text** (AI).
+- **Merging:** Existing contact details are kept unless the user chooses to overwrite them. Skills are added without duplicates. An entry with the same section, title, organization, and start month as an existing one is skipped. Each section is then sorted newest first.
+- LinkedIn has no public API for profile data, and scraping it breaks its terms, so these are the supported routes.
+
+### 5.8 AI Tailoring
+
+All tailoring works from the job's saved description and the profile. The AI may reword, reorder, and emphasize real experience, but never invent or inflate it.
+
+- **Fit analysis:** A 0–100 match score, a one-line verdict, matched and missing skills, strengths, gaps, and suggestions. It is saved on the job, and the score is shown in lists.
+- **Tailored resume:** The AI chooses and orders skills and rewrites bullets; the server assembles the resume from real profile entries. Experience, education, and certifications are always included, projects and volunteering only when relevant, and skills only if they are in the profile. The resume can be edited, copied, and printed or saved as PDF from a letter-sized print page.
+- **Cover letter:** Drafted from the posting and the profile (3–4 paragraphs, no salutation or signature) and saved on the job. Regenerating asks for confirmation first. A draft can also be generated on the New Application form before the job is saved.
+
+### 5.9 Hosting
+
+- One Docker image serves the API and the built frontend from the same origin, so no CORS setup is needed in production. The image runs as a non-root user and has a health check (`/api/health`).
+- **Sign-in:** With `APP_PASSWORD` set, every API route except sign-in and the health check requires a session. Sessions use an HTTP-only, `SameSite=Lax` cookie (also `Secure` when `SESSION_COOKIE_SECURE=true`), and the session ID changes on sign-in. After 5 failed attempts from one address within 15 minutes, sign-in is refused with 429. A successful sign-in clears the count.
+- **Job-link autofill** refuses private, loopback, and link-local addresses (including redirects to them), so a hosted server cannot be used to reach internal services.
+- **Demo:** With the `demo` profile, the sample data (Section 5.10) is loaded on first start into an empty database, and not again once the user has removed it. `DEMO_RESET_CRON` makes a public demo: the data is reset to the sample on every start and on that schedule, and the app tells visitors it is a shared demo.
+- **Hosting platforms:** A `DATABASE_URL` in the `postgres://user:password@host:port/database` form is accepted when `DB_URL` is not set. A Render Blueprint (`render.yaml`) describes a private deployment.
+
+### 5.10 Sample Data and Your Data
+
+- **Sample data:** A complete, fictional job search (all names, companies, URLs, and phone numbers are made up) that gives every feature something to show: every status, upcoming and overdue deadlines, follow-ups due, interviews today and this week, fit analyses, tailored resumes, cover letters, notes (one edited), archived jobs, a duplicate posting, a company without jobs, and a fully filled-in profile. Dates are relative to today.
+- **Load:** From the empty Dashboard or Settings. Only allowed when the tracker is empty (no jobs, companies, profile entries, or profile details), so sample and real data are never mixed.
+- **Remove sample data:** Deletes only sample rows, with their interviews, notes, and history. Kept: everything the user created, a sample company the user added a job to, and the sample profile once the user has edited it.
+- **Delete all data:** Deletes every job, company, interview, note, status change, and the profile, after the user types `DELETE`.
+- **Sample files:** A job posting, an interview invitation, a resume (PDF and text), and a LinkedIn data export, for trying autofill and import. Importing the sample files over the sample profile shows both new and skipped entries.
+- **Settings page:** Data counts, load or remove sample data, sample-file downloads, whether AI is on (and how to turn it on), and delete all data.
 
 ## 6. Data Model
 
 ```text
-USERS 1 ──┬── * COMPANIES 1 ──── * JOBS 1 ──┬── * INTERVIEWS
-          │                          │       ├── * NOTES
-          └──────────────────────── *┘       └── * STATUS_CHANGES
+COMPANY 1 ──── * JOBS 1 ──┬── * INTERVIEWS
+                          ├── * NOTES
+                          └── * STATUS_CHANGES
+
+PROFILE (single row)        PROFILE_ENTRIES
 ```
 
-A job and its company must have the same owner. The database enforces this, not just the application: a job references its company by both company ID and owner.
-
-Sessions are stored in Spring Session JDBC's own tables, which Flyway creates. They are not described here.
-
-### `USERS`
+### `COMPANY`
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `id` | Primary key | Yes | |
-| `email` | String | Yes | Unique, ignoring case and surrounding spaces |
-| `password_hash` | String | No | Required for every account except the demo account, which has none. Never the plain password |
-| `is_demo` | Boolean | Yes | True only for the demo account, which signs in only through "Try the demo". Its email cannot be changed |
-| `demo_reset_on` | Date | No | UTC date of the last demo reset. Used only by the demo account |
-| `created_at` | Timestamp | Yes | Set automatically |
-| `updated_at` | Timestamp | Yes | Set automatically |
-
-### `COMPANIES`
-
-| Field | Type | Required | Notes |
-| --- | --- | --- | --- |
-| `id` | Primary key | Yes | |
-| `user_id` | Foreign key → `USERS.id` | Yes | Owner |
-| `company_name` | String | Yes | Unique per user, ignoring case and surrounding spaces |
-| `about` | Text | No | Mission, tech stack, general notes |
-| `created_at` | Timestamp | Yes | Set automatically |
-| `updated_at` | Timestamp | Yes | Set automatically |
+| `company_name` | String (255) | Yes | Unique, ignoring case and surrounding spaces |
+| `about` | Text | No | Mission, tech stack, contacts, general notes |
 
 ### `JOBS`
 
 | Field | Type | Required | Notes |
 | --- | --- | --- | --- |
 | `id` | Primary key | Yes | |
-| `user_id` | Foreign key → `USERS.id` | Yes | Owner. Must match the company's owner, enforced by a database foreign key on (`company_id`, `user_id`) to the company's ID and owner |
-| `company_id` | Foreign key → `COMPANIES.id` | Yes | Blocks deletion of the company |
-| `job_title` | String | Yes | |
-| `job_description` | Text | No | Saved snapshot of the listing |
-| `cover_letter` | Text | No | Plain text copy of the submitted letter |
-| `applied_status` | Enum | Yes | Values in Section 4. Defaults to `Wishlist`. Always matches the latest `STATUS_CHANGES` entry |
-| `applied_date` | Date | No | Cannot be in the future. Follows the rules in Section 4 |
+| `company_id` | Foreign key → `COMPANY.id` | Yes | Blocks deletion of the company |
+| `job_title` | String (255) | Yes | |
+| `job_description` | Text | No | Saved snapshot of the listing (up to 20,000 characters) |
+| `cover_letter` | Text | No | Plain-text copy of the submitted letter (up to 10,000 characters) |
+| `applied_status` | Enum | Yes | Values in Section 4; enforced by the database. Defaults to `Wishlist` |
+| `applied_date` | Date | No | Follows the rules in Section 4 |
 | `deadline` | Date | No | Application deadline. May be earlier than `applied_date` |
-| `job_url` | String | No | Must start with `http://` or `https://` |
-| `job_source` | String | No | Suggest LinkedIn, Indeed, Company Site, and Referral; allow other values |
-| `salary_range` | String | No | Free text, since listings vary in format |
+| `job_url` | String (2048) | No | Must start with `http://` or `https://` |
+| `job_source` | String (100) | No | Suggested: LinkedIn, Indeed, Company site, Referral; other values allowed |
+| `salary_range` | String (100) | No | Free text, since listings vary in format |
+| `follow_up_date` | Date | No | When to check in; see Section 4 |
+| `tailored_resume` | Text | No | Resume tailored to this job (up to 20,000 characters) |
+| `fit_analysis` | JSON | No | Latest fit analysis (Section 5.8) |
+| `archived` | Boolean | Yes | Defaults to false |
 | `created_at` | Timestamp | Yes | Set automatically |
-| `updated_at` | Timestamp | Yes | Set automatically. Also updated when the job's status, interviews, or notes change |
 
 ### `INTERVIEWS`
 
@@ -166,11 +189,9 @@ Sessions are stored in Spring Session JDBC's own tables, which Flyway creates. T
 | --- | --- | --- | --- |
 | `id` | Primary key | Yes | |
 | `job_id` | Foreign key → `JOBS.id` | Yes | Deleted with the job |
-| `round_name` | String | Yes | Recruiter Screen, Technical, System Design, Final, etc. |
-| `interview_date` | DateTime | Yes | |
+| `round_name` | String (100) | Yes | Phone Screen, Technical, System Design, Final, etc. |
+| `interview_date` | Date | No | |
 | `notes` | Text | No | Questions asked, interviewer names, self-evaluation |
-| `created_at` | Timestamp | Yes | Set automatically |
-| `updated_at` | Timestamp | Yes | Set automatically |
 
 ### `NOTES`
 
@@ -178,9 +199,13 @@ Sessions are stored in Spring Session JDBC's own tables, which Flyway creates. T
 | --- | --- | --- | --- |
 | `id` | Primary key | Yes | |
 | `job_id` | Foreign key → `JOBS.id` | Yes | Deleted with the job |
-| `note` | Text | Yes | |
+| `note` | Text | Yes | Up to 5,000 characters |
 | `created_at` | Timestamp | Yes | Set automatically |
-| `updated_at` | Timestamp | Yes | Set automatically |
+| `updated_at` | Timestamp | No | Set when the note is edited |
+
+### Sample flag and `APP_SETTINGS`
+
+`COMPANY`, `JOBS`, `PROFILE`, and `PROFILE_ENTRIES` each have a required `sample` flag (default false) marking rows created by "Load sample data". `APP_SETTINGS` is a key-value table (`setting_key`, `setting_value`, `updated_at`); it records when sample data was first loaded, so the `demo` profile does not load it again after the user removed it. Deleting all data keeps it.
 
 ### `STATUS_CHANGES`
 
@@ -188,125 +213,165 @@ Sessions are stored in Spring Session JDBC's own tables, which Flyway creates. T
 | --- | --- | --- | --- |
 | `id` | Primary key | Yes | |
 | `job_id` | Foreign key → `JOBS.id` | Yes | Deleted with the job |
-| `to_status` | Enum | Yes | The previous status is read from the entry before it, not stored |
-| `changed_at` | Timestamp | Yes | Defaults to now. Editable within the limits in Section 4. Entries with the same time keep the order they were added |
+| `from_status` | Enum | No | Empty for the status a job was created with |
+| `to_status` | Enum | Yes | |
+| `changed_at` | Timestamp | Yes | Set automatically |
+
+### `PROFILE`
+
+A single row (enforced by the database).
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `full_name`, `headline`, `email`, `phone`, `location` | String | No | Never sent to the AI |
+| `linkedin_url`, `github_url`, `website_url` | String (2048) | No | Must start with `http://` or `https://` |
+| `summary` | Text | No | Up to 5,000 characters |
+| `skills` | List of strings | Yes | Defaults to empty |
+| `weekly_goal` | Integer | Yes | 0–100, defaults to 10 |
+
+### `PROFILE_ENTRIES`
+
+| Field | Type | Required | Notes |
+| --- | --- | --- | --- |
+| `id` | Primary key | Yes | |
+| `section` | Enum | Yes | `EXPERIENCE`, `PROJECT`, `EDUCATION`, `CERTIFICATION`, `VOLUNTEER` |
+| `title` | String (255) | Yes | Job title, project, degree, or certification |
+| `organization`, `location` | String (255) | No | |
+| `start_date`, `end_date` | Date | No | Month precision (stored as the 1st); end not before start |
+| `is_current` | Boolean | Yes | Clears `end_date` |
+| `description` | Text | No | One bullet per line |
+| `url` | String (2048) | No | |
+| `position` | Integer | Yes | Order within the section |
 
 ## 7. Non-Functional Requirements
 
-- **Security:** The hosted app is served only over HTTPS. Local development listens on `localhost`. The session cookie's `Secure` flag may be turned off only in the local development profile; every other profile keeps it on.
-- **Secrets:** Secrets, such as the database credentials and the owner's initial credentials, come only from environment variables. They are never committed or put in migrations.
-- **Backup:** The full database can be backed up with `pg_dump` and restored with `pg_restore`, using documented commands that work for both local Docker and Neon.
-- **Dates:** `deadline` and `applied_date` are plain dates with no time zone. DateTimes and timestamps are stored in UTC and shown in local time. "Today" means the date in the browser's time zone, not the server's. This applies to urgent and overdue deadlines, upcoming interviews, and the default and future-date checks for `applied_date` and status changes.
-- **Safe display:** Pasted job descriptions, cover letters, and notes are shown as plain text with line breaks preserved. They are never rendered as HTML.
-- **Performance:** Pages and search results load in under 1 second with 1,000 jobs per user. This does not apply to the first request after the hosted app or database has been idle and is waking up. The sign-in page and the README say the first load may take about a minute.
-- **Layout:** Usable on desktop and phone-width browsers.
+- **Secrets:** API keys, the app password, and database credentials come from environment variables and are never committed.
+- **Truthfulness:** AI output never adds facts to a resume. The server builds resumes from profile entries and drops any skill not in the profile.
+- **Privacy:** Contact details are never sent to the AI. Uploaded files are not stored.
+- **Backup:** The full database can be backed up with `pg_dump` and restored with `pg_restore`, using the commands in the README.
+- **Dates:** `deadline`, `applied_date`, and `interview_date` are plain dates with no time zone. The frontend treats them as local dates, never as UTC.
+- **Safe display:** Job descriptions, cover letters, and notes are shown as plain text with line breaks preserved. They are never rendered as HTML.
+- **Errors:** Every API error returns `{ "status", "error", "message" }`. Invalid input returns 400, a missing record 404, and a conflict (duplicate company name, deleting a company with jobs) 409. Input the server can read but cannot use (an unreadable page or PDF, text that is not a posting) returns 422. AI features return 503 when not configured and 502 when the AI service fails.
+- **Performance:** Pages and search results load in under 1 second with 1,000 jobs.
+- **Layout:** Designed for desktop browsers (1280px wide).
 
 ## 8. Milestones
 
-Each milestone leaves a usable app.
-
-1. **Track jobs:** Database with the `USERS` table, ownership columns, and the same-owner foreign key in the first migration, Flyway-created session tables, the owner account, session sign-in and sign-out, sign-in throttling, the password reset command, companies, job create/view/edit/delete, status workflow, status history with editable dates, and a basic job list. *Done when real jobs can replace the current tracking method, and the Milestone 1 acceptance checks pass.*
-2. **Find and follow up:** Search, status filter, default sort, pagination, interviews, and the activity log. *Done when any job and its history can be found from the directory, and the Milestone 2 acceptance checks pass.*
-3. **Stay ahead:** Dashboard cards, the needs-attention lists, and documented backup and restore. *Done when the Milestone 3 acceptance checks pass.*
-4. **Go live:** Deploy to Render and Neon over HTTPS, read the visitor's real IP behind Render's proxy, add the demo account with its "Try the demo" button and daily reset, and add the sign-in page notices and the README's first-load note. *Done when every acceptance check below passes in the test suite or by a documented manual check, and the checks that depend on hosting (HTTPS, the `Secure` cookie, the real visitor IP, demo sign-in, and the first-load notices) are also verified on the hosted app.*
+1. **Core tracking** ✅ — Companies, job CRUD, status workflow, archive, interviews, notes, and the job directory with search, filters, sorting, and pagination.
+2. **Stay ahead** ✅ — Dashboard status cards, upcoming and overdue deadlines, upcoming interviews.
+3. **AI helpers** ✅ — URL autofill and cover letter drafts.
+4. **Data integrity** ✅ — `Withdrawn` status, applied-date rules, unique company names, protected company deletion, duplicate URL warning, documented backup and restore.
+5. **Profile and tailoring** ✅ — Profile, PDF / LinkedIn export / text import, fit analysis, tailored resumes, profile-based cover letters, autofill from pasted text.
+6. **Job search workflow** ✅ — Status history, follow-ups, weekly progress, note editing, CSV export.
+7. **Hosting** ✅ — Docker image, password sign-in, SSRF protection, resettable demo.
+8. **Try it, then make it yours** ✅ — Sample data and sample files, remove sample data, delete all data, Settings page, autofill for companies, interviews, and edits, `DATABASE_URL` and Render Blueprint.
+9. **Next** — See Section 11.
 
 ## 9. Acceptance Checks
 
-These cover the cases most likely to go wrong.
+Checked items are covered by automated tests (`server/src/test`) or were verified by hand in a browser.
 
-**Status, dates, and companies (Milestone 1)**
+**Status and dates**
 
-- [ ] A `Wishlist` job moved straight to `Interview` gets today's date as `applied_date`.
-- [ ] A `Wishlist` job moved straight to `Withdrawn` has no `applied_date`.
-- [ ] An `Applied` job moved to `Interview` keeps its original `applied_date`.
-- [ ] `applied_date` can be cleared on an `Interview` job. An `Applied` job cannot be saved without one.
-- [ ] A future `applied_date` is rejected. An `applied_date` later than the deadline is saved without a warning.
-- [ ] A status change can be backdated, but not to a future date, before the previous entry, or after the next entry.
-- [ ] Deleting the latest status change on an `Applied` → `Interview` job returns it to `Applied` without adding an entry. A job's only entry cannot be deleted.
-- [ ] Adding "acme " when the user already has "Acme" uses the existing company.
-- [ ] Renaming "Globex" to "acme " when the user already has "Acme" is blocked with an error.
-- [ ] A company with jobs cannot be deleted.
-- [ ] Deleting a job leaves no related status changes behind.
-- [ ] `https://Jobs.Example.com/view/123/?utm_source=x&trk=y#apply` triggers the duplicate warning for an existing `https://jobs.example.com/view/123`. `https://example.com/jobs?jobId=1` does not trigger it for an existing `https://example.com/jobs?jobId=2`.
-- [ ] The saved `job_url` is exactly what the user entered.
+- [x] A `Wishlist` job moved straight to `Interview` gets today's date as `applied_date`.
+- [x] A `Wishlist` job moved straight to `Withdrawn` has no `applied_date`.
+- [x] An `Applied` job moved to `Interview` keeps its original `applied_date`.
+- [x] `applied_date` can be cleared on an `Interview` job. An `Applied` job cannot be saved without one.
+- [x] A future `applied_date` is rejected. An `applied_date` later than the deadline is saved without a warning.
+- [x] A `Wishlist` job never has an `applied_date`, even if one is sent.
 
-**Sign-in (Milestone 1, using test users)**
+**Companies**
 
-Test users are created by the test suite, never by migrations or the app.
+- [x] Adding "acme " when "Acme" exists is blocked with an error naming the existing company.
+- [x] Renaming "Globex" to " ACME" when "Acme" exists is blocked with an error.
+- [x] A company with jobs cannot be deleted. An empty one can.
 
-- [ ] A wrong password is rejected with the same message as an unknown email.
-- [ ] A signed-out request to any API returns 401, and a signed-out page visit goes to the sign-in page.
-- [ ] Signing in issues a new session ID.
-- [ ] The session cookie is `HttpOnly`, `Secure`, and `SameSite`. `Secure` can be turned off only in the local development profile.
-- [ ] A state-changing request without a valid CSRF token is rejected.
-- [ ] Signing out ends that session, and its cookie no longer works. The same user's session in another browser still works.
-- [ ] A session unused for 7 days has expired. A session used within the last 7 days still works.
-- [ ] After 5 failed sign-ins for one email from one IP within 15 minutes, sign-in for that email from that IP returns 429 for 15 minutes, even with the correct password. The same email from another IP, and another email from the same IP, are not blocked. Unknown emails are throttled the same way.
-- [ ] The password reset command changes the owner's password, stores only its hash, and ends all of the owner's sessions.
-- [ ] A fresh database after the Flyway migrations has the session tables, and Spring Session's own table creation is turned off.
-- [ ] There is no sign-up page.
+**Jobs and URLs**
 
-**User isolation (Milestone 1, using test users)**
+- [x] `https://Jobs.Example.com/view/123/?utm_source=x&trk=y#apply` triggers the duplicate warning for an existing `https://jobs.example.com/view/123`. `https://example.com/jobs?jobId=1` does not trigger it for an existing `https://example.com/jobs?jobId=2`.
+- [x] The saved `job_url` is exactly what the user entered.
+- [x] A `job_url` that does not start with `http://` or `https://` is rejected.
+- [x] Deleting a job leaves no related interviews or notes behind.
+- [x] Search treats `%` and `_` literally.
 
-- [ ] Requesting, editing, or deleting another user's company, job, or status change by ID returns 404.
-- [ ] Creating or moving a job onto another user's company returns 404.
-- [ ] The database rejects a job whose company has a different owner, even when written directly with SQL.
-- [ ] The job list and company list show only the signed-in user's data.
-- [ ] Two users can each have a company named "Acme".
-- [ ] The duplicate `job_url` warning ignores other users' jobs.
+**Dashboard**
 
-**Directory, interviews, and notes (Milestone 2)**
+- [x] A `Wishlist` job due today or in 3 days is upcoming. One due in 4 days is not. One due yesterday is overdue.
+- [x] An `Applied` job due tomorrow is neither upcoming nor overdue.
+- [x] An interview today or in 7 days is upcoming. One in 8 days is not.
+- [x] Status counts always include all six statuses, even at zero.
 
-- [ ] A rejected job with an old deadline does not appear above open `Wishlist` jobs with deadlines.
-- [ ] Deleting a job leaves no related interviews or notes behind.
+- [x] Following up: a job moved to `Applied` gets a follow-up 7 days out; one moved to `Rejected` loses it. A job whose follow-up is today or earlier appears under "Follow-ups due".
+- [x] "Applied this week" counts jobs with an `applied_date` from Monday through today; the interview rate counts jobs that ever reached `Interview` or `Offer`.
 
-**Dashboard and backup (Milestone 3)**
+**Workflow**
 
-- [ ] A `Wishlist` job due today or in 3 days is urgent. One due in 4 days is not. One due yesterday is overdue.
-- [ ] An `Applied` job due tomorrow is neither urgent nor overdue.
-- [ ] At 8 PM in Chicago, when it is already tomorrow in UTC, a `Wishlist` job due today in Chicago is urgent, not overdue.
-- [ ] An interview today or in 7 days is upcoming. One in 8 days is not.
-- [ ] A job that goes from `Offer` to `Withdrawn` still counts in Offers Received.
-- [ ] A job that goes from `Applied` to `Rejected` still counts in Applications Submitted.
-- [ ] A `Wishlist` job moved straight to `Interview` counts in Applications Submitted. It stops counting if its `applied_date` is cleared.
-- [ ] A `Wishlist` job moved straight to `Withdrawn` does not count in Applications Submitted.
-- [ ] A `pg_dump` backup can be restored with `pg_restore` to an empty database with all data intact.
+- [x] Every status change is recorded, including the initial status, and deleted with its job.
+- [x] An edited note keeps its creation time and shows that it was edited.
+- [x] The CSV export honors the date range and neutralizes values starting with `=`, `+`, `-`, or `@`.
 
-**User isolation (later milestones)**
+**Profile and import**
 
-- [ ] Milestone 2: Requesting, editing, or deleting another user's interview or note by ID returns 404. Search shows only the signed-in user's jobs.
-- [ ] Milestone 3: The dashboard cards and needs-attention lists count only the signed-in user's data.
+- [x] Skills are saved without case-insensitive duplicates. An entry whose end date precedes its start date is rejected.
+- [x] Entries are listed by section and position, and reordering a section persists.
+- [x] A LinkedIn export ZIP is imported without calling the AI. A ZIP without LinkedIn data, a non-PDF file, and an image-only PDF are rejected with 422.
+- [x] An import preview saves nothing. Applying it keeps existing contact details unless overwrite is chosen, skips entries already in the profile, and sorts each section newest first.
 
-**Demo account and hosting (Milestone 4)**
+**AI tailoring**
 
-- [ ] A fresh database after the main Flyway migrations contains no demo data.
-- [ ] "Try the demo" signs in to the demo account without a password. Signing in with the demo email and any password fails the same way as an unknown email.
-- [ ] The first demo sign-in on a new UTC date restores the demo data. The owner's data is unchanged.
-- [ ] Two demo sign-ins at the same moment on a new UTC date reset the data once, and both visitors see the reset data.
-- [ ] A reset that fails partway leaves the demo data as it was, and the sign-in fails.
-- [ ] The password reset command refuses the demo account, and the demo account's email cannot be changed.
-- [ ] The sign-in page says demo data is shared and reset daily, and that the first load may take about a minute. The README also has the first-load note.
-- [ ] On Render, throttling uses the visitor's real IP. Sending a made-up `X-Forwarded-For` header does not get around it.
-- [ ] The hosted app is reachable only over HTTPS, and its session cookie is `Secure`.
-- [ ] The app reads every secret from environment variables, and none are committed.
+- [x] A tailored resume contains only profile entries and profile skills, even when the AI suggests others.
+- [x] The profile's email and phone are never included in any prompt.
+- [x] A fit score outside 0–100 is clamped, saved on the job, and shown in the job list.
+- [x] Tailoring a job without a description, or with an empty profile, is refused with an explanation.
+- [x] Pasted text that is not a job posting is rejected with 422.
+- [x] Every AI endpoint returns 503 when `OPENAI_API_KEY` is not set.
+
+**Hosting and security**
+
+- [x] With `APP_PASSWORD` set, the API returns 401 without a session; the health check and sign-in status do not. Signing out ends the session.
+- [x] After 5 failed sign-ins, the next attempt returns 429.
+- [x] Autofill refuses `localhost`, private, and link-local addresses such as `169.254.169.254`.
+- [x] The Docker image serves the app, answers deep links such as `/jobs/3/resume`, and reports healthy.
+
+**Operations**
+
+- [x] A fresh database after the main Flyway migrations contains no sample data.
+- [x] The `demo` profile fills an empty database with fictional data that exercises every feature, and does not reload it after all data is deleted.
+- [x] A `postgres://` `DATABASE_URL` is converted to JDBC settings (user and password decoded); an explicit `DB_URL` wins.
+
+**Sample data and your data**
+
+- [x] Sample data loads only into an empty tracker (409 otherwise) and fills every dashboard section and status.
+- [x] Removing sample data keeps the user's own jobs and companies, a sample company with a user's job, and an edited sample profile; an untouched sample profile is removed.
+- [x] Deleting all data requires the confirmation `DELETE` (400 otherwise) and empties every table.
+- [x] The sample LinkedIn export and resume PDF are readable; importing the export over the sample profile adds 4 entries and 4 skills and skips 7 entries.
+- [x] Without `OPENAI_API_KEY`, AI buttons and autofill boxes are disabled with an explanation, and the import dialog starts on the LinkedIn export.
+
+**Autofill**
+
+- [x] A company website is summarized into a name and notes; an unreadable site returns 422 without calling the AI.
+- [x] An interview invitation is read with today's date in the prompt; an unreadable date is dropped, and text that is not an invitation returns 422.
+- [x] Edit Job autofill fills only empty fields.
+- [x] New Interview autofill selects the matching tracked job.
+- [x] A `pg_dump` backup can be restored with `pg_restore` to an empty database.
+- [x] Tests run against a throwaway database and never touch the development data.
 
 ## 10. Technical Decisions
 
-### Stack
-
-- **Backend:** Java 21, Spring Boot 3, Spring Data JPA, Spring Security, Spring Session JDBC for server-side sessions, and Flyway for schema migrations.
-- **Database:** PostgreSQL. Docker locally, Neon when hosted.
-- **Frontend:** React, TypeScript, Vite, React Router, TanStack Query, Tailwind CSS v4, and shadcn/ui.
-- **Serving:** Spring Boot serves the built React app, so the app and its API share one origin.
-- **Hosting:** One Docker web service on Render, over HTTPS.
+- **Backend:** Java 21, Spring Boot 3.5, Spring Data JPA, Flyway, Spring Security (single-password sessions), Spring AI (OpenAI), Jsoup, Apache PDFBox.
+- **AI boundary:** All model calls go through one `AiClient` interface, so tests use a fake and the model can be swapped (`OPENAI_BASE_URL`, `OPENAI_MODEL`).
+- **Database:** PostgreSQL 17 in Docker. Business rules that protect data (allowed statuses, unique company names, cascading deletes) are enforced by the database as well as the code.
+- **Frontend:** React 19, TypeScript, Vite, React Router, Tailwind CSS v4, shadcn/ui.
+- **Testing:** JUnit 5, MockMvc, and Testcontainers; browser checks with Playwright.
+- **Hosting:** A multi-stage Dockerfile builds the frontend into the Spring Boot JAR.
 
 ## 11. Future Enhancements
 
-- **Resume versioning:** Record which resume version was used for each application.
-- **More sorting:** Sort the directory by `applied_date` or `company_name`.
-- **Data export:** Export job history to CSV for analysis.
-- **Follow-up reminders:** Flag `Applied` jobs with no activity for a set number of days.
-- **Email password reset:** Let users reset a forgotten password by email.
-- **Self sign-up:** Let other people create their own accounts.
-- **Contacts:** Track recruiters, referrers, and hiring managers as their own records, linked to jobs.
-- **Search insights:** Show response rates by `job_source` and time spent in each status, using `STATUS_CHANGES`.
+- **Editable status history:** Correct the date of a past status change, and show time spent in each status.
+- **Interview prompt:** Logging an interview for a `Wishlist` or `Applied` job offers to move it to `Interview`.
+- **Directory state in the URL:** Keep search, filter, and page in the URL so the back button restores the list.
+- **Smarter default sort:** `Wishlist` jobs with deadlines first, then everything else by most recently updated.
+- **Contacts:** Track recruiters, referrers, and hiring managers, linked to jobs.
+- **Interview prep:** Likely questions and talking points generated from the posting and the profile.
+- **Resume export to DOCX,** for application systems that reject PDFs.
+- **Email or calendar reminders** for follow-ups and interviews.

@@ -1,0 +1,30 @@
+Halcyon Maps · Careers
+
+Senior Frontend Engineer, Map Platform
+Remote (US) · Full-time · $150,000 – $172,000 + equity
+
+About Halcyon Maps
+Halcyon Maps builds offline-first mapping software for wildland firefighters and search-and-rescue teams. Our apps run on rugged tablets in places with no signal, and they have to be fast, readable in direct sunlight, and usable with gloves on. We are a 60-person, Series B company, fully remote across US time zones.
+
+What you'll do
+- Build the map viewer and incident-planning tools in React and TypeScript
+- Render large vector datasets smoothly with WebGL (MapLibre GL)
+- Design offline sync with IndexedDB and service workers so crews never lose their work
+- Partner with field users and our designer to run usability sessions
+- Hold a high bar for accessibility: high-contrast themes, large touch targets, full keyboard support
+
+What we're looking for
+- 5+ years building production web applications with React and TypeScript
+- Experience with maps, charts, or other data-heavy visual interfaces
+- Comfort owning features end to end, including the Node.js APIs behind them
+- Strong instincts for performance and accessibility
+
+Nice to have
+- MapLibre, Mapbox GL, or Leaflet
+- Progressive web apps and offline-first architecture
+- Experience with GIS data (GeoJSON, vector tiles, PostGIS)
+
+Benefits
+Health, dental, and vision covered at 100% for you and 80% for dependents · $2,000 yearly learning budget · Two company-wide weeks off each year
+
+Posted on Wellfound. Applications reviewed on a rolling basis.

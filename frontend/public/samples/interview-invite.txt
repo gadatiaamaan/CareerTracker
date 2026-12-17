@@ -1,0 +1,20 @@
+Subject: Next step: final interview for Web Platform Engineer
+
+Hi Morgan,
+
+Thanks again for your time with the team. Everyone enjoyed the conversation, and we'd love to move you to the final round for the Web Platform Engineer role at Meadowlark Games.
+
+Here are the details:
+
+When: next Thursday, 10:00 AM – 1:00 PM Mountain Time
+Where: Video call on Zoom. Link: https://zoom.example.com/j/5550104417
+Format: three 50-minute sessions with short breaks
+  1. Pairing session with Priya Raman (Staff Engineer): extend a small React feature in our store codebase. Bring your usual editor setup.
+  2. System design with Tomás Ortega (Engineering Manager, Web Platform): design the backend for player wishlists and price-drop alerts.
+  3. Values and collaboration chat with Dana Whitfield (Head of Player Experience).
+
+There's nothing to prepare beyond a quiet space and a working camera. If the time doesn't work, reply and I'll find another slot.
+
+Best,
+Jules Kemper
+Recruiting Coordinator, Meadowlark Games

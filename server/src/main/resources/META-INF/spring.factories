@@ -1,0 +1,3 @@
+org.springframework.boot.env.EnvironmentPostProcessor=\
+  com.gadatiaamaan.server.config.DatabaseUrlEnvironmentPostProcessor,\
+  com.gadatiaamaan.server.config.BlankOpenAiKeyEnvironmentPostProcessor

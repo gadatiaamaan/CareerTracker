@@ -1,0 +1,15 @@
+**/node_modules
+**/dist
+**/target
+**/.env
+**/.env.*
+!**/.env.example
+.git
+.github
+.idea
+.vscode
+.claude
+**/.DS_Store
+UI Designs
+*.md
+CareerTracker.postman_collection.json

@@ -1,0 +1,68 @@
+spring:
+  application:
+    name: careertracker
+  autoconfigure:
+    # Sign-in is handled by AuthService; Spring Boot's generated default user is not used.
+    exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/careertracker}
+    username: ${DB_USERNAME:postgres}
+    password: ${DB_PASSWORD:1234}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+    show-sql: false
+  flyway:
+    # The previous sample-data migration (V5) was removed in favor of sample data loaded in Java (sample/SampleData).
+    # Tolerate its absence on databases that applied it.
+    ignore-migration-patterns: "*:missing"
+  servlet:
+    multipart:
+      max-file-size: 25MB
+      max-request-size: 26MB
+  # Outbound HTTP (the AI provider): never wait forever on a dropped connection.
+  http:
+    client:
+      connect-timeout: 10s
+      read-timeout: 120s
+  ai:
+    # Retry brief provider overloads (429/5xx) a few times, then report 502 instead of spinning for minutes.
+    retry:
+      max-attempts: 3
+      backoff:
+        initial-interval: 2s
+        multiplier: 2
+        max-interval: 10s
+    openai:
+      api-key: ${OPENAI_API_KEY:not-set}
+      # Override to use an OpenAI-compatible endpoint (or a local stub in end-to-end tests).
+      base-url: ${OPENAI_BASE_URL:https://api.openai.com}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+          temperature: 0.2
+
+server:
+  port: ${PORT:8080}
+  # Set to "framework" behind a reverse proxy (most hosts) so client addresses and HTTPS are detected.
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  servlet:
+    session:
+      timeout: ${SESSION_TIMEOUT:14d}
+      cookie:
+        http-only: true
+        same-site: lax
+        # Set SESSION_COOKIE_SECURE=true when the app is served over HTTPS.
+        secure: ${SESSION_COOKIE_SECURE:false}
+
+app:
+  cors:
+    allowed-origin: ${CORS_ALLOWED_ORIGIN:http://localhost:5173}
+  auth:
+    # Set to require sign-in. Leave unset only when the app runs on your own computer.
+    password: ${APP_PASSWORD:}
+  autofill:
+    # Job-link autofill refuses private and local addresses so a hosted server can't be used to reach
+    # internal services. Set to true only for local testing against a page on your own machine.
+    allow-private-urls: ${AUTOFILL_ALLOW_PRIVATE_URLS:false}

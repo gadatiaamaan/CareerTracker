@@ -1,25 +1,38 @@
-# Secrets
+# ── Maven ──────────────────────────────────────────────────────────────────────
+target/
+*.class
+*.jar
+*.war
+*.ear
+
+# ── Node / Bun ─────────────────────────────────────────────────────────────────
+node_modules/
+frontend/node_modules/
+
+# ── Vite build output ──────────────────────────────────────────────────────────
+dist/
+dist-ssr/
+frontend/dist/
+
+# ── Environment variables ──────────────────────────────────────────────────────
 .env
 .env.*
 !.env.example
 
-# Backend build output
-backend/target/
-
-# Frontend
-frontend/node_modules/
-frontend/dist/
-node_modules/
-
-# Database backups (may contain personal data)
+# ── Database backups (may contain your whole job search) ──────────────────────
 *.dump
 backups/
 
-# Logs
-*.log
-
-# IDE and OS
+# ── IDE / tooling ──────────────────────────────────────────────────────────────
 .idea/
-.vscode/
 *.iml
+.vscode/
+.claude/
+
+# ── OS ─────────────────────────────────────────────────────────────────────────
 .DS_Store
+Thumbs.db
+
+# ── Logs ───────────────────────────────────────────────────────────────────────
+*.log
+logs/

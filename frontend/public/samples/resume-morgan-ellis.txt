@@ -1,0 +1,45 @@
+MORGAN ELLIS
+Full-Stack Engineer · React, TypeScript, Node.js, accessible product UI
+Denver, CO · morgan.ellis@example.com · (555) 010-4417 · morganellis.example.com · github.com/morgan-ellis-example
+
+SUMMARY
+Full-stack engineer with 7 years of experience shipping React and TypeScript products on Node.js and PostgreSQL, most recently in health tech and public transit. I care about fast, accessible interfaces, well-tested APIs, and making complicated workflows feel simple.
+
+EXPERIENCE
+
+Full-Stack Engineer, Tallgrass Health Analytics, Denver, CO (Apr 2022 – Nov 2026)
+- Built a patient-scheduling web app in React and TypeScript used by 40 clinics, cutting no-shows by 18%
+- Designed GraphQL APIs on Node.js and PostgreSQL serving 2M requests a day with p95 latency under 120 ms
+- Added Playwright end-to-end tests to CI, roughly halving production regressions in two quarters
+- Led WCAG 2.1 AA accessibility fixes across 60 screens and trained the team on screen-reader testing
+
+Software Engineer, Larimer Transit Authority, Denver, CO (Jul 2019 – Mar 2022)
+- Shipped a real-time bus tracker in React with WebSockets, used by 90,000 riders a month
+- Migrated the legacy PHP fare portal to Node.js and TypeScript with no downtime
+- Automated transit-schedule feed validation in Python, catching errors before they reached riders
+
+Freelance Web Developer, Self-employed, Remote (Sep 2018 – Jun 2019)
+- Built Next.js marketing sites and a Shopify storefront for four small businesses
+- Set up analytics and Core Web Vitals monitoring; every site scored 95+ on Lighthouse performance
+
+Web Developer Intern, Pinewick Studio, Boulder, CO (May 2018 – Aug 2018)
+- Built accessible, responsive websites for six local nonprofits
+
+PROJECTS
+
+Trailcast (Feb 2024 – Present) · trailcast.example.com
+- Progressive web app that forecasts trail conditions from weather and elevation data
+- Built with Next.js, a Python API, and PostGIS; about 2,400 monthly users
+
+Budget Buddy CLI (Aug 2025 – Oct 2025)
+- Command-line tool in TypeScript that categorizes bank CSV exports and charts monthly spending
+
+EDUCATION
+B.S. Information Science, Rockridge State University, Greeley, CO (2015 – 2019)
+
+CERTIFICATIONS
+- Certified Professional in Accessibility Core Competencies (CPACC), IAAP, Sep 2023
+- Meta Front-End Developer Professional Certificate, Coursera, Jun 2025
+
+SKILLS
+TypeScript, React, Node.js, PostgreSQL, GraphQL, Next.js, Python, Playwright, Docker, AWS, Accessibility (WCAG), Storybook, Redis, Terraform

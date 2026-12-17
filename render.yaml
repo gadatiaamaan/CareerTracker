@@ -1,0 +1,67 @@
+# Render Blueprint: https://render.com/docs/blueprint-spec
+# In Render, choose New → Blueprint and select this repository. Render builds the Dockerfile, creates the
+# database, and generates APP_PASSWORD (find it under the service's Environment tab). See README, "Deploy to Render".
+
+services:
+  # Your private tracker. Sign-in is required.
+  - type: web
+    name: careertracker
+    runtime: docker
+    plan: free            # sleeps after 15 idle minutes; the first request then takes about a minute
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/health
+    envVars:
+      - key: DATABASE_URL
+        fromDatabase:
+          name: careertracker-db
+          property: connectionString
+      - key: APP_PASSWORD
+        generateValue: true
+      - key: SESSION_COOKIE_SECURE
+        value: "true"
+      - key: FORWARD_HEADERS_STRATEGY
+        value: native
+      - key: OPENAI_API_KEY
+        sync: false       # Render asks for it when the Blueprint is created; leave it empty to run without AI
+      - key: JAVA_TOOL_OPTIONS
+        value: -XX:MaxRAMPercentage=70 -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError
+
+  # Optional public demo for your portfolio: anyone can use it, it resets to the sample data every hour,
+  # and AI is off so nobody can spend your OpenAI credit. Uncomment this block and the demo database below.
+  # Render allows one free database per workspace, so one of the two databases has to be on a paid plan.
+  # - type: web
+  #   name: careertracker-demo
+  #   runtime: docker
+  #   plan: free
+  #   dockerfilePath: ./Dockerfile
+  #   healthCheckPath: /api/health
+  #   envVars:
+  #     - key: DATABASE_URL
+  #       fromDatabase:
+  #         name: careertracker-demo-db
+  #         property: connectionString
+  #     - key: SPRING_PROFILES_ACTIVE
+  #       value: demo
+  #     - key: DEMO_RESET_CRON
+  #       value: "0 0 * * * *"
+  #     - key: SESSION_COOKIE_SECURE
+  #       value: "true"
+  #     - key: FORWARD_HEADERS_STRATEGY
+  #       value: native
+  #     - key: JAVA_TOOL_OPTIONS
+  #       value: -XX:MaxRAMPercentage=70 -XX:+UseSerialGC -XX:+ExitOnOutOfMemoryError
+
+databases:
+  # Render's free PostgreSQL expires 30 days after creation. For your real job search, change the plan to a
+  # paid one (or back up regularly; see README, "Backup and Restore").
+  - name: careertracker-db
+    databaseName: careertracker
+    plan: free
+    postgresMajorVersion: "17"
+    ipAllowList: []       # reachable only from your Render services
+
+  # - name: careertracker-demo-db
+  #   databaseName: careertracker_demo
+  #   plan: free
+  #   postgresMajorVersion: "17"
+  #   ipAllowList: []
