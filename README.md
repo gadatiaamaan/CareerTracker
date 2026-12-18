@@ -17,6 +17,7 @@ It's a full-stack application: a React + TypeScript frontend, a Spring Boot REST
 
 | | |
 |---|---|
+| **The short version** | [Overview](docs/OVERVIEW.md): what it does and how it's built, in two minutes |
 | **Use it yourself** | [Setup Guide](docs/SETUP.md): run it with one Docker command, or host it on Render |
 | **Learn the app** | [User Guide](docs/USER_GUIDE.md): every screen, with screenshots |
 | **Try every feature** | [Testing walkthrough](TESTING.md) using the built-in sample data |
@@ -200,7 +201,7 @@ CareerTracker/
 │       ├── sample/                    # Sample data, data management, and the "demo" profile
 │       ├── exception/                 # Global error handling
 │       └── resources/db/migration/    # Flyway SQL migrations
-├── docs/                              # User Guide, Setup Guide, and screenshots
+├── docs/                              # Overview, User Guide, Setup Guide, and screenshots
 ├── UI Designs/                        # Static HTML screen mockups
 ├── Dockerfile                         # Production image (frontend bundled into the JAR)
 ├── docker-compose.yml                 # Local PostgreSQL (+ the app with --profile app)

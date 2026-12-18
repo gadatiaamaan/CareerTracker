@@ -42,7 +42,7 @@ CareerTracker/
 ├── .github/workflows/   # CI: backend tests, frontend lint and build
 ├── prd.md               # Product requirements: the source of truth for behavior
 ├── TESTING.md           # Manual feature walkthrough using the sample data
-├── docs/                # USER_GUIDE.md and SETUP.md (with screenshots/); update them when screens or setup change
+├── docs/                # OVERVIEW.md, USER_GUIDE.md, SETUP.md (with screenshots/); update them when screens, setup, or facts change
 ├── render.yaml          # Render Blueprint (private app; optional public demo)
 ├── LICENSE              # MIT
 ├── docker-compose.yml   # Local PostgreSQL; `--profile app` also runs the built app image
