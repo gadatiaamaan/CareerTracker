@@ -1,0 +1,22 @@
+<!doctype html>
+<!-- The picture shown when a link to the app is shared: frontend/public/preview.jpg, a 1200 by 630 screenshot of this page.
+     Apps remember previews by file name, so give a changed picture a new name and update index.html. -->
+<html lang="en">
+<meta charset="utf-8" />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;600&display=block" />
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  body { position: relative; width: 1200px; height: 630px; overflow: hidden; background: #f7f5f0; color: #1f1d1a; font: 400 33px/1.35 Geist, sans-serif; }
+  .copy { position: absolute; left: 64px; top: 0; width: 500px; height: 100%; display: flex; flex-direction: column; justify-content: center; }
+  .mark { width: 84px; height: 84px; display: grid; place-items: center; border-radius: 20px; background: #1f1d1a; color: #f7f5f0; font: 500 46px ui-monospace, Menlo, monospace; }
+  h1 { margin: 30px 0 18px; font-size: 64px; font-weight: 600; line-height: 1; letter-spacing: -0.035em; }
+  p { color: #4b4843; }
+  .shot { position: absolute; left: 600px; top: 70px; width: 880px; border: 1px solid #ddd7c7; border-radius: 18px; box-shadow: 0 30px 70px -20px rgba(31,29,26,.35); }
+</style>
+<div class="copy">
+  <div class="mark">M</div>
+  <h1>MyCareerTrack</h1>
+  <p>Track every application, see how well you match, and tailor your resume with AI.</p>
+</div>
+<img class="shot" src="preview-app.png" alt="" />
+</html>
