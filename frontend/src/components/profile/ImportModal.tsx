@@ -32,7 +32,7 @@ interface ImportModalProps {
  * Entries already in the profile are skipped by the server, so importing twice is safe.
  */
 export function ImportModal({ onClose, onImported }: ImportModalProps) {
-  const { aiEnabled, publicDemo } = useAppInfo();
+  const { aiEnabled, publicDemo } = useAppInfo('import');
   // Without AI only the LinkedIn export works, so start there.
   const [source, setSource] = useState<Source>(aiEnabled ? 'pdf' : 'linkedin');
   const [text, setText] = useState('');

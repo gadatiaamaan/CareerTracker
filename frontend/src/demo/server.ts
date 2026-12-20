@@ -8,11 +8,13 @@ import type { Job, JobCreateRequest, JobDetail } from '@/api/jobs';
 import type { CompanyRequest } from '@/api/companies';
 import type { Interview, InterviewRequest } from '@/api/interviews';
 import type { DashboardSummary } from '@/api/dashboard';
-import type { DataSummary } from '@/api/app';
+import type { AiFeature, DataSummary } from '@/api/app';
 import type { ImportApply, Profile, ProfileBasics, ProfileEntry, ProfileEntryInput, ProfileInput } from '@/api/profile';
 import { SAMPLE_FILES } from '../api/samples';
 import { emptyData, LINKEDIN_PREVIEW, sampleData, type DemoData, type JobRow } from './data';
 import { addDays, toIsoDate, toIsoDateTime, weekStart } from './dates';
+import { AiUnavailable, type DemoAi } from './ai';
+import { assembleResume, hasProfileContent, profilePrompt, toAutofillResult, toFitAnalysis, type FitDraft, type ResumeDraft } from './tailoring';
 
 const STATUSES = ['Wishlist', 'Applied', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
 const SUBMITTED = ['Applied', 'Interview', 'Offer', 'Rejected'];
@@ -21,7 +23,9 @@ const SECTIONS = ['EXPERIENCE', 'PROJECT', 'EDUCATION', 'CERTIFICATION', 'VOLUNT
 const BASICS = ['fullName', 'headline', 'email', 'phone', 'location', 'linkedinUrl', 'githubUrl', 'websiteUrl', 'summary'] as const;
 const URL_FIELDS = ['linkedinUrl', 'githubUrl', 'websiteUrl'] as const;
 const HTTP_URL = /^https?:\/\/\S+$/i;
-const AI_OFF = 'AI features are turned off in this demo. The sample jobs include example AI results.';
+const AI_OFF = 'This AI feature is turned off in the demo. The sample jobs include example AI results.';
+/** The AI features the demo offers, when its Netlify function has a key. The rest need the full app. */
+const AI_FEATURES: AiFeature[] = ['posting', 'fit', 'resume'];
 
 export interface DemoRequest {
   method: string;
@@ -103,7 +107,7 @@ function normalizeSkills(skills: string[]): string[] {
   });
 }
 
-export function createDemoServer(store: DemoStore, now: () => Date = () => new Date()) {
+export function createDemoServer(store: DemoStore, ai: DemoAi, now: () => Date = () => new Date()) {
   const today = () => toIsoDate(now());
   let db = restore();
 
@@ -447,6 +451,43 @@ export function createDemoServer(store: DemoStore, now: () => Date = () => new D
     throw new HttpError(422, 'This demo can only read the sample LinkedIn export. Choose the sample file to try it.');
   }
 
+  // ── AI ─────────────────────────────────────────────────────────────────────
+
+  async function extractPosting(text: string) {
+    if (!(await ai.available())) throw new HttpError(503, AI_OFF);
+    const result = toAutofillResult(await ai.ask({ feature: 'posting', posting: requireText('text', text, 50_000) }) as object);
+    if (!result) throw new HttpError(422, "That doesn't look like a job posting. Check the text and try again.");
+    return result;
+  }
+
+  /** Asks about one job and the profile. Looks the job up again afterwards, because the visitor may have changed it. */
+  async function askAboutJob(id: number, feature: 'fit' | 'resume') {
+    const job = findJob(id);
+    const profile = toProfile();
+    if (!clean(job.jobDescription)) {
+      throw bad("Add the job description first: tailoring needs the posting's requirements.");
+    }
+    if (!hasProfileContent(profile)) throw bad('Add your experience and skills on the Profile page first.');
+    if (!(await ai.available())) throw new HttpError(503, AI_OFF);
+    const draft = await ai.ask({
+      feature, title: job.jobTitle, company: companyName(job), posting: job.jobDescription!, profile: profilePrompt(profile),
+    });
+    return { job: findJob(id), profile, draft: draft as object };
+  }
+
+  async function analyzeFit(id: number) {
+    const { job, draft } = await askAboutJob(id, 'fit');
+    job.fitAnalysis = toFitAnalysis(draft as FitDraft, toIsoDateTime(now()));
+    job.fitScore = job.fitAnalysis.score;
+    return job.fitAnalysis;
+  }
+
+  async function tailorResume(id: number) {
+    const { job, profile, draft } = await askAboutJob(id, 'resume');
+    job.tailoredResume = assembleResume(profile, draft as ResumeDraft);
+    return { content: job.tailoredResume };
+  }
+
   // ── Sample data ────────────────────────────────────────────────────────────
 
   function loadSample() {
@@ -482,7 +523,7 @@ export function createDemoServer(store: DemoStore, now: () => Date = () => new D
 
   const routes: [string, Handler][] = [
     ['GET /auth/status', () => ({ authEnabled: false, authenticated: true })],
-    ['GET /app', () => ({ aiEnabled: false, publicDemo: true, data: summary() })],
+    ['GET /app', async () => ({ aiEnabled: await ai.available(), aiFeatures: AI_FEATURES, publicDemo: true, data: summary() })],
     ['POST /app/sample-data', loadSample],
     ['DELETE /app/sample-data', removeSample],
     ['POST /app/delete-all-data', (_, body: { confirm: string }) => {
@@ -588,7 +629,10 @@ export function createDemoServer(store: DemoStore, now: () => Date = () => new D
     ['POST /profile/import/linkedin', (_, body) => previewImport(body)],
     ['POST /profile/import/apply', (_, body: ImportApply) => applyImport(body)],
 
-    ...['/jobs/autofill', '/jobs/extract', '/jobs/cover-letter', '/jobs/:id/fit', '/jobs/:id/resume', '/jobs/:id/cover-letter',
+    ['POST /jobs/extract', (_, body: { text: string }) => extractPosting(body.text)],
+    ['POST /jobs/:id/fit', ([id]) => analyzeFit(id)],
+    ['POST /jobs/:id/resume', ([id]) => tailorResume(id)],
+    ...['/jobs/autofill', '/jobs/cover-letter', '/jobs/:id/cover-letter',
       '/companies/autofill', '/interviews/extract', '/profile/import/text', '/profile/import/pdf']
       .map((path): [string, Handler] => [`POST ${path}`, aiOff]),
   ];
@@ -598,14 +642,19 @@ export function createDemoServer(store: DemoStore, now: () => Date = () => new D
   }));
 
   /** Answers one request the way the API would. */
-  return function handle({ method, path, query, body }: DemoRequest): Response {
+  return async function handle({ method, path, query, body }: DemoRequest): Promise<Response> {
     for (const { pattern, handler } of matchers) {
       const match = pattern.exec(`${method} ${path}`);
       if (!match) continue;
       const before = JSON.stringify(db);
+      let waited = false;
       try {
         const section = match.groups?.section ?? '';
-        const result = handler(section ? [] : match.slice(1).map(Number), body as never, query, section);
+        let result = handler(section ? [] : match.slice(1).map(Number), body as never, query, section);
+        if (result instanceof Promise) {
+          waited = true;
+          result = await result;
+        }
         if (method !== 'GET') store.save(JSON.stringify(db));
         if (result instanceof Csv) {
           return new Response(result.text, {
@@ -614,9 +663,10 @@ export function createDemoServer(store: DemoStore, now: () => Date = () => new D
         }
         return result === undefined ? new Response(null, { status: 204 }) : Response.json(result);
       } catch (err) {
-        if (!(err instanceof HttpError)) throw err;
-        // Like a rolled-back transaction: a refused request changes nothing.
-        if (method !== 'GET') db = JSON.parse(before) as DemoData;
+        if (!(err instanceof HttpError || err instanceof AiUnavailable)) throw err;
+        // Like a rolled-back transaction: a refused request changes nothing. AI requests change data only once they
+        // succeed, and undoing one could lose what the visitor did while waiting.
+        if (method !== 'GET' && !waited) db = JSON.parse(before) as DemoData;
         return Response.json({ status: err.status, message: err.message }, { status: err.status });
       }
     }

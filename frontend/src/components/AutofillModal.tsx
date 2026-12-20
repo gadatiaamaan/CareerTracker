@@ -1,12 +1,12 @@
 import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { autofillFromText, autofillFromUrl } from '@/api/jobs';
-import { errorMessage } from '@/api/client';
+import { BROWSER_DEMO, errorMessage } from '@/api/client';
 import { Modal } from '@/components/Modal';
 import { Spinner } from '@/components/Card';
 import { boxInputCls, boxTextareaCls, primaryButtonCls, secondaryButtonCls } from '@/lib/formStyles';
 import { cn } from '@/lib/utils';
-import { aiDisabledReason, useAppInfo } from '@/hooks/useAppInfo';
+import { aiDisabledReason, DEMO_AI_NOTICE, useAppInfo } from '@/hooks/useAppInfo';
 import { getSampleText, SAMPLE_FILES } from '@/api/samples';
 
 type Mode = 'url' | 'text';
@@ -17,8 +17,8 @@ type Mode = 'url' | 'text';
  */
 export function AutofillModal({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
-  const { aiEnabled, publicDemo } = useAppInfo();
-  const [mode, setMode] = useState<Mode>('url');
+  const { aiEnabled, publicDemo } = useAppInfo('posting');
+  const [mode, setMode] = useState<Mode>(BROWSER_DEMO ? 'text' : 'url');
   const [url, setUrl] = useState('');
   const [text, setText] = useState('');
   const [busy, setBusy] = useState(false);
@@ -81,7 +81,7 @@ export function AutofillModal({ onClose }: { onClose: () => void }) {
         </>
       }
     >
-      <div role="tablist" aria-label="Autofill from" className="mb-4 flex gap-1 rounded-[10px] bg-secondary p-1">
+      {!BROWSER_DEMO && <div role="tablist" aria-label="Autofill from" className="mb-4 flex gap-1 rounded-[10px] bg-secondary p-1">
         {(['url', 'text'] as const).map((m) => (
           <button
             key={m}
@@ -97,7 +97,7 @@ export function AutofillModal({ onClose }: { onClose: () => void }) {
             {m === 'url' ? 'Job link' : 'Paste posting text'}
           </button>
         ))}
-      </div>
+      </div>}
       {mode === 'url' ? (
         <>
           <input
@@ -129,6 +129,7 @@ export function AutofillModal({ onClose }: { onClose: () => void }) {
             Works for any site, and for jobs you applied to before you started using MyCareerTrack.{' '}
             <button type="button" onClick={pasteSample} className="cursor-pointer text-indigo hover:underline">Paste a sample posting</button>
           </p>
+          {BROWSER_DEMO && <p className="mt-2 text-[12px] text-muted-foreground">{DEMO_AI_NOTICE}</p>}
         </>
       )}
     </Modal>

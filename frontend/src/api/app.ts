@@ -14,9 +14,13 @@ export interface DataSummary {
   empty: boolean;
 }
 
+export type AiFeature = 'posting' | 'fit' | 'resume' | 'coverLetter' | 'interview' | 'company' | 'import';
+
 export interface AppInfo {
   /** OPENAI_API_KEY is set on the server. */
   aiEnabled: boolean;
+  /** The only AI features offered. Missing means all of them; only the browser demo limits them. */
+  aiFeatures?: AiFeature[];
   /** A hosted demo that resets itself on a schedule. */
   publicDemo: boolean;
   data: DataSummary;

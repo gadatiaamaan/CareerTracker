@@ -73,7 +73,7 @@ export function TailoredResumeCard({ jobId, resume, hasDescription, onChange, no
               </>
             )}
             {hasDescription && !editing && (
-              <AiButton onClick={generate} busy={generating} busyLabel="Tailoring…">{resume ? 'Regenerate' : 'Tailor resume'}</AiButton>
+              <AiButton feature="resume" onClick={generate} busy={generating} busyLabel="Tailoring…">{resume ? 'Regenerate' : 'Tailor resume'}</AiButton>
             )}
           </>
         }

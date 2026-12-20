@@ -1,4 +1,5 @@
 import type { ReactNode } from 'react';
+import type { AiFeature } from '@/api/app';
 import { cn } from '@/lib/utils';
 import { aiDisabledReason, useAppInfo } from '@/hooks/useAppInfo';
 
@@ -58,16 +59,16 @@ export function CardLink({ children, onClick, disabled, label }: {
   );
 }
 
-/** A small indigo action button for AI features ("Generate", "Analyze"). */
 /** A button that runs an AI action. Disabled, with the reason as its tooltip, when AI isn't available. */
-export function AiButton({ children, onClick, busy, busyLabel, disabled }: {
+export function AiButton({ feature, children, onClick, busy, busyLabel, disabled }: {
+  feature: AiFeature;
   children: ReactNode;
   onClick: () => void;
   busy?: boolean;
   busyLabel?: string;
   disabled?: boolean;
 }) {
-  const { aiEnabled, publicDemo } = useAppInfo();
+  const { aiEnabled, publicDemo } = useAppInfo(feature);
   return (
     <button
       type="button"

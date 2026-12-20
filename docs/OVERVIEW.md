@@ -64,7 +64,7 @@ With a password set, every route requires a session, sign-in is rate-limited, an
 Key rules are enforced by the database as well as the application: allowed statuses, company names unique regardless of capitalization, and cascading deletes. Every schema change is a versioned Flyway migration.
 
 **Can I use it?**
-Yes. It's open source under the MIT license. One Docker command runs it locally, and a ready-made Render Blueprint hosts it online. To look around first, open the [live demo](https://mycareertrack.netlify.app), which runs entirely in your browser. It ships with sample data and a one-click way to remove it, so anyone can try it and then start fresh. See the [Setup Guide](SETUP.md).
+Yes. It's open source under the MIT license. One Docker command runs it locally, and a ready-made Render Blueprint hosts it online. To look around first, open the [live demo](https://mycareertrack.netlify.app), which runs in your browser and includes three of the AI features. It ships with sample data and a one-click way to remove it, so anyone can try it and then start fresh. See the [Setup Guide](SETUP.md).
 
 **How was it built?**
 From a written product specification ([prd.md](../prd.md)) with acceptance checks, developed with AI-assisted coding tools, and verified by the automated test suite.
@@ -79,7 +79,7 @@ Email or calendar reminders for follow-ups and interviews, and a mobile-friendly
 | | |
 |---|---|
 | **Stack** | Java 21, Spring Boot 3.5, PostgreSQL 17, React 19, TypeScript, Tailwind CSS, Docker |
-| **Tests** | 104 backend integration tests; 6 tests for the browser demo; CI on every push |
+| **Tests** | 104 backend integration tests; 16 tests for the browser demo and its AI function; CI on every push |
 | **AI features** | Posting autofill, company autofill, interview autofill, profile match, tailored resume, cover letter |
 | **AI providers** | OpenAI, Google Gemini, or any OpenAI-compatible service; everything else works without AI |
 | **Setup** | One command: `docker compose --profile app up -d --build` |

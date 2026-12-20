@@ -1,5 +1,6 @@
 # Publishes the public demo: the React app with a stand-in for the API that runs in the visitor's browser
-# (frontend/src/demo). It needs no server or database. To host the full app, see docs/SETUP.md.
+# (frontend/src/demo). It needs no server or database. Its AI features use one function (frontend/netlify/functions)
+# and turn on when DEMO_GEMINI_KEY is set in Netlify. To host the full app, see docs/SETUP.md.
 
 [build]
   base    = "frontend"

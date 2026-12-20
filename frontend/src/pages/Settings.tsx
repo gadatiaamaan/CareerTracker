@@ -109,7 +109,13 @@ export default function Settings() {
               <span className={aiEnabled ? 'size-2 rounded-full bg-[#2f9e5b]' : 'size-2 rounded-full bg-[#b9b2a4]'} />
               {aiEnabled ? 'On' : 'Off'}
             </p>
-            {aiEnabled ? (
+            {BROWSER_DEMO && aiEnabled ? (
+              <p>
+                Try job autofill, profile match, and tailored resumes. They use Google Gemini's free tier, so there's a daily
+                limit, and Google may use what you enter to improve its products. Your job and profile text is sent, but never
+                the profile's name, email, phone, or links. Cover letters and the other AI features are in the full app.
+              </p>
+            ) : aiEnabled ? (
               <p>Autofill, fit analysis, tailored resumes, cover letters, and resume import are available. They use OpenAI with your API key.</p>
             ) : publicDemo ? (
               <p>AI features are turned off in this public demo. The sample jobs include example fit analyses, tailored resumes, and cover letters.</p>

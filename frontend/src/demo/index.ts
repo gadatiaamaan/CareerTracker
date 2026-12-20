@@ -1,3 +1,4 @@
+import { demoAi } from './ai';
 import { createDemoServer, type DemoStore } from './server';
 
 const KEY = 'mycareertrack-demo';
@@ -10,4 +11,4 @@ const tabStore: DemoStore = {
   },
 };
 
-export const handleDemoRequest = createDemoServer(tabStore);
+export const handleDemoRequest = createDemoServer(tabStore, demoAi);

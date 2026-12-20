@@ -187,6 +187,7 @@ export default function NewInterview() {
 
       {/* Autofill from the invitation */}
       <AutofillPanel
+        feature="interview"
         className="mb-8"
         title="Autofill from the invitation"
         description="Paste the email or calendar invite. The round, date, time, interviewers, and link are filled in, and the matching job is picked for you."

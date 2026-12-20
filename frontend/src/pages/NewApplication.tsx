@@ -7,7 +7,7 @@ import { autofillFromText, autofillFromUrl, createJob, generateCoverLetter, type
 import { AddCompanyModal } from '@/components/AddCompanyModal';
 import { MarkdownToolbar } from '@/components/MarkdownToolbar';
 import { DuplicateUrlWarning } from '@/components/DuplicateUrlWarning';
-import { errorMessage } from '@/api/client';
+import { BROWSER_DEMO, errorMessage } from '@/api/client';
 import { Field, FieldCard, OptLabel, ReqStar, Section } from '@/components/form';
 import { fieldInputCls, textareaCls } from '@/lib/formStyles';
 import { companyAvatar, companyInitial, EMPTY_AVATAR } from '@/lib/avatar';
@@ -232,9 +232,12 @@ export default function NewApplication() {
 
       {/* Autofill */}
       <AutofillPanel
+        feature="posting"
         className="mb-8"
         title="Autofill from the posting"
-        description="Paste the link, or paste the posting text for sites that block automated access (like LinkedIn)."
+        description={BROWSER_DEMO
+          ? 'Paste a job posting and AI fills in the form below.'
+          : 'Paste the link, or paste the posting text for sites that block automated access (like LinkedIn).'}
         url={{ placeholder: 'https://boards.greenhouse.io/…', onSubmit: (u) => autofill('url', u) }}
         text={{
           placeholder: 'Paste the full job posting: title, company, description, requirements…',
