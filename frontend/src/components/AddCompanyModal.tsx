@@ -14,7 +14,7 @@ interface AddCompanyModalProps {
 }
 
 export function AddCompanyModal({ initialName = '', onClose, onSave }: AddCompanyModalProps) {
-  const { aiEnabled } = useAppInfo('company');
+  const { aiEnabled } = useAppInfo();
   const [name, setName] = useState(initialName);
   const [about, setAbout] = useState('');
   const [website, setWebsite] = useState('');
@@ -141,7 +141,7 @@ export function AddCompanyModal({ initialName = '', onClose, onSave }: AddCompan
                   placeholder="https://company.com/about"
                   className="min-w-0 flex-1 rounded-[9px] border border-[#ddd7c7] bg-card px-3 py-[9px] font-mono text-[13px] text-foreground outline-none placeholder:font-sans placeholder:text-muted-foreground/50 focus:border-indigo focus:ring-[3px] focus:ring-indigo/10"
                 />
-                <AiButton feature="company" onClick={fillFromWebsite} busy={filling} busyLabel="Reading…" disabled={!website.trim()}>
+                <AiButton onClick={fillFromWebsite} busy={filling} busyLabel="Reading…" disabled={!website.trim()}>
                   Fill details
                 </AiButton>
               </div>

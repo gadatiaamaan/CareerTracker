@@ -613,7 +613,7 @@ export default function JobDetail() {
                 action={
                   <>
                     <CardLink onClick={() => navigate(`/jobs/${id}/edit`)}>Edit</CardLink>
-                    <AiButton feature="coverLetter" onClick={generateLetter} busy={generatingLetter} busyLabel="Writing…">
+                    <AiButton onClick={generateLetter} busy={generatingLetter} busyLabel="Writing…">
                       {job.coverLetter ? 'Regenerate' : 'Draft with AI'}
                     </AiButton>
                   </>

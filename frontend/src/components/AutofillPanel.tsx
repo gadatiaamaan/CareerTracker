@@ -1,5 +1,4 @@
 import { useState, type ReactNode } from 'react';
-import type { AiFeature } from '@/api/app';
 import { BROWSER_DEMO, errorMessage } from '@/api/client';
 import { getSampleText } from '@/api/samples';
 import { Spinner, SparkleIcon } from '@/components/Card';
@@ -9,7 +8,6 @@ import { cn } from '@/lib/utils';
 type Mode = 'url' | 'text';
 
 export interface AutofillPanelProps {
-  feature: AiFeature;
   title: string;
   description: ReactNode;
   /** Offer a link box. Omit for text-only panels (such as interview invitations). */
@@ -36,11 +34,9 @@ const MIN_TEXT = 40;
  * "Fill this form for me" box: paste a link or text, and AI fills in the fields. Shown on New Application,
  * Edit Job, and New Interview. When AI isn't configured, it explains why instead of offering the inputs.
  */
-export function AutofillPanel({ feature, title, description, url: urlOption, text, className }: AutofillPanelProps) {
-  const { aiEnabled, publicDemo } = useAppInfo(feature);
-  // Reading another site's page takes a server, so the browser demo offers only pasted text.
-  const url = BROWSER_DEMO ? undefined : urlOption;
-  const [mode, setMode] = useState<Mode>(url ? 'url' : 'text');
+export function AutofillPanel({ title, description, url, text, className }: AutofillPanelProps) {
+  const { aiEnabled, publicDemo } = useAppInfo();
+  const [mode, setMode] = useState<Mode>(url && !BROWSER_DEMO ? 'url' : 'text');
   const [link, setLink] = useState('');
   const [pasted, setPasted] = useState('');
   const [busy, setBusy] = useState(false);
@@ -155,7 +151,7 @@ export function AutofillPanel({ feature, title, description, url: urlOption, tex
               </div>
             </>
           )}
-          {BROWSER_DEMO && <p className="text-[11.5px] text-muted-foreground">{DEMO_AI_NOTICE}</p>}
+          {BROWSER_DEMO && mode === 'text' && <p className="text-[11.5px] text-muted-foreground">{DEMO_AI_NOTICE}</p>}
           {error && <p role="alert" className="text-[12.5px] text-[#94352a]">{error}</p>}
           {done && !error && <p role="status" className="text-[12.5px] text-[#1a6637]">{done}</p>}
         </div>

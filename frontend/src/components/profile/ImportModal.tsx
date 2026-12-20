@@ -1,6 +1,6 @@
 import { useRef, useState } from 'react';
 import { applyImport, importFromFile, importFromText, type ImportPreview, type ImportResult, type ProfileBasics } from '@/api/profile';
-import { errorMessage } from '@/api/client';
+import { BROWSER_DEMO, errorMessage } from '@/api/client';
 import { Modal } from '@/components/Modal';
 import { Spinner } from '@/components/Card';
 import { boxTextareaCls, primaryButtonCls, secondaryButtonCls } from '@/lib/formStyles';
@@ -32,7 +32,9 @@ interface ImportModalProps {
  * Entries already in the profile are skipped by the server, so importing twice is safe.
  */
 export function ImportModal({ onClose, onImported }: ImportModalProps) {
-  const { aiEnabled, publicDemo } = useAppInfo('import');
+  const { aiEnabled: aiOn, publicDemo } = useAppInfo();
+  // The browser demo imports only the sample files, from saved results, so it needs no AI.
+  const aiEnabled = aiOn || BROWSER_DEMO;
   // Without AI only the LinkedIn export works, so start there.
   const [source, setSource] = useState<Source>(aiEnabled ? 'pdf' : 'linkedin');
   const [text, setText] = useState('');
@@ -158,8 +160,9 @@ export function ImportModal({ onClose, onImported }: ImportModalProps) {
             <textarea
               value={text}
               onChange={(e) => setText(e.target.value)}
+              readOnly={BROWSER_DEMO}
               rows={10}
-              placeholder="Paste your resume, or copy everything from your LinkedIn profile page."
+              placeholder={BROWSER_DEMO ? 'Use the sample below to try this.' : 'Paste your resume, or copy everything from your LinkedIn profile page.'}
               aria-label="Resume text"
               className={boxTextareaCls}
             />
@@ -282,7 +285,9 @@ function SourceHelp({ source }: { source: Source }) {
       )}
       {source === 'text' && <p>Paste a resume, or select everything on your LinkedIn profile page and paste it here.</p>}
       <p className="mt-1.5 text-[11.5px]">
-        {usesAi
+        {BROWSER_DEMO
+          ? 'This demo imports the sample files only, so your own resume stays private. Nothing is saved until you confirm.'
+          : usesAi
           ? 'The text is sent to OpenAI to organize it. Nothing is saved until you confirm.'
           : 'Read on this server without AI. Nothing is saved until you confirm.'}
       </p>

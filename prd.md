@@ -134,7 +134,7 @@ All tailoring works from the job's saved description and the profile. The AI may
 - **Job-link autofill** refuses private, loopback, and link-local addresses (including redirects to them), so a hosted server cannot be used to reach internal services.
 - **Demo:** With the `demo` profile, the sample data (Section 5.10) is loaded on first start into an empty database, and not again once the user has removed it. `DEMO_RESET_CRON` makes a public demo: the data is reset to the sample on every start and on that schedule, and the app tells visitors it is a shared demo.
 - **Hosting platforms:** A `DATABASE_URL` in the `postgres://user:password@host:port/database` form is accepted when `DB_URL` is not set. A Render Blueprint (`render.yaml`) describes a private deployment. `CORS_ALLOWED_ORIGIN` names the one other origin allowed to call the API.
-- **Browser demo:** `netlify.toml` publishes a demo that needs no application server. The frontend answers its own API calls in the browser with the sample data and the same rules. Pasted-text autofill, profile match, and tailored resume work through a Netlify function that keeps the Gemini key private, limits each visitor, and reports when the daily free limit is used up; other AI features are off. Changes last until the tab is closed.
+- **Browser demo:** `netlify.toml` publishes a demo that needs no application server. The frontend answers its own API calls in the browser with the sample data and the same rules. Autofill, profile match, tailored resumes, and cover letters work through a Netlify function that keeps the Gemini key private, limits each visitor, and reports when the daily free limit is used up. Profile import shows a saved result for the sample files. Changes last until the tab is closed.
 - **Waking up:** While the server can't be reached on load, the app shows a starting screen and keeps retrying, then offers **Try again** after two and a half minutes.
 
 ### 5.10 Sample Data and Your Data
@@ -334,7 +334,7 @@ Checked items are covered by automated tests (`server/src/test`) or were verifie
 - [x] After 5 failed sign-ins, the next attempt returns 429.
 - [x] Sign-in from another origin works only for `CORS_ALLOWED_ORIGIN`.
 - [x] The browser demo answers like the API, keeps changes across a refresh, and calls a server only for AI.
-- [x] The demo's AI function refuses other sites, never reveals the key, and the profile's contact details are not sent.
+- [x] The demo's AI function refuses other sites, never reveals the key, and the profile's contact details are not sent. It reads links only from public addresses.
 - [x] While the server is asleep, the app shows the starting screen, then opens by itself when the server answers.
 - [x] Autofill refuses `localhost`, private, and link-local addresses such as `169.254.169.254`.
 - [x] The Docker image serves the app, answers deep links such as `/jobs/3/resume`, and reports healthy.

@@ -120,3 +120,40 @@ test('a failed AI request keeps what the visitor did while waiting', async () =>
   expect(await call('POST /jobs/3/fit')).toMatchObject({ status: 429, data: { message: 'Limit used up' } });
   expect((await call('GET /app')).data.data.jobs).toBe(20);
 });
+
+test('a cover letter uses the profile without contact details and is saved on the job', async () => {
+  const { data: profile } = await call('GET /profile');
+  let sent = '';
+  answer = (request) => { sent = JSON.stringify(request); return { letter: ' Dear team ' }; };
+  expect((await call('POST /jobs/3/cover-letter')).data).toEqual({ coverLetter: 'Dear team' });
+  expect((await call('GET /jobs/3')).data.coverLetter).toBe('Dear team');
+  expect(sent).toContain(profile.skills[0]);
+  for (const contact of [profile.fullName, profile.email, profile.phone]) expect(sent).not.toContain(contact);
+  expect((await call('POST /jobs/cover-letter', { jobTitle: 'Engineer' })).status).toBe(200);
+  expect(sent).toContain('"company":"the company"');
+});
+
+test('interviews, companies, and links are filled in, and bad answers are refused', async () => {
+  let sent: unknown;
+  answer = (request) => { sent = request; return { roundName: 'Phone Screen', interviewDate: 'soon', companyName: 'Acme' }; };
+  expect((await call('POST /interviews/extract', { text: 'invite' })).data).toMatchObject({ roundName: 'Phone Screen', interviewDate: null });
+  expect(sent).toMatchObject({ today: '2027-03-03 (Wednesday)' });
+  expect((await call('POST /companies/autofill', { url: 'https://acme.test' })).data).toEqual({ companyName: 'Acme', about: null });
+  expect((await call('POST /jobs/autofill', { url: 'https://acme.test/job' })).data.companyName).toBe('Acme');
+  expect((await call('POST /jobs/autofill', { url: 'ftp://acme.test' })).status).toBe(400);
+  answer = () => ({});
+  expect((await call('POST /interviews/extract', { text: 'a recipe' })).status).toBe(422);
+  expect((await call('POST /companies/autofill', { url: 'https://acme.test' })).status).toBe(422);
+});
+
+test('resume import shows the sample and never sends a resume to the AI', async () => {
+  let asked = 0;
+  answer = () => { asked += 1; return {}; };
+  const form = (name: string) => { const f = new FormData(); f.append('file', new File(['x'], name)); return f; };
+  const { data } = await call('POST /profile/import/pdf', form('resume-morgan-ellis.pdf'));
+  expect(data.entries).toHaveLength(9);
+  expect((await call('POST /profile/import/apply', { ...data, overwriteBasics: false })).status).toBe(200);
+  expect((await call('POST /profile/import/pdf', form('mine.pdf'))).status).toBe(422);
+  expect((await call('POST /profile/import/text', { text: 'My own resume' })).status).toBe(422);
+  expect(asked).toBe(0);
+});

@@ -35,7 +35,7 @@ export function FitCard({ jobId, analysis, hasDescription, onAnalyzed, onError }
           ? `Analyzed ${new Date(analysis.analyzedAt).toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}`
           : 'See how your profile lines up with this posting before you apply.'}
         action={hasDescription && (
-          <AiButton feature="fit" onClick={run} busy={busy} busyLabel="Analyzing…">{analysis ? 'Re-analyze' : 'Analyze fit'}</AiButton>
+          <AiButton onClick={run} busy={busy} busyLabel="Analyzing…">{analysis ? 'Re-analyze' : 'Analyze fit'}</AiButton>
         )}
       />
       <div className="px-[22px] pb-5">

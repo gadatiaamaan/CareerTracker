@@ -39,7 +39,7 @@ const HEADINGS: [ProfileSection, string][] = [
 ];
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 
-const clean = (value: unknown) => (typeof value === 'string' && value.trim()) || null;
+export const clean = (value: unknown) => (typeof value === 'string' && value.trim()) || null;
 const present = <T,>(value: T | null): value is T => value !== null;
 
 /** One bullet per non-empty line, without leading bullet characters. */
@@ -64,7 +64,7 @@ export function hasProfileContent(profile: Profile): boolean {
 }
 
 /** The profile as prompt text, without contact details. */
-export function profilePrompt(profile: Profile): string {
+export function profilePrompt(profile: Profile, withIds = true): string {
   const lines = [
     clean(profile.headline) && `Headline: ${profile.headline}`,
     clean(profile.summary) && `Summary: ${profile.summary}`,
@@ -76,7 +76,7 @@ export function profilePrompt(profile: Profile): string {
       section = e.section;
       lines.push('', section);
     }
-    lines.push(`[${e.id}] ${e.title}${e.organization ? ` — ${e.organization}` : ''} (${dateRange(e) ?? 'dates not given'})`);
+    lines.push(`${withIds ? `[${e.id}] ` : ''}${e.title}${e.organization ? ` — ${e.organization}` : ''} (${dateRange(e) ?? 'dates not given'})`);
     lines.push(...bulletsOf(e.description).map((b) => `  - ${b}`));
   }
   return lines.join('\n').trim();

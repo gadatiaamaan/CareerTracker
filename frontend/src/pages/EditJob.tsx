@@ -226,7 +226,6 @@ export default function EditJob() {
 
       {/* Autofill (empty fields only) */}
       <AutofillPanel
-        feature="posting"
         className="mb-8"
         title="Fill in missing details from the posting"
         description="Only empty fields are filled; nothing you've saved is overwritten."

@@ -2,6 +2,9 @@
 
 export type AiRequest =
   | { feature: 'posting'; posting: string }
+  | { feature: 'posting' | 'company'; url: string }
+  | { feature: 'interview'; invite: string; today: string }
+  | { feature: 'letter'; title: string; company: string; posting: string; profile: string }
   | { feature: 'fit' | 'resume'; title: string; company: string; posting: string; profile: string };
 
 export interface DemoAi {
@@ -44,6 +47,11 @@ export const demoAi: DemoAi = {
       throw new AiUnavailable(429, quota
         ? `This demo's free AI limit is used up for now. ${EXAMPLE}`
         : `That's a lot of AI requests at once. Try again in a few minutes. ${EXAMPLE}`);
+    }
+    if (res?.status === 422) {
+      throw new AiUnavailable(422, request.feature === 'company'
+        ? "Couldn't read that website. Check the address, or type the details in."
+        : "Couldn't read that page. Some job sites block automated access: paste the posting text instead.");
     }
     throw new AiUnavailable(502, `The AI service did not respond. Please try again. ${EXAMPLE}`);
   },

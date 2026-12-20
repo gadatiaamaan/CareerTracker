@@ -375,14 +375,14 @@ Good to know before relying on it:
 
 [`netlify.toml`](netlify.toml) publishes the [live demo](https://mycareertrack.netlify.app): the same React app, built with `VITE_DEMO=true`, with a stand-in for the API that runs in the visitor's browser ([`frontend/src/demo`](frontend/src/demo)). It opens instantly and needs no application server. The stand-in follows the same status, follow-up, and dashboard rules as the Java services; changes last until the tab is closed. Run its tests with `cd frontend && bun run test`.
 
-Three AI features work in the demo: filling in a job from pasted text, the profile match, and the tailored resume. They go through one Netlify function ([`frontend/netlify/functions/ai.mjs`](frontend/netlify/functions/ai.mjs)) to Google Gemini's free tier, so the key never reaches the browser. To turn them on, add an environment variable in Netlify and redeploy:
+The AI features work in the demo too: autofill from links, pasted postings, interview emails, and company websites, the profile match, tailored resumes, and cover letters. They go through one Netlify function ([`frontend/netlify/functions/ai.mjs`](frontend/netlify/functions/ai.mjs)) to Google Gemini's free tier, so the key never reaches the browser. To turn them on, add an environment variable in Netlify and redeploy:
 
 | Variable | Value |
 |---|---|
 | `DEMO_GEMINI_KEY` | A key from [Google AI Studio](https://aistudio.google.com/apikey). Use a Google project without billing, so it can't cost anything, and not the one your own copy uses, because the free limit is per project |
 | `DEMO_GEMINI_MODEL` | _(optional)_ Another Gemini model; default `gemini-3.5-flash-lite` |
 
-Each visitor can make 6 AI requests every 3 minutes. When the day's free limit is used up, the app says so and points to a saved example. Without a key, the demo shows AI as off. The profile's contact details are never sent.
+Each visitor can make 10 AI requests every 3 minutes. When the day's free limit is used up, the app says so and points to a saved example. Without a key, the demo shows AI as off. The profile's contact details are never sent. Links are read only from public addresses. Profile import shows a saved result for the sample files instead of sending anyone's resume to the free tier.
 
 ---
 

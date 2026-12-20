@@ -1,0 +1,132 @@
+{
+  "source": "pdf",
+  "basics": {
+    "fullName": "Morgan Ellis",
+    "headline": "Full-Stack Engineer · React, TypeScript, Node.js, accessible product UI",
+    "email": "morgan.ellis@example.com",
+    "phone": "(555) 010-4417",
+    "location": "Denver, CO",
+    "linkedinUrl": null,
+    "githubUrl": null,
+    "websiteUrl": null,
+    "summary": "Full-stack engineer with 7 years of experience shipping React and TypeScript products on Node.js and PostgreSQL, most recently in health tech and public transit. I care about fast, accessible interfaces, well-tested APIs, and making complicated workflows feel simple."
+  },
+  "skills": [
+    "TypeScript",
+    "React",
+    "Node.js",
+    "PostgreSQL",
+    "GraphQL",
+    "Next.js",
+    "Python",
+    "Playwright",
+    "Docker",
+    "AWS",
+    "Accessibility (WCAG)",
+    "Storybook",
+    "Redis",
+    "Terraform"
+  ],
+  "entries": [
+    {
+      "section": "EXPERIENCE",
+      "title": "Full-Stack Engineer",
+      "organization": "Tallgrass Health Analytics",
+      "location": "Denver, CO",
+      "startDate": "2022-04-01",
+      "endDate": "2026-11-01",
+      "current": false,
+      "description": "Built a patient-scheduling web app in React and TypeScript used by 40 clinics, cutting no-shows by 18%\nDesigned GraphQL APIs on Node.js and PostgreSQL serving 2M requests a day with p95 latency under 120 ms\nAdded Playwright end-to-end tests to CI, roughly halving production regressions in two quarters\nLed WCAG 2.1 AA accessibility fixes across 60 screens and trained the team on screen-reader testing",
+      "url": null
+    },
+    {
+      "section": "EXPERIENCE",
+      "title": "Software Engineer",
+      "organization": "Larimer Transit Authority",
+      "location": "Denver, CO",
+      "startDate": "2019-07-01",
+      "endDate": "2022-03-01",
+      "current": false,
+      "description": "Shipped a real-time bus tracker in React with WebSockets, used by 90,000 riders a month\nMigrated the legacy PHP fare portal to Node.js and TypeScript with no downtime\nAutomated transit-schedule feed validation in Python, catching errors before they reached riders",
+      "url": null
+    },
+    {
+      "section": "EXPERIENCE",
+      "title": "Freelance Web Developer",
+      "organization": "Self-employed",
+      "location": "Remote",
+      "startDate": "2018-09-01",
+      "endDate": "2019-06-01",
+      "current": false,
+      "description": "Built Next.js marketing sites and a Shopify storefront for four small businesses\nSet up analytics and Core Web Vitals monitoring; every site scored 95+ on Lighthouse performance",
+      "url": null
+    },
+    {
+      "section": "EXPERIENCE",
+      "title": "Web Developer Intern",
+      "organization": "Pinewick Studio",
+      "location": "Boulder, CO",
+      "startDate": "2018-05-01",
+      "endDate": "2018-08-01",
+      "current": false,
+      "description": "Built accessible, responsive websites for six local nonprofits",
+      "url": null
+    },
+    {
+      "section": "PROJECT",
+      "title": "Trailcast",
+      "organization": null,
+      "location": null,
+      "startDate": "2024-02-01",
+      "endDate": null,
+      "current": true,
+      "description": "Progressive web app that forecasts trail conditions from weather and elevation data\nBuilt with Next.js, a Python API, and PostGIS; about 2,400 monthly users",
+      "url": null
+    },
+    {
+      "section": "PROJECT",
+      "title": "Budget Buddy CLI",
+      "organization": null,
+      "location": null,
+      "startDate": "2025-08-01",
+      "endDate": "2025-10-01",
+      "current": false,
+      "description": "Command-line tool in TypeScript that categorizes bank CSV exports and charts monthly spending",
+      "url": null
+    },
+    {
+      "section": "EDUCATION",
+      "title": "B.S. Information Science",
+      "organization": "Rockridge State University",
+      "location": "Greeley, CO",
+      "startDate": "2015-01-01",
+      "endDate": "2019-01-01",
+      "current": false,
+      "description": null,
+      "url": null
+    },
+    {
+      "section": "CERTIFICATION",
+      "title": "Certified Professional in Accessibility Core Competencies (CPACC)",
+      "organization": "IAAP",
+      "location": null,
+      "startDate": "2023-09-01",
+      "endDate": null,
+      "current": false,
+      "description": null,
+      "url": null
+    },
+    {
+      "section": "CERTIFICATION",
+      "title": "Meta Front-End Developer Professional Certificate",
+      "organization": "Coursera",
+      "location": null,
+      "startDate": "2025-06-01",
+      "endDate": null,
+      "current": false,
+      "description": null,
+      "url": null
+    }
+  ],
+  "warnings": []
+}

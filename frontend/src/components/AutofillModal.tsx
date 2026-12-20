@@ -17,7 +17,7 @@ type Mode = 'url' | 'text';
  */
 export function AutofillModal({ onClose }: { onClose: () => void }) {
   const navigate = useNavigate();
-  const { aiEnabled, publicDemo } = useAppInfo('posting');
+  const { aiEnabled, publicDemo } = useAppInfo();
   const [mode, setMode] = useState<Mode>(BROWSER_DEMO ? 'text' : 'url');
   const [url, setUrl] = useState('');
   const [text, setText] = useState('');
@@ -81,7 +81,7 @@ export function AutofillModal({ onClose }: { onClose: () => void }) {
         </>
       }
     >
-      {!BROWSER_DEMO && <div role="tablist" aria-label="Autofill from" className="mb-4 flex gap-1 rounded-[10px] bg-secondary p-1">
+      <div role="tablist" aria-label="Autofill from" className="mb-4 flex gap-1 rounded-[10px] bg-secondary p-1">
         {(['url', 'text'] as const).map((m) => (
           <button
             key={m}
@@ -97,7 +97,7 @@ export function AutofillModal({ onClose }: { onClose: () => void }) {
             {m === 'url' ? 'Job link' : 'Paste posting text'}
           </button>
         ))}
-      </div>}
+      </div>
       {mode === 'url' ? (
         <>
           <input

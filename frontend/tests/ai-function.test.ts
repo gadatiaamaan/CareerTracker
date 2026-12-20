@@ -66,3 +66,14 @@ test('refuses an answer that was cut off', async () => {
   gemini = () => answer('{"score":', 'MAX_TOKENS');
   expect((await post(fit)).status).toBe(502);
 });
+
+test('a letter can be written without a posting or profile, and a bad link is refused', async () => {
+  gemini = () => answer('{"letter":"Hello"}');
+  expect((await post({ feature: 'letter', title: 'Engineer', company: 'Acme' })).status).toBe(200);
+  expect(String(calls[0].init.body)).toContain('No candidate profile is available');
+  expect((await post({ feature: 'letter', title: '', company: 'Acme' })).status).toBe(400);
+  expect((await post({ feature: 'posting', url: 'http://169.254.169.254/' })).status).toBe(422);
+  expect((await post({ feature: 'company', url: 'http://localhost/' })).status).toBe(422);
+  expect((await post({ feature: 'company' })).status).toBe(400);
+  expect(calls).toHaveLength(1);
+});

@@ -3,6 +3,7 @@ import type { Company } from '@/api/companies';
 import type { ImportPreview, ProfileBasics, ProfileEntry } from '@/api/profile';
 import { addDays, daysBetween } from './dates';
 import seed from './seed.json';
+import resumePreview from './resume-preview.json';
 
 type Sample = { /** From the sample data, so "Remove sample data" deletes it. */ sample: boolean };
 
@@ -84,3 +85,4 @@ export function sampleData(today: string): DemoData {
 
 /** What the real API reads from the sample LinkedIn export in public/samples. */
 export const LINKEDIN_PREVIEW = seed.linkedInPreview as ImportPreview;
+export const RESUME_PREVIEW = resumePreview as ImportPreview;

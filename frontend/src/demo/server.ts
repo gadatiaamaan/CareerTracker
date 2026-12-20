@@ -6,15 +6,15 @@
  */
 import type { Job, JobCreateRequest, JobDetail } from '@/api/jobs';
 import type { CompanyRequest } from '@/api/companies';
-import type { Interview, InterviewRequest } from '@/api/interviews';
+import type { Interview, InterviewAutofill, InterviewRequest } from '@/api/interviews';
 import type { DashboardSummary } from '@/api/dashboard';
-import type { AiFeature, DataSummary } from '@/api/app';
+import type { DataSummary } from '@/api/app';
 import type { ImportApply, Profile, ProfileBasics, ProfileEntry, ProfileEntryInput, ProfileInput } from '@/api/profile';
 import { SAMPLE_FILES } from '../api/samples';
-import { emptyData, LINKEDIN_PREVIEW, sampleData, type DemoData, type JobRow } from './data';
+import { emptyData, LINKEDIN_PREVIEW, RESUME_PREVIEW, sampleData, type DemoData, type JobRow } from './data';
 import { addDays, toIsoDate, toIsoDateTime, weekStart } from './dates';
-import { AiUnavailable, type DemoAi } from './ai';
-import { assembleResume, hasProfileContent, profilePrompt, toAutofillResult, toFitAnalysis, type FitDraft, type ResumeDraft } from './tailoring';
+import { AiUnavailable, type AiRequest, type DemoAi } from './ai';
+import { assembleResume, clean, hasProfileContent, profilePrompt, toAutofillResult, toFitAnalysis, type FitDraft, type ResumeDraft } from './tailoring';
 
 const STATUSES = ['Wishlist', 'Applied', 'Interview', 'Offer', 'Rejected', 'Withdrawn'];
 const SUBMITTED = ['Applied', 'Interview', 'Offer', 'Rejected'];
@@ -23,9 +23,7 @@ const SECTIONS = ['EXPERIENCE', 'PROJECT', 'EDUCATION', 'CERTIFICATION', 'VOLUNT
 const BASICS = ['fullName', 'headline', 'email', 'phone', 'location', 'linkedinUrl', 'githubUrl', 'websiteUrl', 'summary'] as const;
 const URL_FIELDS = ['linkedinUrl', 'githubUrl', 'websiteUrl'] as const;
 const HTTP_URL = /^https?:\/\/\S+$/i;
-const AI_OFF = 'This AI feature is turned off in the demo. The sample jobs include example AI results.';
-/** The AI features the demo offers, when its Netlify function has a key. The rest need the full app. */
-const AI_FEATURES: AiFeature[] = ['posting', 'fit', 'resume'];
+const AI_OFF = 'AI features are turned off in this demo. The sample jobs include example AI results.';
 
 export interface DemoRequest {
   method: string;
@@ -59,7 +57,6 @@ class Csv {
 
 const bad = (message: string) => new HttpError(400, message);
 const notFound = (what: string) => new HttpError(404, `${what} not found`);
-const clean = (value: string | null | undefined) => value?.trim() || null;
 const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
 
 /** Ascending, with missing values last (first when descending, like PostgreSQL). */
@@ -445,18 +442,78 @@ export function createDemoServer(store: DemoStore, ai: DemoAi, now: () => Date =
     };
   }
 
+  /** Saved results for the sample files. A visitor's own resume is never sent to the AI. */
   function previewImport(body: unknown) {
     const file = body instanceof FormData ? body.get('file') : null;
     if (file instanceof File && file.name === SAMPLE_FILES.linkedInExport) return LINKEDIN_PREVIEW;
-    throw new HttpError(422, 'This demo can only read the sample LinkedIn export. Choose the sample file to try it.');
+    if (file instanceof File && file.name === SAMPLE_FILES.resumePdf) return RESUME_PREVIEW;
+    throw new HttpError(422, 'This demo can only read the sample files. Use the sample to try it.');
+  }
+
+  function previewTextImport(text: string) {
+    if (text?.includes(RESUME_PREVIEW.basics.email!)) return { ...RESUME_PREVIEW, source: 'text' };
+    throw new HttpError(422, 'This demo can only read the sample resume. Use the sample to try it.');
   }
 
   // ── AI ─────────────────────────────────────────────────────────────────────
 
-  async function extractPosting(text: string) {
+  async function ask<T>(request: AiRequest): Promise<Partial<T>> {
     if (!(await ai.available())) throw new HttpError(503, AI_OFF);
-    const result = toAutofillResult(await ai.ask({ feature: 'posting', posting: requireText('text', text, 50_000) }) as object);
+    return await ai.ask(request) as Partial<T>;
+  }
+
+  const webAddress = (url: string) => {
+    if (!HTTP_URL.test(clean(url) ?? '')) throw bad('url: Must start with http:// or https://');
+    return url.trim();
+  };
+
+  async function extractPosting(request: AiRequest) {
+    const result = toAutofillResult(await ask(request));
     if (!result) throw new HttpError(422, "That doesn't look like a job posting. Check the text and try again.");
+    return result;
+  }
+
+  async function describeCompany(url: string) {
+    const result = await ask<{ companyName: string; about: string }>({ feature: 'company', url: webAddress(url) });
+    const company = { companyName: clean(result.companyName), about: clean(result.about) };
+    if (!company.companyName && !company.about) {
+      throw new HttpError(422, "Couldn't find company details on that page. Try the company's About page.");
+    }
+    return company;
+  }
+
+  async function extractInterview(text: string): Promise<InterviewAutofill> {
+    const invite = requireText('text', text, 50_000);
+    const weekday = now().toLocaleDateString('en-US', { weekday: 'long' });
+    const result = await ask<InterviewAutofill>({ feature: 'interview', invite, today: `${today()} (${weekday})` });
+    const date = clean(result.interviewDate);
+    const interview = {
+      roundName: clean(result.roundName),
+      interviewDate: date && /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(date)) ? date : null,
+      companyName: clean(result.companyName),
+      jobTitle: clean(result.jobTitle),
+      notes: clean(result.notes),
+    };
+    if (!interview.roundName && !interview.companyName && !interview.interviewDate) {
+      throw new HttpError(422, "That doesn't look like an interview invitation. Check the text and try again.");
+    }
+    return interview;
+  }
+
+  async function writeLetter(title: string, company: string, posting: string | null | undefined) {
+    const profile = toProfile();
+    const { letter } = await ask<{ letter: string }>({
+      feature: 'letter', title, company, posting: clean(posting) ?? '',
+      profile: hasProfileContent(profile) ? profilePrompt(profile, false) : '',
+    });
+    if (!clean(letter)) throw new HttpError(502, 'The AI service returned an empty answer. Please try again.');
+    return { coverLetter: clean(letter)! };
+  }
+
+  async function writeJobLetter(id: number) {
+    const job = findJob(id);
+    const result = await writeLetter(job.jobTitle, companyName(job), job.jobDescription);
+    findJob(id).coverLetter = result.coverLetter;
     return result;
   }
 
@@ -468,11 +525,10 @@ export function createDemoServer(store: DemoStore, ai: DemoAi, now: () => Date =
       throw bad("Add the job description first: tailoring needs the posting's requirements.");
     }
     if (!hasProfileContent(profile)) throw bad('Add your experience and skills on the Profile page first.');
-    if (!(await ai.available())) throw new HttpError(503, AI_OFF);
-    const draft = await ai.ask({
+    const draft = await ask({
       feature, title: job.jobTitle, company: companyName(job), posting: job.jobDescription!, profile: profilePrompt(profile),
     });
-    return { job: findJob(id), profile, draft: draft as object };
+    return { job: findJob(id), profile, draft };
   }
 
   async function analyzeFit(id: number) {
@@ -519,11 +575,10 @@ export function createDemoServer(store: DemoStore, ai: DemoAi, now: () => Date =
   // ── Routes ─────────────────────────────────────────────────────────────────
 
   type Handler = (ids: number[], body: never, query: URLSearchParams, section: string) => unknown;
-  const aiOff = () => { throw new HttpError(503, AI_OFF); };
 
   const routes: [string, Handler][] = [
     ['GET /auth/status', () => ({ authEnabled: false, authenticated: true })],
-    ['GET /app', async () => ({ aiEnabled: await ai.available(), aiFeatures: AI_FEATURES, publicDemo: true, data: summary() })],
+    ['GET /app', async () => ({ aiEnabled: await ai.available(), publicDemo: true, data: summary() })],
     ['POST /app/sample-data', loadSample],
     ['DELETE /app/sample-data', removeSample],
     ['POST /app/delete-all-data', (_, body: { confirm: string }) => {
@@ -629,12 +684,17 @@ export function createDemoServer(store: DemoStore, ai: DemoAi, now: () => Date =
     ['POST /profile/import/linkedin', (_, body) => previewImport(body)],
     ['POST /profile/import/apply', (_, body: ImportApply) => applyImport(body)],
 
-    ['POST /jobs/extract', (_, body: { text: string }) => extractPosting(body.text)],
+    ['POST /jobs/extract', (_, body: { text: string }) => extractPosting({ feature: 'posting', posting: requireText('text', body.text, 50_000) })],
+    ['POST /jobs/autofill', (_, body: { url: string }) => extractPosting({ feature: 'posting', url: webAddress(body.url) })],
     ['POST /jobs/:id/fit', ([id]) => analyzeFit(id)],
     ['POST /jobs/:id/resume', ([id]) => tailorResume(id)],
-    ...['/jobs/autofill', '/jobs/cover-letter', '/jobs/:id/cover-letter',
-      '/companies/autofill', '/interviews/extract', '/profile/import/text', '/profile/import/pdf']
-      .map((path): [string, Handler] => [`POST ${path}`, aiOff]),
+    ['POST /jobs/:id/cover-letter', ([id]) => writeJobLetter(id)],
+    ['POST /jobs/cover-letter', (_, body: { jobTitle: string; companyName?: string; jobDescription?: string }) =>
+      writeLetter(requireText('jobTitle', body.jobTitle, 255), clean(body.companyName) ?? 'the company', body.jobDescription)],
+    ['POST /companies/autofill', (_, body: { url: string }) => describeCompany(body.url)],
+    ['POST /interviews/extract', (_, body: { text: string }) => extractInterview(body.text)],
+    ['POST /profile/import/text', (_, body: { text: string }) => previewTextImport(body.text)],
+    ['POST /profile/import/pdf', (_, body) => previewImport(body)],
   ];
   const matchers = routes.map(([route, handler]) => ({
     pattern: new RegExp(`^${route.replace(':section', '(?<section>[A-Z]+)').replaceAll(':id', '(\\d+)')}$`),

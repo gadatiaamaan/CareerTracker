@@ -111,9 +111,9 @@ export default function Settings() {
             </p>
             {BROWSER_DEMO && aiEnabled ? (
               <p>
-                Try job autofill, profile match, and tailored resumes. They use Google Gemini's free tier, so there's a daily
+                Autofill, profile match, tailored resumes, and cover letters use Google Gemini's free tier, so there's a daily
                 limit, and Google may use what you enter to improve its products. Your job and profile text is sent, but never
-                the profile's name, email, phone, or links. Cover letters and the other AI features are in the full app.
+                the profile's name, email, phone, or links. Profile import shows a saved example.
               </p>
             ) : aiEnabled ? (
               <p>Autofill, fit analysis, tailored resumes, cover letters, and resume import are available. They use OpenAI with your API key.</p>
