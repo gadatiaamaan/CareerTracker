@@ -1,4 +1,4 @@
-# Testing CareerTracker by Hand
+# Testing MyCareerTrack by Hand
 
 A walkthrough of every feature using the built-in sample data. It takes about 20 minutes, and it doubles as a demo script for interviews.
 

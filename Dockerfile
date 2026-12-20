@@ -1,5 +1,5 @@
-# Builds CareerTracker into one image: the React app is served by the Spring Boot server.
-#   docker build -t careertracker .
+# Builds MyCareerTrack into one image: the React app is served by the Spring Boot server.
+#   docker build -t mycareertrack .
 #   docker compose --profile app up -d     (app + database)
 
 # ── 1. Frontend ───────────────────────────────────────────────────────────────
@@ -23,10 +23,10 @@ RUN ./mvnw -B -q -DskipTests package && cp target/server-*.jar /app/app.jar
 
 # ── 3. Runtime ────────────────────────────────────────────────────────────────
 FROM eclipse-temurin:21-jre
-RUN useradd --system --uid 10001 careertracker
+RUN useradd --system --uid 10001 mycareertrack
 WORKDIR /app
 COPY --from=backend /app/app.jar app.jar
-USER careertracker
+USER mycareertrack
 ENV PORT=8080 \
     JAVA_TOOL_OPTIONS="-XX:MaxRAMPercentage=75 -XX:+ExitOnOutOfMemoryError"
 EXPOSE 8080

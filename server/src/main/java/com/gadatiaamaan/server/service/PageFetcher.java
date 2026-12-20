@@ -21,7 +21,7 @@ public class PageFetcher {
 
     private static final Logger log = LoggerFactory.getLogger(PageFetcher.class);
     private static final int FETCH_TIMEOUT_MS = 12_000;
-    private static final String USER_AGENT = "Mozilla/5.0 (compatible; CareerTracker/1.0)";
+    private static final String USER_AGENT = "Mozilla/5.0 (compatible; MyCareerTrack/1.0)";
     private static final int MAX_REDIRECTS = 5;
 
     private final boolean allowPrivateUrls;

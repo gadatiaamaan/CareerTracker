@@ -98,7 +98,7 @@ public class JobController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate from,
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate to,
             @RequestParam(defaultValue = "true") boolean includeArchived) {
-        String filename = "careertracker-applications-" + LocalDate.now(clock) + ".csv";
+        String filename = "mycareertrack-applications-" + LocalDate.now(clock) + ".csv";
         return ResponseEntity.ok()
                 .header(HttpHeaders.CONTENT_DISPOSITION, "attachment; filename=\"" + filename + "\"")
                 .contentType(new MediaType("text", "csv", StandardCharsets.UTF_8))

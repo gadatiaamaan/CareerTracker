@@ -40,7 +40,7 @@ public class AuthService {
         this.passwordHash = Texts.isBlank(password) ? null : sha256(password);
         this.clock = clock;
         if (passwordHash == null) {
-            log.warn("APP_PASSWORD is not set, so sign-in is disabled. Set it before exposing CareerTracker beyond your own computer.");
+            log.warn("APP_PASSWORD is not set, so sign-in is disabled. Set it before exposing MyCareerTrack beyond your own computer.");
         }
     }
 

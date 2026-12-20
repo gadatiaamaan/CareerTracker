@@ -23,7 +23,7 @@ export function DataBanner({ onDataChanged, onError }: { onDataChanged: () => vo
   if (data.empty) {
     return (
       <section className="mb-9 rounded-[14px] border border-[#d8dafd] bg-gradient-to-b from-[#eef0ff] to-white px-6 py-5">
-        <h2 className="m-0 text-[16px] font-semibold text-foreground">Welcome to CareerTracker</h2>
+        <h2 className="m-0 text-[16px] font-semibold text-foreground">Welcome to MyCareerTrack</h2>
         <p className="mt-1 max-w-[680px] text-[13.5px] leading-[1.6] text-secondary-foreground">
           Start your own search by adding your first application and filling in your profile, or load a sample job search
           to see every feature first. You can remove the sample data later in one click, and anything you add is kept.

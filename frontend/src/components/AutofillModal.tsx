@@ -126,7 +126,7 @@ export function AutofillModal({ onClose }: { onClose: () => void }) {
             className={boxTextareaCls}
           />
           <p className="mt-2 text-[12px] text-muted-foreground">
-            Works for any site, and for jobs you applied to before you started using CareerTracker.{' '}
+            Works for any site, and for jobs you applied to before you started using MyCareerTrack.{' '}
             <button type="button" onClick={pasteSample} className="cursor-pointer text-indigo hover:underline">Paste a sample posting</button>
           </p>
         </>

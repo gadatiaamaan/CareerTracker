@@ -100,10 +100,10 @@ class ProfileApiTests extends IntegrationTestSupport {
     @Test
     void updatesAndDeletesEntries() throws Exception {
         long id = createEntry("PROJECT", "Side project", null, null, null, false);
-        sendJson(put("/api/profile/entries/{id}", id), Map.of("section", "PROJECT", "title", "CareerTracker",
-                "description", "Built it", "url", "https://example.com/careertracker"))
+        sendJson(put("/api/profile/entries/{id}", id), Map.of("section", "PROJECT", "title", "MyCareerTrack",
+                "description", "Built it", "url", "https://example.com/mycareertrack"))
                 .andExpect(status().isOk())
-                .andExpect(jsonPath("$.title").value("CareerTracker"));
+                .andExpect(jsonPath("$.title").value("MyCareerTrack"));
         mvc.perform(delete("/api/profile/entries/{id}", id)).andExpect(status().isNoContent());
         mvc.perform(delete("/api/profile/entries/{id}", id)).andExpect(status().isNotFound());
     }

@@ -32,9 +32,9 @@ export default function Navbar({ authEnabled, onSignedOut }: NavbarProps) {
         {/* Brand */}
         <NavLink to="/" className="flex items-center gap-2.5 text-[15px] font-semibold tracking-[-0.01em] text-foreground no-underline">
           <div className="grid size-[22px] shrink-0 place-items-center rounded-[6px] bg-foreground font-mono text-[12px] font-medium text-background">
-            T
+            M
           </div>
-          <span>CareerTracker</span>
+          <span>MyCareerTrack</span>
         </NavLink>
 
         {/* Nav links */}

@@ -8,7 +8,7 @@
 export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? '/api';
 
 /** Fired when the API answers 401, so the app can show the sign-in page. */
-export const UNAUTHORIZED_EVENT = 'careertracker:unauthorized';
+export const UNAUTHORIZED_EVENT = 'mycareertrack:unauthorized';
 
 /** Error thrown for non-2xx responses; `message` carries the backend's explanation when available. */
 export class ApiError extends Error {

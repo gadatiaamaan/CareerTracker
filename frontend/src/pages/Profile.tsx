@@ -141,7 +141,7 @@ export default function Profile() {
         <div>
           <h1 className="m-0 text-[28px] font-semibold tracking-[-0.02em] text-foreground">Profile</h1>
           <p className="mt-1 max-w-[640px] text-[13.5px] text-muted-foreground">
-            Your experience, education, and skills. CareerTracker uses them to tailor resumes and cover letters, and never adds anything that isn’t here.
+            Your experience, education, and skills. MyCareerTrack uses them to tailor resumes and cover letters, and never adds anything that isn’t here.
           </p>
         </div>
         <button type="button" onClick={() => setImporting(true)} className={secondaryButtonCls}>

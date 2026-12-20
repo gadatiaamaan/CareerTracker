@@ -5,7 +5,7 @@
 services:
   # Your private tracker. Sign-in is required.
   - type: web
-    name: careertracker
+    name: mycareertrack
     runtime: docker
     plan: free            # sleeps after 15 idle minutes; the first request then takes about a minute
     dockerfilePath: ./Dockerfile
@@ -13,7 +13,7 @@ services:
     envVars:
       - key: DATABASE_URL
         fromDatabase:
-          name: careertracker-db
+          name: mycareertrack-db
           property: connectionString
       - key: APP_PASSWORD
         generateValue: true
@@ -30,7 +30,7 @@ services:
   # and AI is off so nobody can spend your OpenAI credit. Uncomment this block and the demo database below.
   # Render allows one free database per workspace, so one of the two databases has to be on a paid plan.
   # - type: web
-  #   name: careertracker-demo
+  #   name: mycareertrack-demo
   #   runtime: docker
   #   plan: free
   #   dockerfilePath: ./Dockerfile
@@ -38,7 +38,7 @@ services:
   #   envVars:
   #     - key: DATABASE_URL
   #       fromDatabase:
-  #         name: careertracker-demo-db
+  #         name: mycareertrack-demo-db
   #         property: connectionString
   #     - key: SPRING_PROFILES_ACTIVE
   #       value: demo
@@ -54,14 +54,14 @@ services:
 databases:
   # Render's free PostgreSQL expires 30 days after creation. For your real job search, change the plan to a
   # paid one (or back up regularly; see README, "Backup and Restore").
-  - name: careertracker-db
-    databaseName: careertracker
+  - name: mycareertrack-db
+    databaseName: mycareertrack
     plan: free
     postgresMajorVersion: "17"
     ipAllowList: []       # reachable only from your Render services
 
-  # - name: careertracker-demo-db
-  #   databaseName: careertracker_demo
+  # - name: mycareertrack-demo-db
+  #   databaseName: mycareertrack_demo
   #   plan: free
   #   postgresMajorVersion: "17"
   #   ipAllowList: []

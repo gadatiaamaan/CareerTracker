@@ -1,6 +1,6 @@
-# CareerTracker User Guide
+# MyCareerTrack User Guide
 
-Everything CareerTracker does, screen by screen. To install it, see the [Setup Guide](SETUP.md).
+Everything MyCareerTrack does, screen by screen. To install it, see the [Setup Guide](SETUP.md).
 
 The screenshots show the built-in sample data: the job search of Morgan Ellis, a fictional full-stack engineer. Every name, company, and phone number in it is made up.
 
@@ -51,7 +51,7 @@ Archived jobs never appear on the Dashboard.
 
 Choose **New application** in the top bar. The fastest way is **Autofill from the posting**:
 
-- **Link:** paste the job's URL and CareerTracker reads the page.
+- **Link:** paste the job's URL and MyCareerTrack reads the page.
 - **Paste text:** for sites that block automated reading (LinkedIn, Workday) or postings that have closed, select the whole posting, copy it, and paste it here.
 
 The title, company, description, salary, and source are filled in for you. Review them before saving. If the company isn't in your list yet, the company box offers **Add one now**, and the Add Company dialog opens with the name already filled in. There you can also paste the company's website and choose **Fill details** to get a short summary of what the company does.

@@ -1,4 +1,4 @@
-# Product Requirements Document (PRD): CareerTracker
+# Product Requirements Document (PRD): MyCareerTrack
 
 ## 1. Problem
 

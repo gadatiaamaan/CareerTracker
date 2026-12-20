@@ -11,8 +11,8 @@
     <groupId>com.gadatiaamaan</groupId>
     <artifactId>server</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>careertracker-server</name>
-    <description>REST API for CareerTracker, a personal job application tracker.</description>
+    <name>mycareertrack-server</name>
+    <description>REST API for MyCareerTrack, a personal job application tracker.</description>
     <properties>
         <java.version>21</java.version>
         <spring-ai.version>1.0.0</spring-ai.version>

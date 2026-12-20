@@ -181,7 +181,7 @@ export function setFollowUp(id: number, followUpDate: string | null): Promise<Jo
 
 /** Downloads applications as CSV, optionally limited to an applied-date range (YYYY-MM-DD, inclusive). */
 export function exportJobsCsv(range: { from?: string; to?: string } = {}): Promise<void> {
-  return download('/jobs/export', { query: range, errorMessage: 'Failed to export' }, 'careertracker-applications.csv');
+  return download('/jobs/export', { query: range, errorMessage: 'Failed to export' }, 'mycareertrack-applications.csv');
 }
 
 // ── AI helpers ───────────────────────────────────────────────────────────────

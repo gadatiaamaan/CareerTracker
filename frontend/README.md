@@ -1,6 +1,6 @@
-# CareerTracker — Frontend
+# MyCareerTrack — Frontend
 
-React 19 + TypeScript single-page app for CareerTracker, built with Vite, Tailwind CSS v4, and shadcn/ui.
+React 19 + TypeScript single-page app for MyCareerTrack, built with Vite, Tailwind CSS v4, and shadcn/ui.
 
 See the [root README](../README.md) for full setup, including the backend.
 

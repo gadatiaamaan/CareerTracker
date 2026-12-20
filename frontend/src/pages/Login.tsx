@@ -27,8 +27,8 @@ export default function Login({ onSignedIn }: { onSignedIn: () => void }) {
     <main className="grid min-h-screen place-items-center px-4">
       <form onSubmit={submit} className="w-full max-w-[360px] rounded-2xl border border-border bg-card p-7 shadow-[0_12px_40px_-16px_rgba(31,29,26,.25)]">
         <div className="mb-5 flex items-center gap-2.5 text-[15px] font-semibold">
-          <div className="grid size-[22px] place-items-center rounded-[6px] bg-foreground font-mono text-[12px] text-background">T</div>
-          CareerTracker
+          <div className="grid size-[22px] place-items-center rounded-[6px] bg-foreground font-mono text-[12px] text-background">M</div>
+          MyCareerTrack
         </div>
         <h1 className="mb-1 text-[20px] font-semibold tracking-[-0.01em]">Sign in</h1>
         <p className="mb-5 text-[13px] text-muted-foreground">This is a private job search tracker.</p>

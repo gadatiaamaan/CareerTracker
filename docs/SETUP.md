@@ -1,6 +1,6 @@
-# Setup Guide: Run CareerTracker for Yourself
+# Setup Guide: Run MyCareerTrack for Yourself
 
-CareerTracker is free and open source (MIT). Your copy keeps your data in your own database: nothing is shared with anyone, and there is no account to create.
+MyCareerTrack is free and open source (MIT). Your copy keeps your data in your own database: nothing is shared with anyone, and there is no account to create.
 
 Pick the option that fits:
 
@@ -21,8 +21,8 @@ No Java or Node.js needed; Docker builds and runs everything.
 1. **Install** [Git](https://git-scm.com/downloads) and [Docker Desktop](https://www.docker.com/products/docker-desktop/), then start Docker Desktop.
 2. **Download the code:**
    ```bash
-   git clone https://github.com/gadatiaamaan/CareerTracker.git
-   cd CareerTracker
+   git clone https://github.com/gadatiaamaan/MyCareerTrack.git
+   cd MyCareerTrack
    ```
 3. **(Optional) Turn on AI:** copy the settings file and add a key ([how to get one](#turn-on-the-ai-features)):
    ```bash
@@ -52,7 +52,7 @@ The repository includes a [Render Blueprint](../render.yaml) that creates the ap
 2. **Create a Render account** at [render.com](https://render.com) and connect your GitHub.
 3. In Render, choose **New → Blueprint**, select your repository, and confirm.
 4. When asked for `OPENAI_API_KEY`, paste your key, or leave it empty to run without AI. To use Gemini instead, see [AI on a hosted copy](#ai-on-a-hosted-copy).
-5. When the deploy finishes, open the **careertracker** service, go to **Environment**, and copy the generated **`APP_PASSWORD`**. Open the service's URL and sign in with it.
+5. When the deploy finishes, open the **mycareertrack** service, go to **Environment**, and copy the generated **`APP_PASSWORD`**. Open the service's URL and sign in with it.
 
 Good to know before relying on it:
 
@@ -67,8 +67,8 @@ Any other host that runs a Docker container with PostgreSQL works too (Railway, 
 Requirements: Java 21, Node.js 22 (or [Bun](https://bun.sh)), and Docker.
 
 ```bash
-git clone https://github.com/gadatiaamaan/CareerTracker.git
-cd CareerTracker
+git clone https://github.com/gadatiaamaan/MyCareerTrack.git
+cd MyCareerTrack
 docker compose up -d                               # PostgreSQL only
 
 cp server/.env.example server/.env                 # optional: add an AI key
@@ -101,7 +101,7 @@ SPRING_AI_OPENAI_CHAT_COMPLETIONS_PATH=/v1beta/openai/chat/completions
 OPENAI_MODEL=gemini-3.5-flash-lite
 ```
 
-The free tier has rate limits, and Google may use free-tier requests to improve its products. CareerTracker never sends your email address or phone number. If Google retires the model, pick a current one from Google AI Studio.
+The free tier has rate limits, and Google may use free-tier requests to improve its products. MyCareerTrack never sends your email address or phone number. If Google retires the model, pick a current one from Google AI Studio.
 
 Any other OpenAI-compatible service works the same way (for example Groq, or a local model through Ollama): set its key, base URL, and model.
 
@@ -123,7 +123,7 @@ On Render (or any host), add the same variables in the service's **Environment**
 - **Quick copy of your applications:** All Jobs → **Export CSV**.
 - **Full backup** (everything, including your profile), with Option A or C:
   ```bash
-  docker exec careertracker-postgres pg_dump -U postgres -Fc careertracker > careertracker-backup.dump
+  docker exec mycareertrack-postgres pg_dump -U postgres -Fc careertracker > mycareertrack-backup.dump
   ```
   Restoring, and backing up a hosted database, are covered in the README's [Backup and Restore](../README.md#backup-and-restore).
 - **Updating:** `git pull`, then rebuild (Option A: `docker compose --profile app up -d --build`; Render redeploys automatically when your GitHub copy changes). Database changes are applied automatically and never delete your data.

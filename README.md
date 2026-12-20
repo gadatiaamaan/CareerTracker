@@ -1,6 +1,6 @@
-# CareerTracker
+# MyCareerTrack
 
-[![CI](https://github.com/gadatiaamaan/CareerTracker/actions/workflows/ci.yml/badge.svg)](https://github.com/gadatiaamaan/CareerTracker/actions/workflows/ci.yml)
+[![CI](https://github.com/gadatiaamaan/MyCareerTrack/actions/workflows/ci.yml/badge.svg)](https://github.com/gadatiaamaan/MyCareerTrack/actions/workflows/ci.yml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 ![Java 21](https://img.shields.io/badge/Java-21-orange)
 ![Spring Boot 3.5](https://img.shields.io/badge/Spring%20Boot-3.5-6DB33F)
@@ -9,11 +9,11 @@
 
 > Built by [gadatiaamaan](https://github.com/gadatiaamaan)
 
-CareerTracker is an open-source, single-user job search tracker. It keeps your whole search in one place (companies, postings, deadlines, interviews, notes, and follow-ups), and it uses your profile to tailor a resume and cover letter to each posting **without inventing anything you didn't enter**.
+MyCareerTrack is an open-source, single-user job search tracker. It keeps your whole search in one place (companies, postings, deadlines, interviews, notes, and follow-ups), and it uses your profile to tailor a resume and cover letter to each posting **without inventing anything you didn't enter**.
 
 It's a full-stack application: a React + TypeScript frontend, a Spring Boot REST API, PostgreSQL, and optional AI features (OpenAI, or Google Gemini's free tier). Run it on your own computer with no login, or host it as a single Docker image behind a password.
 
-![CareerTracker dashboard](docs/screenshots/dashboard.png)
+![MyCareerTrack dashboard](docs/screenshots/dashboard.png)
 
 | | |
 |---|---|
@@ -28,8 +28,8 @@ It's a full-stack application: a React + TypeScript frontend, a Spring Boot REST
 With [Docker Desktop](https://www.docker.com/products/docker-desktop/) running:
 
 ```bash
-git clone https://github.com/gadatiaamaan/CareerTracker.git
-cd CareerTracker
+git clone https://github.com/gadatiaamaan/MyCareerTrack.git
+cd MyCareerTrack
 docker compose --profile app up -d --build
 ```
 
@@ -180,7 +180,7 @@ Open http://localhost:8080 and choose **Load sample data** to explore, or start 
 ## Project Structure
 
 ```
-CareerTracker/
+MyCareerTrack/
 ├── .github/workflows/ci.yml           # CI: backend tests, frontend lint and build
 ├── frontend/                          # React + Vite frontend
 │   └── src/
@@ -205,7 +205,7 @@ CareerTracker/
 ├── UI Designs/                        # Static HTML screen mockups
 ├── Dockerfile                         # Production image (frontend bundled into the JAR)
 ├── docker-compose.yml                 # Local PostgreSQL (+ the app with --profile app)
-├── CareerTracker.postman_collection.json
+├── MyCareerTrack.postman_collection.json
 └── CLAUDE.md                          # AI assistant guidance
 ```
 
@@ -226,8 +226,8 @@ This section is for developers. To simply use the app, the [Setup Guide](docs/SE
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/gadatiaamaan/CareerTracker.git
-cd CareerTracker
+git clone https://github.com/gadatiaamaan/MyCareerTrack.git
+cd MyCareerTrack
 ```
 
 ### 2. Start PostgreSQL
@@ -337,11 +337,11 @@ The `Dockerfile` builds the frontend and bundles it into the Spring Boot JAR, so
 docker compose --profile app up -d --build      # http://localhost:8080
 
 # Or build the image for any container host:
-docker build -t careertracker .
+docker build -t mycareertrack .
 docker run -p 8080:8080 \
   -e DB_URL=jdbc:postgresql://<host>:5432/careertracker -e DB_USERNAME=... -e DB_PASSWORD=... \
   -e APP_PASSWORD=<a long passphrase> -e SESSION_COOKIE_SECURE=true -e FORWARD_HEADERS_STRATEGY=native \
-  -e OPENAI_API_KEY=sk-... careertracker
+  -e OPENAI_API_KEY=sk-... mycareertrack
 ```
 
 It runs on any host that runs a container and offers PostgreSQL (Render, Railway, Fly.io, a VPS). Use the platform's managed PostgreSQL and HTTPS.
@@ -376,13 +376,13 @@ Good to know before relying on it:
 Back up the whole database to a file (run from anywhere; the container must be running):
 
 ```bash
-docker exec careertracker-postgres pg_dump -U postgres -Fc careertracker > careertracker-$(date +%F).dump
+docker exec mycareertrack-postgres pg_dump -U postgres -Fc careertracker > mycareertrack-$(date +%F).dump
 ```
 
 Restore a backup, replacing the current data:
 
 ```bash
-docker exec -i careertracker-postgres pg_restore -U postgres -d careertracker --clean --if-exists --no-owner < careertracker-YYYY-MM-DD.dump
+docker exec -i mycareertrack-postgres pg_restore -U postgres -d careertracker --clean --if-exists --no-owner < mycareertrack-YYYY-MM-DD.dump
 ```
 
 Stop the backend before restoring. Keep backups somewhere other than the Docker volume.
@@ -390,7 +390,7 @@ Stop the backend before restoring. Keep backups somewhere other than the Docker 
 For a hosted database, copy its external connection URL from the provider (on Render: the database's **Connect → External Database URL**) and run the same tools against it, for example with Docker's `postgres:17` image:
 
 ```bash
-docker run --rm postgres:17 pg_dump -Fc "<external database URL>" > careertracker-$(date +%F).dump
+docker run --rm postgres:17 pg_dump -Fc "<external database URL>" > mycareertrack-$(date +%F).dump
 ```
 
 ---

@@ -1,12 +1,13 @@
 # Local PostgreSQL for development:       docker compose up -d
 # The whole app (built from the Dockerfile): docker compose --profile app up -d --build
 #   then open http://localhost:8080. Secrets come from server/.env when it exists.
+# The project, database, and volume keep the app's original name so existing local data still loads.
 name: careertracker
 
 services:
   postgres:
     image: postgres:17-alpine
-    container_name: careertracker-postgres
+    container_name: mycareertrack-postgres
     environment:
       POSTGRES_DB: careertracker
       POSTGRES_USER: postgres
@@ -24,7 +25,7 @@ services:
   app:
     profiles: [app]
     build: .
-    container_name: careertracker-app
+    container_name: mycareertrack-app
     depends_on:
       postgres:
         condition: service_healthy

@@ -1,4 +1,4 @@
-# CareerTracker at a Glance
+# MyCareerTrack at a Glance
 
 **A job search tracker that keeps every application in one place and uses AI to tailor resumes to each job, without ever making anything up.**
 
@@ -8,7 +8,7 @@
 
 Job hunting scatters information across LinkedIn, company career sites, and email. Deadlines slip by, follow-ups get forgotten, and generic AI tools add experience to resumes that the applicant never had.
 
-CareerTracker brings it together:
+MyCareerTrack brings it together:
 
 - **One place for everything:** every job, deadline, interview, note, and follow-up, with a dashboard that shows what needs attention today.
 - **Less typing:** paste a job posting and the application fills itself in; paste an interview email and the interview is scheduled.
@@ -47,7 +47,7 @@ Screenshots of every screen are in the [User Guide](USER_GUIDE.md).
 ## Questions and answers
 
 **Why build it?**
-Spreadsheets don't remind anyone about deadlines or follow-ups, and general-purpose AI tools invent experience on resumes. CareerTracker does both jobs properly.
+Spreadsheets don't remind anyone about deadlines or follow-ups, and general-purpose AI tools invent experience on resumes. MyCareerTrack does both jobs properly.
 
 **What were the hardest problems?**
 - **Keeping the AI honest.** Models make things up, so the model never writes the resume. It selects and rewords; the server builds the resume from real records, and tests enforce it.
@@ -87,6 +87,6 @@ Email or calendar reminders for follow-ups and interviews, and a mobile-friendly
 
 ## Links
 
-- **Source code:** [github.com/gadatiaamaan/CareerTracker](https://github.com/gadatiaamaan/CareerTracker)
+- **Source code:** [github.com/gadatiaamaan/MyCareerTrack](https://github.com/gadatiaamaan/MyCareerTrack)
 - **User Guide, with screenshots:** [docs/USER_GUIDE.md](USER_GUIDE.md)
 - **Run it yourself:** [docs/SETUP.md](SETUP.md)

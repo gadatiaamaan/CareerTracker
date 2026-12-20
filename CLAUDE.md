@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project
 
-CareerTracker is a single-user personal job application tracker with a profile that powers AI-tailored resumes and cover letters. It runs locally with no sign-in, or hosted with one shared password (`APP_PASSWORD`).
+MyCareerTrack is a single-user personal job application tracker with a profile that powers AI-tailored resumes and cover letters. It runs locally with no sign-in, or hosted with one shared password (`APP_PASSWORD`).
 
 **`prd.md` is the source of truth** for features, status rules, the data model, and acceptance checks. Read the relevant sections before planning or changing behavior. This file covers only how to build it. If the two disagree, or a request conflicts with the PRD, stop and ask.
 
@@ -38,7 +38,7 @@ CareerTracker is a single-user personal job application tracker with a profile t
 ## Project Structure
 
 ```
-CareerTracker/
+MyCareerTrack/
 ├── .github/workflows/   # CI: backend tests, frontend lint and build
 ├── prd.md               # Product requirements: the source of truth for behavior
 ├── TESTING.md           # Manual feature walkthrough using the sample data
@@ -117,7 +117,7 @@ If you move or delete a migration file, run `./mvnw clean`. `spring-boot:run` do
 ## Docker and Hosting
 
 ```bash
-docker build -t careertracker .                 # production image (frontend + backend)
+docker build -t mycareertrack .                 # production image (frontend + backend)
 docker compose --profile app up -d --build      # app + database at http://localhost:8080
 ```
 
