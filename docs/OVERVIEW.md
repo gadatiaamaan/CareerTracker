@@ -23,7 +23,7 @@ A full-stack application: a **Spring Boot 3.5** REST API on **Java 21** with **P
 
 - **Provider-agnostic AI:** every model call goes through one interface. Switching from OpenAI to Google Gemini takes configuration only.
 - **Model output is not trusted:** the server assembles every resume from real profile records and drops any skill the user doesn't have. Tests verify this, and that contact details never reach a prompt.
-- **Tested:** 103 integration tests against real PostgreSQL (Testcontainers), with a fake AI client that records prompts. CI runs on every push.
+- **Tested:** 104 integration tests against real PostgreSQL (Testcontainers), with a fake AI client that records prompts. CI runs on every push.
 - **Hardened for hosting:** optional password sign-in with rate limiting and session rotation, protection against server-side request forgery on user-supplied URLs, and bounded timeouts and retries for AI calls.
 - **Consistent data:** business rules enforced in the database as well as the code, with versioned Flyway migrations.
 
@@ -55,7 +55,7 @@ Spreadsheets don't remind anyone about deadlines or follow-ups, and general-purp
 - **Real-world AI providers.** Models get retired and overloaded. Timeouts and bounded retries make the app fail cleanly instead of hanging, and providers can be swapped through configuration alone.
 
 **How is it tested?**
-103 backend integration tests run against a real PostgreSQL database in Docker, using a fake AI client that records every prompt so tests can check exactly what is sent. GitHub Actions runs them, along with frontend linting and a production build, on every push. Browser tests were run against a mock AI server.
+104 backend integration tests run against a real PostgreSQL database in Docker, using a fake AI client that records every prompt so tests can check exactly what is sent. GitHub Actions runs them, along with frontend linting and a production build, on every push. Browser tests were run against a mock AI server.
 
 **How is it secured?**
 With a password set, every route requires a session, sign-in is rate-limited, and the session ID changes on login. Before fetching any user-supplied URL, the server checks that the address is public, on every redirect, so it can't be used to reach internal services. Secrets come from environment variables, never from the code.
@@ -64,7 +64,7 @@ With a password set, every route requires a session, sign-in is rate-limited, an
 Key rules are enforced by the database as well as the application: allowed statuses, company names unique regardless of capitalization, and cascading deletes. Every schema change is a versioned Flyway migration.
 
 **Can I use it?**
-Yes. It's open source under the MIT license. One Docker command runs it locally, and a ready-made Render Blueprint hosts it online. It ships with sample data and a one-click way to remove it, so anyone can try it and then start fresh. See the [Setup Guide](SETUP.md).
+Yes. It's open source under the MIT license. One Docker command runs it locally, and a ready-made Render Blueprint hosts it online, with an optional Netlify frontend. It ships with sample data and a one-click way to remove it, so anyone can try it and then start fresh. See the [Setup Guide](SETUP.md).
 
 **How was it built?**
 From a written product specification ([prd.md](../prd.md)) with acceptance checks, developed with AI-assisted coding tools, and verified by the automated test suite.
@@ -79,7 +79,7 @@ Email or calendar reminders for follow-ups and interviews, and a mobile-friendly
 | | |
 |---|---|
 | **Stack** | Java 21, Spring Boot 3.5, PostgreSQL 17, React 19, TypeScript, Tailwind CSS, Docker |
-| **Tests** | 103 backend integration tests; CI on every push |
+| **Tests** | 104 backend integration tests; CI on every push |
 | **AI features** | Posting autofill, company autofill, interview autofill, profile match, tailored resume, cover letter |
 | **AI providers** | OpenAI, Google Gemini, or any OpenAI-compatible service; everything else works without AI |
 | **Setup** | One command: `docker compose --profile app up -d --build` |

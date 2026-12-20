@@ -13,10 +13,10 @@ class DatabaseUrlEnvironmentPostProcessorTest {
     @Test
     void convertsAHostingPlatformUrl() {
         MockEnvironment env = new MockEnvironment()
-                .withProperty("DATABASE_URL", "postgresql://app_user:p%40ss:word@dpg-abc.oregon-postgres.render.com:5432/careertracker?sslmode=require");
+                .withProperty("DATABASE_URL", "postgresql://app_user:p%40ss:word@dpg-abc.oregon-postgres.render.com:5432/mycareertrack?sslmode=require");
         processor.postProcessEnvironment(env, null);
         assertThat(env.getProperty("spring.datasource.url"))
-                .isEqualTo("jdbc:postgresql://dpg-abc.oregon-postgres.render.com:5432/careertracker?sslmode=require");
+                .isEqualTo("jdbc:postgresql://dpg-abc.oregon-postgres.render.com:5432/mycareertrack?sslmode=require");
         assertThat(env.getProperty("spring.datasource.username")).isEqualTo("app_user");
         assertThat(env.getProperty("spring.datasource.password")).isEqualTo("p@ss:word");
     }
@@ -31,7 +31,7 @@ class DatabaseUrlEnvironmentPostProcessorTest {
     void explicitDbUrlWinsAndNothingChangesWithoutDatabaseUrl() {
         MockEnvironment withBoth = new MockEnvironment()
                 .withProperty("DATABASE_URL", "postgres://u:p@elsewhere/app")
-                .withProperty("DB_URL", "jdbc:postgresql://localhost:5432/careertracker");
+                .withProperty("DB_URL", "jdbc:postgresql://localhost:5432/mycareertrack");
         processor.postProcessEnvironment(withBoth, null);
         assertThat(withBoth.getPropertySources().contains(DatabaseUrlEnvironmentPostProcessor.SOURCE_NAME)).isFalse();
 

@@ -1,23 +1,22 @@
 # Local PostgreSQL for development:       docker compose up -d
 # The whole app (built from the Dockerfile): docker compose --profile app up -d --build
 #   then open http://localhost:8080. Secrets come from server/.env when it exists.
-# The project, database, and volume keep the app's original name so existing local data still loads.
-name: careertracker
+name: mycareertrack
 
 services:
   postgres:
     image: postgres:17-alpine
     container_name: mycareertrack-postgres
     environment:
-      POSTGRES_DB: careertracker
+      POSTGRES_DB: mycareertrack
       POSTGRES_USER: postgres
       POSTGRES_PASSWORD: "1234"
     ports:
       - "127.0.0.1:5432:5432"
     volumes:
-      - careertracker-pgdata:/var/lib/postgresql/data
+      - mycareertrack-pgdata:/var/lib/postgresql/data
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U postgres -d careertracker"]
+      test: ["CMD-SHELL", "pg_isready -U postgres -d mycareertrack"]
       interval: 5s
       timeout: 5s
       retries: 10
@@ -33,7 +32,7 @@ services:
       - path: server/.env
         required: false
     environment:
-      DB_URL: jdbc:postgresql://postgres:5432/careertracker
+      DB_URL: jdbc:postgresql://postgres:5432/mycareertrack
       DB_USERNAME: postgres
       DB_PASSWORD: "1234"
     ports:
@@ -41,4 +40,4 @@ services:
     restart: unless-stopped
 
 volumes:
-  careertracker-pgdata:
+  mycareertrack-pgdata:

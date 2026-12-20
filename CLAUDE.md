@@ -44,6 +44,7 @@ MyCareerTrack/
 ├── TESTING.md           # Manual feature walkthrough using the sample data
 ├── docs/                # OVERVIEW.md, USER_GUIDE.md, SETUP.md (with screenshots/); update them when screens, setup, or facts change
 ├── render.yaml          # Render Blueprint (private app; optional public demo)
+├── netlify.toml         # Optional Netlify frontend; passes /api to the Render service
 ├── LICENSE              # MIT
 ├── docker-compose.yml   # Local PostgreSQL; `--profile app` also runs the built app image
 ├── Dockerfile           # Production image: builds the frontend, bundles it into the JAR
@@ -62,7 +63,7 @@ The backend reads its configuration from environment variables; every variable h
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `DB_URL` | `jdbc:postgresql://localhost:5432/careertracker` | JDBC URL |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/mycareertrack` | JDBC URL |
 | `DB_USERNAME` | `postgres` | Database user |
 | `DB_PASSWORD` | `1234` | Database password |
 | `DATABASE_URL` | _(unset)_ | `postgres://user:pass@host:port/db` from a hosting platform; converted by `DatabaseUrlEnvironmentPostProcessor` when `DB_URL` is unset |
@@ -121,7 +122,7 @@ docker build -t mycareertrack .                 # production image (frontend + b
 docker compose --profile app up -d --build      # app + database at http://localhost:8080
 ```
 
-Hosting checklist: set `APP_PASSWORD`, `SESSION_COOKIE_SECURE=true` behind HTTPS, `FORWARD_HEADERS_STRATEGY=native` behind a proxy, and the `DB_*` variables. See the README for details.
+Hosting checklist: set `APP_PASSWORD`, `SESSION_COOKIE_SECURE=true` behind HTTPS, `FORWARD_HEADERS_STRATEGY=native` behind a proxy, and the `DB_*` variables. With the Netlify frontend, also set `CORS_ALLOWED_ORIGIN` to its address. See the README for details.
 
 ## Frontend Commands
 
@@ -241,7 +242,7 @@ Services always use `HttpStatus.NOT_FOUND` (404) for missing entities, never `BA
 - `src/api/` — one file per backend resource (`jobs.ts`, `companies.ts`, `dashboard.ts`, `interviews.ts`, `profile.ts`, `auth.ts`, `app.ts`) plus `client.ts` and `samples.ts` (URLs and loaders for the sample files in `public/samples/`). All HTTP calls live here and nowhere else.
 - `src/lib/` — `utils.ts` (`cn`), `dates.ts` (local-date parsing and formatting, month inputs, `isoDaysFromToday`), `status.ts` (`STATUSES`, `PIPELINE`, `CLOSED_STATUSES`, `statusSwatch`), `avatar.ts` (`companyAvatar(id)`, `companyInitial(name)`), `formStyles.ts` (shared input, textarea, and button classes), `profile.ts` (section metadata, `entryDates`, `profileChecklist`), `resume.ts` (`parseResume`), and `companies.ts` (`findCompany` and `findJob`: match an extracted company or job by name, ignoring case and suffixes like "Inc."). Put shared helpers here instead of copying them into pages.
 
-Routes are defined in `App.tsx` using React Router. `AuthGate` calls `/api/auth/status` on load and shows `Login` when sign-in is required; any 401 outside `/auth/` fires `UNAUTHORIZED_EVENT`, which sends the user back to it.
+Routes are defined in `App.tsx` using React Router. `AuthGate` calls `/api/auth/status` on load and shows `Login` when sign-in is required; until the server answers it retries and shows `ServerStarting` (a sleeping free host takes about a minute to wake); any 401 outside `/auth/` fires `UNAUTHORIZED_EVENT`, which sends the user back to it.
 
 | Route | Page |
 |---|---|

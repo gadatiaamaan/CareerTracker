@@ -2,7 +2,7 @@
  * Shared HTTP helper for every API module.
  *
  * By default the app calls `/api` on its own origin: the Vite dev server proxies it to the backend, and in a
- * hosted deployment the backend serves the frontend itself. Set VITE_API_BASE_URL (e.g. in frontend/.env.local)
+ * hosted deployment the backend serves the frontend itself, or Netlify passes `/api` on to it (netlify.toml). Set VITE_API_BASE_URL (e.g. in frontend/.env.local)
  * only when the API lives on a different origin.
  */
 export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? '/api';
@@ -60,7 +60,11 @@ async function send(path: string, { method = 'GET', query, body, errorMessage }:
       window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
     }
     const data = (await res.json().catch(() => null)) as { message?: string } | null;
-    throw new ApiError(res.status, data?.message || errorMessage);
+    // A proxy in front of the API (such as Netlify's, which waits 26 seconds) answers without a JSON message.
+    const timedOut = res.status === 502 || res.status === 504;
+    throw new ApiError(res.status, data?.message || (timedOut
+      ? 'The server took too long to answer. Wait a moment, then refresh to see whether it finished.'
+      : errorMessage));
   }
   return res;
 }

@@ -3,6 +3,7 @@ import { BrowserRouter, Routes, Route, useLocation } from 'react-router-dom';
 import Navbar from './components/Navbar';
 import Dashboard from './pages/Dashboard';
 import Login from './pages/Login';
+import ServerStarting from './components/ServerStarting';
 import { getAuthStatus, type AuthStatus } from './api/auth';
 import { UNAUTHORIZED_EVENT } from './api/client';
 import { AppInfoProvider } from '@/components/AppInfoProvider';
@@ -29,25 +30,60 @@ export default function App() {
   );
 }
 
-/** Shows the sign-in page when the server requires it (APP_PASSWORD set) and the session is missing or expired. */
+const RETRY_MS = 3_000;
+const SHOW_STARTING_AFTER_MS = 1_500;
+const GIVE_UP_AFTER_MS = 150_000;
+
+/**
+ * Shows the sign-in page when the server requires it (APP_PASSWORD set) and the session is missing or expired.
+ * Until the server answers, keeps trying: a sleeping free host takes about a minute to wake.
+ */
 function AuthGate() {
   const [auth, setAuth] = useState<AuthStatus | null>(null);
 
+  const [wait, setWait] = useState<'starting' | 'gaveUp' | null>(null);
+  const [checkId, setCheckId] = useState(0);
+
   const refresh = useCallback(() => {
-    getAuthStatus()
-      .then(setAuth)
-      // If the status check itself fails, let the pages report the problem.
-      .catch(() => setAuth({ authEnabled: false, authenticated: true }));
+    setWait(null);
+    setCheckId((id) => id + 1);
   }, []);
 
   useEffect(() => {
-    refresh();
+    let active = true;
+    let retry: number | undefined;
+    const startedAt = Date.now();
+    const slow = window.setTimeout(() => setWait('starting'), SHOW_STARTING_AFTER_MS);
+
+    async function check() {
+      try {
+        const status = await getAuthStatus();
+        if (!active) return;
+        window.clearTimeout(slow);
+        setWait(null);
+        setAuth(status);
+      } catch {
+        if (!active) return;
+        if (Date.now() - startedAt > GIVE_UP_AFTER_MS) setWait('gaveUp');
+        else retry = window.setTimeout(check, RETRY_MS);
+      }
+    }
+    void check();
+
+    return () => {
+      active = false;
+      window.clearTimeout(slow);
+      window.clearTimeout(retry);
+    };
+  }, [checkId]);
+
+  useEffect(() => {
     const onUnauthorized = () => setAuth({ authEnabled: true, authenticated: false });
     window.addEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
     return () => window.removeEventListener(UNAUTHORIZED_EVENT, onUnauthorized);
-  }, [refresh]);
+  }, []);
 
-  if (!auth) return null;
+  if (!auth) return wait && <ServerStarting gaveUp={wait === 'gaveUp'} onRetry={refresh} />;
   if (!auth.authenticated) return <Login onSignedIn={refresh} />;
   return <AppRoutes authEnabled={auth.authEnabled} onSignedOut={refresh} />;
 }

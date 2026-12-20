@@ -5,7 +5,7 @@ spring:
     # Sign-in is handled by AuthService; Spring Boot's generated default user is not used.
     exclude: org.springframework.boot.autoconfigure.security.servlet.UserDetailsServiceAutoConfiguration
   datasource:
-    url: ${DB_URL:jdbc:postgresql://localhost:5432/careertracker}
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/mycareertrack}
     username: ${DB_USERNAME:postgres}
     password: ${DB_PASSWORD:1234}
   jpa:

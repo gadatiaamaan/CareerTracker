@@ -21,6 +21,8 @@ services:
         value: "true"
       - key: FORWARD_HEADERS_STRATEGY
         value: native
+      - key: CORS_ALLOWED_ORIGIN
+        value: https://mycareertrack.netlify.app   # the frontend's address (netlify.toml); sign-in fails there without it
       - key: OPENAI_API_KEY
         sync: false       # Render asks for it when the Blueprint is created; leave it empty to run without AI
       - key: JAVA_TOOL_OPTIONS

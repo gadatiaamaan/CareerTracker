@@ -16,7 +16,8 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 /** Sign-in when APP_PASSWORD is set (prd.md, "Hosting"). */
-@SpringBootTest(properties = "app.auth.password=correct horse battery staple")
+@SpringBootTest(properties = {"app.auth.password=correct horse battery staple",
+        "app.cors.allowed-origin=https://frontend.example"})
 @AutoConfigureMockMvc
 @Import({TestcontainersConfiguration.class, FakeAiClient.Config.class})
 class AuthApiTests {
@@ -61,6 +62,16 @@ class AuthApiTests {
         // Other addresses are unaffected.
         login("correct horse battery staple", new MockHttpSession(), "10.0.0.3")
                 .andExpect(status().isNoContent());
+    }
+
+    @Test
+    void onlyTheConfiguredFrontendCanSignInFromAnotherOrigin() throws Exception {
+        for (var entry : java.util.Map.of("https://frontend.example", 204, "https://other.example", 403).entrySet()) {
+            mvc.perform(post("/api/auth/login").header("Origin", entry.getKey())
+                            .contentType(MediaType.APPLICATION_JSON)
+                            .content("{\"password\":\"correct horse battery staple\"}"))
+                    .andExpect(status().is(entry.getValue()));
+        }
     }
 
     private ResultActions login(String password, MockHttpSession session, String address) throws Exception {

@@ -1,0 +1,24 @@
+# Netlify hosts the React frontend. The Spring Boot API and its PostgreSQL database run on Render (see render.yaml),
+# because Netlify can't run Java. See docs/SETUP.md, "Use a Netlify address".
+
+[build]
+  base    = "frontend"
+  publish = "dist"          # relative to base, so frontend/dist
+  command = "npx --yes bun@1 install --frozen-lockfile && npx --yes bun@1 run build"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+# Pass API calls to the backend, so they stay on the same origin and the sign-in cookie works.
+# If Render gives your service a different address, change it here. Must come before the fallback below.
+[[redirects]]
+  from   = "/api/*"
+  to     = "https://mycareertrack.onrender.com/api/:splat"
+  status = 200
+  force  = true
+
+# React Router handles every other address (/jobs/123, /interviews, ...), so refreshing a page is not a 404.
+[[redirects]]
+  from   = "/*"
+  to     = "/index.html"
+  status = 200

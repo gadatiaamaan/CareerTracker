@@ -60,6 +60,16 @@ Good to know before relying on it:
 - **Free databases expire 30 days after they are created.** For your real search, upgrade the database to a paid plan (from a few dollars a month), or [back up](#back-up-and-update) regularly.
 - **Keep `APP_PASSWORD` set.** Without it, anyone with the link could read your data and spend your AI credit.
 
+### Use a Netlify address
+
+The Render address already serves the whole app, so this is optional. Netlify can host the React frontend, but not the Java server or the database, so you need both.
+
+1. **Set up Render first** (the steps above), and note your service's address, such as `https://mycareertrack.onrender.com`.
+2. **If your addresses differ from this repository's,** change the Render address in [`netlify.toml`](../netlify.toml) and `CORS_ALLOWED_ORIGIN` in [`render.yaml`](../render.yaml), then push.
+3. **In Netlify,** choose **Add new project → Import an existing project** and select the repository. `netlify.toml` supplies every build setting.
+
+The first visit after a quiet spell shows a "Starting MyCareerTrack" screen until Render wakes up. Netlify waits at most 26 seconds for an answer, so if a slow AI request is cut off, refresh: it may still have finished.
+
 Any other host that runs a Docker container with PostgreSQL works too (Railway, Fly.io, a VPS). Set `DATABASE_URL` (or `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`), `APP_PASSWORD`, `SESSION_COOKIE_SECURE=true`, and `FORWARD_HEADERS_STRATEGY=native`. The README's [Hosting](../README.md#hosting) section lists every setting.
 
 ## Option C: Run it for development
@@ -123,7 +133,7 @@ On Render (or any host), add the same variables in the service's **Environment**
 - **Quick copy of your applications:** All Jobs → **Export CSV**.
 - **Full backup** (everything, including your profile), with Option A or C:
   ```bash
-  docker exec mycareertrack-postgres pg_dump -U postgres -Fc careertracker > mycareertrack-backup.dump
+  docker exec mycareertrack-postgres pg_dump -U postgres -Fc mycareertrack > mycareertrack-backup.dump
   ```
   Restoring, and backing up a hosted database, are covered in the README's [Backup and Restore](../README.md#backup-and-restore).
 - **Updating:** `git pull`, then rebuild (Option A: `docker compose --profile app up -d --build`; Render redeploys automatically when your GitHub copy changes). Database changes are applied automatically and never delete your data.

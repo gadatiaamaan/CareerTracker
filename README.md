@@ -236,7 +236,7 @@ cd MyCareerTrack
 docker compose up -d
 ```
 
-This starts PostgreSQL 17 on `localhost:5432` with a `careertracker` database (user `postgres`, password `1234`). Data persists in the `careertracker_careertracker-pgdata` Docker volume.
+This starts PostgreSQL 17 on `localhost:5432` with a `mycareertrack` database (user `postgres`, password `1234`). Data persists in the `mycareertrack_mycareertrack-pgdata` Docker volume.
 
 To use your own PostgreSQL instead, set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`.
 
@@ -261,7 +261,7 @@ export $(grep -v '^#' server/.env | xargs)
 | `OPENAI_API_KEY` | _(unset)_ | Enables the AI features |
 | `OPENAI_MODEL` | `gpt-4o-mini` | Chat model |
 | `OPENAI_BASE_URL` | `https://api.openai.com` | Any OpenAI-compatible endpoint |
-| `DB_URL` | `jdbc:postgresql://localhost:5432/careertracker` | Database JDBC URL |
+| `DB_URL` | `jdbc:postgresql://localhost:5432/mycareertrack` | Database JDBC URL |
 | `DB_USERNAME` | `postgres` | Database user |
 | `DB_PASSWORD` | `1234` | Database password |
 | `DATABASE_URL` | _(unset)_ | `postgres://user:password@host:port/db` as given by Render, Railway, Heroku, or Fly.io; used when `DB_URL` is unset |
@@ -339,7 +339,7 @@ docker compose --profile app up -d --build      # http://localhost:8080
 # Or build the image for any container host:
 docker build -t mycareertrack .
 docker run -p 8080:8080 \
-  -e DB_URL=jdbc:postgresql://<host>:5432/careertracker -e DB_USERNAME=... -e DB_PASSWORD=... \
+  -e DB_URL=jdbc:postgresql://<host>:5432/mycareertrack -e DB_USERNAME=... -e DB_PASSWORD=... \
   -e APP_PASSWORD=<a long passphrase> -e SESSION_COOKIE_SECURE=true -e FORWARD_HEADERS_STRATEGY=native \
   -e OPENAI_API_KEY=sk-... mycareertrack
 ```
@@ -367,7 +367,12 @@ Good to know before relying on it:
 - **Free web services sleep** after 15 idle minutes; the next visit takes about a minute to wake.
 - **Free databases expire 30 days after creation**, and Render allows one free database per workspace. For your real search, switch the database to a paid plan, or export your data regularly (see Backup and Restore).
 - The Blueprint also contains a commented-out public demo service. Uncomment it to host a resetting demo with AI turned off; one of the two databases must then be on a paid plan.
+- **Sleeping also signs you out,** because sessions are kept in the server's memory.
 - The app reads Render's `DATABASE_URL` directly, and `JAVA_TOOL_OPTIONS` keeps the JVM within the free plan's 512 MB.
+
+### Netlify frontend (optional)
+
+[`netlify.toml`](netlify.toml) builds the React app on Netlify and passes `/api` to the Render service, which still runs the server and the database. `CORS_ALLOWED_ORIGIN` on the server must be the Netlify address. See [Use a Netlify address](docs/SETUP.md#use-a-netlify-address).
 
 ---
 
@@ -376,13 +381,13 @@ Good to know before relying on it:
 Back up the whole database to a file (run from anywhere; the container must be running):
 
 ```bash
-docker exec mycareertrack-postgres pg_dump -U postgres -Fc careertracker > mycareertrack-$(date +%F).dump
+docker exec mycareertrack-postgres pg_dump -U postgres -Fc mycareertrack > mycareertrack-$(date +%F).dump
 ```
 
 Restore a backup, replacing the current data:
 
 ```bash
-docker exec -i mycareertrack-postgres pg_restore -U postgres -d careertracker --clean --if-exists --no-owner < mycareertrack-YYYY-MM-DD.dump
+docker exec -i mycareertrack-postgres pg_restore -U postgres -d mycareertrack --clean --if-exists --no-owner < mycareertrack-YYYY-MM-DD.dump
 ```
 
 Stop the backend before restoring. Keep backups somewhere other than the Docker volume.
