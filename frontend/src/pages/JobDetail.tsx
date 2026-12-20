@@ -96,7 +96,7 @@ function DetailRow({
   children: React.ReactNode;
 }) {
   return (
-    <div className="grid items-center gap-4 px-[18px] py-[11px]" style={{ gridTemplateColumns: '90px 1fr' }}>
+    <div className="grid items-center gap-4 px-[18px] py-[11px]" style={{ gridTemplateColumns: '90px minmax(0, 1fr)' }}>
       <div className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
         <span className="shrink-0 text-[#b3afa3]">{icon}</span>
         {label}
@@ -205,7 +205,7 @@ export default function JobDetail() {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-[1180px] px-8 py-7">
+      <main className="mx-auto max-w-[1180px] px-8 py-7 max-md:px-4">
         <div className="text-[14px] text-muted-foreground">Loading…</div>
       </main>
     );
@@ -213,7 +213,7 @@ export default function JobDetail() {
 
   if (error || !job) {
     return (
-      <main className="mx-auto max-w-[1180px] px-8 py-7">
+      <main className="mx-auto max-w-[1180px] px-8 py-7 max-md:px-4">
         <div className="text-[14px] text-[#94352a]">{error ?? 'Job not found.'}</div>
       </main>
     );
@@ -315,7 +315,7 @@ export default function JobDetail() {
 
   return (
     <>
-    <main className="mx-auto max-w-[1180px] px-8 py-7 pb-20">
+    <main className="mx-auto max-w-[1180px] px-8 py-7 pb-20 max-md:px-4">
 
       {job.archived && (
         <div className="mb-5 flex items-center gap-3 rounded-[12px] border border-[#f6c94e] bg-[#fffbeb] px-4 py-3 text-[13.5px] font-medium text-[#854d0e]">
@@ -344,7 +344,7 @@ export default function JobDetail() {
       )}
 
       {/* Breadcrumb */}
-      <nav className="mb-5.5 flex items-center gap-2 text-[13px] text-muted-foreground">
+      <nav className="mb-5.5 flex items-center gap-2 text-[13px] text-muted-foreground max-md:[&>*]:shrink-0">
         <Link to="/jobs" className="text-muted-foreground no-underline transition-colors hover:text-secondary-foreground">
           All Jobs
         </Link>
@@ -355,11 +355,11 @@ export default function JobDetail() {
         <svg className="size-3" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
           <path d="M6 4l4 4-4 4" />
         </svg>
-        <span className="text-secondary-foreground">{job.jobTitle}</span>
+        <span className="text-secondary-foreground max-md:min-w-0 max-md:shrink! max-md:truncate">{job.jobTitle}</span>
       </nav>
 
       {/* Header */}
-      <section className="mb-7 flex items-start gap-5">
+      <section className="mb-7 flex items-start gap-5 max-md:flex-wrap max-md:gap-x-3.5 max-md:gap-y-4">
         <div
           className="grid size-14 shrink-0 place-items-center rounded-[12px] text-[22px] font-semibold tracking-[-0.02em]"
           style={{ background: avatar.bg, color: avatar.color }}
@@ -371,7 +371,7 @@ export default function JobDetail() {
           <div className="mb-1.5 flex items-center gap-1.5 text-[13px] font-medium text-muted-foreground">
             <span className="text-secondary-foreground">{job.companyName}</span>
           </div>
-          <h1 className="mb-3 text-[28px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground">
+          <h1 className="mb-3 text-[28px] max-md:text-[23px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground">
             {job.jobTitle}
           </h1>
           <div className="flex flex-wrap items-center gap-2">
@@ -403,7 +403,7 @@ export default function JobDetail() {
           </div>
         </div>
 
-        <div className="flex shrink-0 items-center gap-2">
+        <div className="flex shrink-0 items-center gap-2 max-md:w-full">
           <button
             onClick={() => navigate(`/jobs/${id}/edit`)}
             className="inline-flex cursor-pointer items-center gap-1.5 rounded-[9px] border border-[#ddd7c7] bg-transparent px-3.5 py-2 text-[13.5px] font-medium text-secondary-foreground transition-colors hover:bg-card hover:text-foreground"
@@ -496,8 +496,8 @@ export default function JobDetail() {
       </section>
 
       {/* Status stepper */}
-      <section className="mb-6 flex items-center gap-2.5 rounded-[14px] border border-border bg-card px-[22px] py-[18px] shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
-        <span className="mr-2 whitespace-nowrap text-[12px] font-medium uppercase tracking-[0.06em] text-muted-foreground">
+      <section className="mb-6 flex items-center gap-2.5 rounded-[14px] border border-border bg-card px-[22px] py-[18px] max-md:px-2 max-md:py-4 shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
+        <span className="mr-2 whitespace-nowrap text-[12px] max-md:hidden font-medium uppercase tracking-[0.06em] text-muted-foreground">
           Pipeline
         </span>
         <div className="grid flex-1" style={{ gridTemplateColumns: `repeat(${steps.length}, minmax(0, 1fr))` }}>
@@ -527,7 +527,7 @@ export default function JobDetail() {
                   )}
                 </div>
                 <span className={cn(
-                  'text-[12.5px] font-medium',
+                  'text-[12.5px] font-medium max-sm:text-[11.5px]',
                   (state === 'done' || state === 'current') ? 'text-foreground' : 'text-muted-foreground',
                 )}>
                   {s}
@@ -539,14 +539,14 @@ export default function JobDetail() {
       </section>
 
       {/* Tabs */}
-      <div className="mb-5.5 flex gap-0.5 border-b border-border px-0.5">
+      <div className="mb-5.5 flex gap-0.5 border-b border-border px-0.5 max-md:overflow-x-auto max-md:[scrollbar-width:none]">
         {TABS.map((tab) => (
           <button
             key={tab}
             type="button"
             onClick={() => setActiveTab(tab)}
             className={cn(
-              '-mb-px cursor-pointer border-b-2 border-transparent bg-transparent px-3.5 py-2.5 text-[13.5px] font-medium transition-colors',
+              '-mb-px max-md:mb-0 shrink-0 cursor-pointer border-b-2 border-transparent bg-transparent px-3.5 py-2.5 text-[13.5px] font-medium transition-colors',
               activeTab === tab
                 ? 'border-foreground text-foreground'
                 : 'text-muted-foreground hover:text-secondary-foreground',
@@ -564,7 +564,7 @@ export default function JobDetail() {
       </div>
 
       {/* Two-column layout */}
-      <div className="grid grid-cols-[1fr_340px] items-start gap-6">
+      <div className="grid grid-cols-[1fr_340px] items-start gap-6 max-lg:grid-cols-[minmax(0,1fr)]">
 
         {/* Main column */}
         <div className="flex flex-col gap-5">
@@ -722,7 +722,7 @@ export default function JobDetail() {
                           <span className="text-[#b3afa3]">·</span>
                           <span>{ago}</span>
                           {note.updatedAt && <span className="text-[#b3afa3]">· edited</span>}
-                          <span className="ml-auto flex gap-0.5 opacity-0 transition-opacity focus-within:opacity-100 group-hover:opacity-100">
+                          <span className="ml-auto flex gap-0.5 opacity-0 transition-opacity pointer-coarse:opacity-100 focus-within:opacity-100 group-hover:opacity-100">
                             <button
                               type="button"
                               onClick={() => setEditingNote({ id: note.id, text: note.note })}
@@ -871,7 +871,7 @@ export default function JobDetail() {
                     href={job.jobUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 truncate text-[13px] text-indigo no-underline hover:underline"
+                    className="inline-flex max-w-full items-center gap-1 truncate text-[13px] text-indigo no-underline hover:underline"
                   >
                     <span className="truncate">{job.jobUrl.replace('https://', '').replace(/\/.*/, '/…')}</span>
                     <svg className="size-3 shrink-0" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">

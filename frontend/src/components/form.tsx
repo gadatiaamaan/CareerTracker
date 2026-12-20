@@ -35,12 +35,11 @@ export function Field({
   return (
     <div
       className={cn(
-        'grid gap-5 border-b border-border px-[22px] py-[14px] last:border-b-0',
+        'grid grid-cols-[140px_1fr] gap-5 border-b border-border px-[22px] py-[14px] last:border-b-0 max-md:grid-cols-[minmax(0,1fr)] max-md:gap-1 max-md:px-4 max-md:py-3',
         alignTop ? 'items-start' : 'items-center',
       )}
-      style={{ gridTemplateColumns: '140px 1fr' }}
     >
-      <div className={cn('text-[13px] font-medium text-secondary-foreground', alignTop && 'pt-2.5')}>
+      <div className={cn('text-[13px] font-medium text-secondary-foreground', alignTop && 'md:pt-2.5')}>
         {label}
         {error && <div className="mt-0.5 text-[11.5px] font-normal text-red-500">{error}</div>}
       </div>

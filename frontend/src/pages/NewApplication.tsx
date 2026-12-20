@@ -209,7 +209,7 @@ export default function NewApplication() {
 
   return (
     <>
-    <main className="mx-auto max-w-[880px] px-8 py-7 pb-24">
+    <main className="mx-auto max-w-[880px] px-8 py-7 pb-24 max-md:px-4">
 
       {/* Breadcrumb */}
       <nav className="mb-[22px] flex items-center gap-2 text-[13px] text-muted-foreground">
@@ -564,8 +564,8 @@ export default function NewApplication() {
       </Section>
 
       {/* Sticky footer */}
-      <div className="sticky bottom-4 mt-8 flex items-center justify-between gap-3 rounded-[12px] border border-[#ddd7c7] bg-card px-[18px] py-3 shadow-[0_4px_16px_-8px_rgba(31,29,26,.16),0_1px_2px_rgba(31,29,26,.04)]">
-        <div className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
+      <div className="sticky bottom-4 max-md:bottom-2 mt-8 flex items-center justify-between gap-3 rounded-[12px] border border-[#ddd7c7] bg-card px-[18px] py-3 shadow-[0_4px_16px_-8px_rgba(31,29,26,.16),0_1px_2px_rgba(31,29,26,.04)]">
+        <div className={cn('flex items-center gap-2 text-[12.5px] text-muted-foreground', !submitError && 'max-md:hidden')}>
           {submitError ? (
             <span className="text-red-500">{submitError}</span>
           ) : (
@@ -575,7 +575,7 @@ export default function NewApplication() {
             </>
           )}
         </div>
-        <div className="flex items-center gap-2">
+        <div className="ml-auto flex shrink-0 items-center gap-2">
           <button
             type="button"
             onClick={() => navigate('/jobs')}
@@ -591,7 +591,7 @@ export default function NewApplication() {
             className="inline-flex cursor-pointer items-center gap-2 rounded-[9px] bg-foreground px-3.5 py-2 text-[13.5px] font-medium text-background transition-colors hover:bg-[#2d2a26] disabled:opacity-60"
           >
             {submitting ? 'Saving…' : 'Save application'}
-            {!submitting && <span className="rounded-[4px] bg-white/[0.12] px-[5px] py-px font-mono text-[11px] opacity-70">⌘↵</span>}
+            {!submitting && <span className="rounded-[4px] bg-white/[0.12] px-[5px] py-px font-mono text-[11px] opacity-70 max-lg:hidden">⌘↵</span>}
           </button>
         </div>
       </div>

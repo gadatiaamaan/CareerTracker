@@ -590,7 +590,6 @@ See [`prd.md`](prd.md) for every column and rule.
 
 - Browser (Playwright) checks have been run by hand, but are not yet part of the repository or CI.
 - Past status-change dates can't be edited yet (see `prd.md`, Future Enhancements).
-- The layout targets desktop browsers.
 
 ---
 

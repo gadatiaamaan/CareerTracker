@@ -70,7 +70,7 @@ Yes. It's open source under the MIT license. One Docker command runs it locally,
 From a written product specification ([prd.md](../prd.md)) with acceptance checks, developed with AI-assisted coding tools, and verified by the automated test suite.
 
 **What's next?**
-Email or calendar reminders for follow-ups and interviews, and a mobile-friendly layout.
+Email or calendar reminders for follow-ups and interviews.
 
 ---
 

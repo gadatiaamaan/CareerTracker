@@ -28,7 +28,7 @@ export default function ResumePrint() {
 
   return (
     <div className="min-h-screen bg-[#e9e6df] py-8 print:bg-white print:py-0">
-      <div className="no-print mx-auto mb-5 flex max-w-[8.5in] items-center justify-between gap-4 px-2">
+      <div className="no-print mx-auto mb-5 flex max-w-[8.5in] items-center justify-between gap-4 px-2 max-md:flex-col max-md:items-start max-md:px-4">
         <div className="text-[13px] text-secondary-foreground">
           Tailored for <strong className="font-medium text-foreground">{job.jobTitle}</strong> at {job.companyName}.
           Choose “Save as PDF” as the printer to get a file.
@@ -40,7 +40,7 @@ export default function ResumePrint() {
           </button>
         </div>
       </div>
-      <article className="mx-auto min-h-[11in] max-w-[8.5in] bg-white px-[0.6in] py-[0.55in] shadow-[0_8px_30px_rgba(31,29,26,.18)] print:min-h-0 print:max-w-none print:p-0 print:shadow-none">
+      <article className="mx-auto min-h-[11in] max-w-[8.5in] bg-white px-[0.6in] py-[0.55in] max-md:px-5 max-md:py-7 shadow-[0_8px_30px_rgba(31,29,26,.18)] print:min-h-0 print:max-w-none print:p-0 print:shadow-none">
         {job.tailoredResume
           ? <ResumeDocument text={job.tailoredResume} />
           : <p className="text-[14px] text-muted-foreground">No tailored resume yet. Generate one from the job’s Resume tab.</p>}

@@ -80,7 +80,7 @@ export function AddCompanyModal({ initialName = '', onClose, onSave }: AddCompan
         role="dialog"
         aria-modal="true"
         aria-labelledby="add-company-modal-title"
-        className="relative z-10 flex w-[540px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] flex-col overflow-hidden rounded-2xl border border-[#ddd7c7] bg-card shadow-[0_24px_64px_-16px_rgba(31,29,26,.30),0_8px_24px_-8px_rgba(31,29,26,.16)]"
+        className="relative z-10 flex w-[540px] max-w-[calc(100vw-32px)] max-h-[calc(100dvh-48px)] flex-col overflow-hidden rounded-2xl border border-[#ddd7c7] bg-card shadow-[0_24px_64px_-16px_rgba(31,29,26,.30),0_8px_24px_-8px_rgba(31,29,26,.16)]"
       >
         {/* Head */}
         <header className="flex items-start justify-between gap-3 px-6 pt-[22px] pb-1.5">

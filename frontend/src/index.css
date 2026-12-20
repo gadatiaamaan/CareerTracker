@@ -90,6 +90,13 @@
   }
 }
 
+/* iOS zooms in on focused fields with text under 16px. */
+@media (pointer: coarse) and (max-width: 1023px) {
+  input:not([type='checkbox'], [type='radio']), textarea, select {
+    font-size: 16px !important;
+  }
+}
+
 /* Jobs table row hover — display:contents rows can't use Tailwind group-hover */
 @layer components {
   .job-row > * {

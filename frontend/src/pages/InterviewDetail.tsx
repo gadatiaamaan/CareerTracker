@@ -85,7 +85,7 @@ export default function InterviewDetail() {
 
   if (loading) {
     return (
-      <main className="mx-auto max-w-[880px] px-8 py-7">
+      <main className="mx-auto max-w-[880px] px-8 py-7 max-md:px-4">
         <div className="mb-6 h-4 w-40 animate-pulse rounded bg-card" />
         <div className="h-9 w-72 animate-pulse rounded bg-card" />
         <div className="mt-8 space-y-3">
@@ -97,7 +97,7 @@ export default function InterviewDetail() {
 
   if (error || !interview) {
     return (
-      <main className="mx-auto max-w-[880px] px-8 py-7">
+      <main className="mx-auto max-w-[880px] px-8 py-7 max-md:px-4">
         <p className="text-[14px] text-red-500">{error ?? 'Interview not found.'}</p>
         <Link to="/interviews" className="mt-4 inline-block text-[13px] text-indigo underline">← Back to interviews</Link>
       </main>
@@ -108,7 +108,7 @@ export default function InterviewDetail() {
   const initial = interview.companyName.charAt(0).toUpperCase();
 
   return (
-    <main className="mx-auto max-w-[880px] px-8 py-7 pb-20">
+    <main className="mx-auto max-w-[880px] px-8 py-7 pb-20 max-md:px-4">
 
       {/* Breadcrumb */}
       <nav className="mb-[22px] flex items-center gap-2 text-[13px] text-muted-foreground">
@@ -122,7 +122,7 @@ export default function InterviewDetail() {
       </nav>
 
       {/* Header */}
-      <section className="mb-8 flex items-start justify-between gap-6">
+      <section className="mb-8 flex items-start justify-between gap-6 max-md:flex-col max-md:gap-4">
         <div className="flex items-center gap-4">
           <div
             className="grid size-12 shrink-0 place-items-center rounded-[12px] text-[18px] font-semibold text-white"
@@ -134,7 +134,7 @@ export default function InterviewDetail() {
             <h1 className="mb-1 text-[28px] font-semibold leading-none tracking-[-0.02em] text-foreground">
               {interview.roundName}
             </h1>
-            <div className="flex items-center gap-2 text-[13.5px] text-muted-foreground">
+            <div className="flex flex-wrap items-center gap-x-2 text-[13.5px] text-muted-foreground">
               <Link
                 to={`/jobs/${interview.jobId}`}
                 className="font-medium text-secondary-foreground no-underline transition-colors hover:text-foreground hover:underline"
@@ -176,7 +176,7 @@ export default function InterviewDetail() {
 
       {/* Delete confirmation */}
       {showDeleteConfirm && (
-        <div className="mb-6 flex items-center justify-between gap-4 rounded-[12px] border border-[#f3d0cc] bg-[#fef2f2] px-5 py-4">
+        <div className="mb-6 flex items-center justify-between gap-4 max-md:flex-wrap rounded-[12px] border border-[#f3d0cc] bg-[#fef2f2] px-5 py-4">
           <p className="text-[13.5px] text-[#7c2d2d]">Delete this interview? This cannot be undone.</p>
           <div className="flex shrink-0 items-center gap-2">
             <button
@@ -323,7 +323,7 @@ function CardHead({ title, action }: { title: string; action?: React.ReactNode }
 
 function Row({ label, children }: { label: string; children: React.ReactNode }) {
   return (
-    <div className="grid items-center gap-5 border-b border-border px-[22px] py-[13px] last:border-b-0" style={{ gridTemplateColumns: '120px 1fr' }}>
+    <div className="grid grid-cols-[120px_1fr] items-center gap-5 border-b border-border px-[22px] py-[13px] last:border-b-0 max-md:grid-cols-[84px_minmax(0,1fr)] max-md:gap-3">
       <span className="text-[13px] font-medium text-muted-foreground">{label}</span>
       {children}
     </div>

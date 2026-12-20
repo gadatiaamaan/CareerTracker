@@ -98,7 +98,7 @@ export function TailoredResumeCard({ jobId, resume, hasDescription, onChange, no
             </div>
           </>
         ) : resume ? (
-          <div className="max-h-[560px] overflow-y-auto rounded-[10px] border border-border bg-white px-8 py-7 shadow-inner">
+          <div className="max-h-[560px] overflow-y-auto rounded-[10px] border border-border bg-white px-8 py-7 max-md:px-4 max-md:py-5 shadow-inner">
             <ResumeDocument text={resume} />
           </div>
         ) : (

@@ -31,6 +31,9 @@ function urgencyFor(deadline: string | null): DeadlineUrgency {
 }
 
 const CELL = 'flex min-w-0 items-center px-4 py-[14px]';
+/** Below 1100px each row becomes a compact list item: role, company, and deadline on the left, then status and actions. */
+const ROW = 'contents max-[1100px]:grid max-[1100px]:grid-cols-[minmax(0,1fr)_auto_44px]';
+const WIDE_ONLY = 'max-[1100px]:hidden';
 const GRID_COLS = 'minmax(220px,1.4fr) minmax(140px,1fr) 112px 92px 116px 104px 112px 92px 44px';
 
 
@@ -66,9 +69,9 @@ function SkeletonRows() {
   return (
     <>
       {Array.from({ length: PAGE_SIZE }).map((_, i) => (
-        <div key={i} className="contents">
+        <div key={i} className={ROW}>
           {Array.from({ length: 9 }).map((_, j) => (
-            <div key={j} className={cn(CELL, 'border-b border-border')}>
+            <div key={j} className={cn(CELL, 'border-b border-border', j > 2 && WIDE_ONLY)}>
               <div className="h-4 w-full animate-pulse rounded bg-secondary" />
             </div>
           ))}
@@ -212,10 +215,10 @@ export default function AllJobs() {
   }
 
   return (
-    <main className="mx-auto max-w-[1180px] px-8 py-11 pb-20">
+    <main className="mx-auto max-w-[1180px] px-8 py-11 pb-20 max-md:px-4 max-md:pt-6">
 
       {/* Page header */}
-      <section className="mb-7 flex items-end justify-between gap-6">
+      <section className="mb-7 flex items-end justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-4">
         <div>
           <h1 className="mb-1 text-[30px] font-semibold leading-none tracking-[-0.02em] text-foreground">
             All Jobs
@@ -264,7 +267,7 @@ export default function AllJobs() {
 
       {/* Toolbar */}
       <section className="mb-3.5 flex flex-wrap items-center gap-2.5">
-        <div className="relative min-w-[220px] max-w-[420px] flex-1">
+        <div className="relative min-w-[220px] max-w-[420px] flex-1 max-[1100px]:max-w-none max-[1100px]:basis-full">
           <svg
             className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60"
             viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"
@@ -280,7 +283,7 @@ export default function AllJobs() {
           />
         </div>
 
-        <div className="mx-1 h-[22px] w-px bg-[#ddd7c7]" />
+        <div className="mx-1 h-[22px] w-px bg-[#ddd7c7] max-[1100px]:hidden" />
 
         {FILTERS.map(({ key, swatch }) => {
           const isActive = activeFilter === key;
@@ -336,9 +339,10 @@ export default function AllJobs() {
 
       {/* Table card */}
       <section className="overflow-hidden rounded-[14px] border border-border bg-card shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
-        <div className="grid" style={{ gridTemplateColumns: GRID_COLS }}>
+        <div className="grid max-[1100px]:block" style={{ gridTemplateColumns: GRID_COLS }}>
 
-          {/* Header */}
+          {/* Header: on small screens, only the two sort buttons */}
+          <div className="contents max-[1100px]:flex">
           {(['Role', 'Company', 'Status', 'Applied', 'Deadline', 'Source', 'Salary', 'Entry Date', ''] as const).map((label, i) => {
             const field: SortField | null = label === 'Deadline' ? 'deadline' : label === 'Entry Date' ? 'createdAt' : null;
             const isActive = field !== null && sortBy === field;
@@ -351,7 +355,8 @@ export default function AllJobs() {
                 tabIndex={field ? 0 : undefined}
                 aria-label={field ? `Sort by ${label}` : undefined}
                 className={cn(
-                  CELL, 'whitespace-nowrap border-b border-border bg-secondary text-[11.5px] font-medium uppercase tracking-[0.06em]',
+                  CELL, 'whitespace-nowrap border-b border-border bg-secondary text-[11.5px] font-medium uppercase tracking-[0.06em] max-[1100px]:flex-1',
+                  !field && WIDE_ONLY,
                   field ? 'cursor-pointer select-none gap-[5px] hover:text-foreground' : 'text-muted-foreground',
                   isActive ? 'text-foreground' : 'text-muted-foreground',
                 )}
@@ -365,6 +370,7 @@ export default function AllJobs() {
               </div>
             );
           })}
+          </div>
 
           {/* Rows */}
           {loading ? (
@@ -381,7 +387,7 @@ export default function AllJobs() {
               const when = job.deadline ? deadlineCountdown(daysFromToday(job.deadline)) : '';
 
               return (
-                <div key={job.id} className="contents">
+                <div key={job.id} className={ROW}>
 
                   {/* Role */}
                   <div className={cn(CELL, 'gap-3 border-b border-border')}>
@@ -394,33 +400,36 @@ export default function AllJobs() {
                     <div className="min-w-0">
                       <Link
                         to={`/jobs/${job.id}`}
-                        className="block truncate text-[14px] font-medium leading-[1.3] text-foreground no-underline hover:text-[#4f46e5]"
+                        className="line-clamp-2 text-[14px] font-medium leading-[1.3] min-[1100px]:block min-[1100px]:truncate text-foreground no-underline hover:text-[#4f46e5]"
                       >
                         {job.jobTitle}
                       </Link>
+                      <div className="mt-0.5 text-[12.5px] text-muted-foreground min-[1100px]:hidden">
+                        {job.companyName}{job.deadline && job.appliedStatus === 'Wishlist' ? ` · ${when || formatShortDate(job.deadline)}` : job.appliedDate ? ` · Applied ${formatShortDate(job.appliedDate)}` : ''}
+                      </div>
                     </div>
                   </div>
 
                   {/* Company */}
-                  <div className={cn(CELL, 'border-b border-border')}>
+                  <div className={cn(CELL, WIDE_ONLY, 'border-b border-border')}>
                     <span className="truncate text-[13.5px] text-secondary-foreground">{job.companyName}</span>
                   </div>
 
                   {/* Status */}
-                  <div className={cn(CELL, 'border-b border-border')}>
+                  <div className={cn(CELL, 'max-[1100px]:px-0', 'border-b border-border')}>
                     <StatusBadge status={job.appliedStatus} />
                   </div>
 
                   {/* Applied */}
                   <div className={cn(
-                    CELL, 'border-b border-border font-mono text-[12.5px] tracking-[-0.01em]',
+                    CELL, WIDE_ONLY, 'border-b border-border font-mono text-[12.5px] tracking-[-0.01em]',
                     job.appliedDate ? 'text-secondary-foreground' : 'text-muted-foreground',
                   )}>
                     {job.appliedDate ? formatShortDate(job.appliedDate) : '—'}
                   </div>
 
                   {/* Deadline */}
-                  <div className={cn(CELL, 'border-b border-border')}>
+                  <div className={cn(CELL, WIDE_ONLY, 'border-b border-border')}>
                     {job.deadline ? (
                       <div className="flex flex-col items-start gap-0.5">
                         <DeadlineBadge date={formatShortDate(job.deadline)} urgency={urgency} />
@@ -432,7 +441,7 @@ export default function AllJobs() {
                   </div>
 
                   {/* Source */}
-                  <div className={cn(CELL, 'border-b border-border')}>
+                  <div className={cn(CELL, WIDE_ONLY, 'border-b border-border')}>
                     {job.jobSource ? (
                       <span className="rounded-[6px] border border-border bg-background px-2 py-[2px] text-[11.5px] text-muted-foreground">
                         {job.jobSource}
@@ -444,14 +453,14 @@ export default function AllJobs() {
 
                   {/* Salary */}
                   <div className={cn(
-                    CELL, 'border-b border-border font-mono text-[12.5px] tracking-[-0.01em]',
+                    CELL, WIDE_ONLY, 'border-b border-border font-mono text-[12.5px] tracking-[-0.01em]',
                     job.salaryRange ? 'text-secondary-foreground' : 'text-muted-foreground',
                   )}>
                     {job.salaryRange ?? '—'}
                   </div>
 
                   {/* Entry Date */}
-                  <div className={cn(CELL, 'border-b border-border font-mono text-[12.5px] tracking-[-0.01em] text-secondary-foreground')}>
+                  <div className={cn(CELL, WIDE_ONLY, 'border-b border-border font-mono text-[12.5px] tracking-[-0.01em] text-secondary-foreground')}>
                     {formatTimestampShort(job.createdAt)}
                   </div>
 

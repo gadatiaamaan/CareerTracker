@@ -33,7 +33,7 @@ export function CardHead({ title, count, subtitle, action }: {
         </h2>
         {subtitle && <p className="mt-1 text-[12.5px] text-muted-foreground">{subtitle}</p>}
       </div>
-      {action && <div className="flex shrink-0 items-center gap-1">{action}</div>}
+      {action && <div className="flex shrink-0 items-center gap-1 max-md:shrink max-md:flex-wrap max-md:justify-end">{action}</div>}
     </header>
   );
 }

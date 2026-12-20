@@ -77,7 +77,7 @@ export function AutofillPanel({ title, description, url, text, className }: Auto
 
   return (
     <section className={cn('rounded-[14px] border border-[#d8dafd] bg-gradient-to-b from-[#eef0ff] to-white p-[18px_20px]', className)}>
-      <div className="flex items-start gap-4">
+      <div className="flex items-start gap-4 max-md:flex-wrap">
         <div className="grid size-[38px] shrink-0 place-items-center rounded-[10px] border border-[#dadcfa] bg-white text-indigo">
           <SparkleIcon className="size-[18px]" />
         </div>
@@ -86,7 +86,7 @@ export function AutofillPanel({ title, description, url, text, className }: Auto
           <p className="mt-0.5 text-[12.5px] text-muted-foreground">{description}</p>
         </div>
         {url && aiEnabled && (
-          <div role="tablist" aria-label="Autofill from" className="flex shrink-0 gap-1 rounded-[9px] bg-white/70 p-0.5">
+          <div role="tablist" aria-label="Autofill from" className="flex shrink-0 max-md:w-full max-md:[&>button]:flex-1 gap-1 rounded-[9px] bg-white/70 p-0.5">
             {(['url', 'text'] as const).map((m) => (
               <button
                 key={m}

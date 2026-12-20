@@ -119,7 +119,7 @@ function AppRoutes({ authEnabled, onSignedOut }: { authEnabled: boolean; onSigne
 
 function NotFound() {
   return (
-    <main className="mx-auto max-w-[1180px] px-8 py-16 text-center">
+    <main className="mx-auto max-w-[1180px] px-8 py-16 text-center max-md:px-4">
       <h1 className="text-[22px] font-semibold">Page not found</h1>
       <p className="mt-2 text-[13.5px] text-muted-foreground">That page doesn’t exist. Use the navigation above to get back on track.</p>
     </main>

@@ -54,10 +54,10 @@ export default function Profile() {
   }, []);
 
   if (loadError) {
-    return <main className="mx-auto max-w-[1180px] px-8 py-7 text-[14px] text-[#94352a]">{loadError}</main>;
+    return <main className="mx-auto max-w-[1180px] px-8 py-7 text-[14px] text-[#94352a] max-md:px-4">{loadError}</main>;
   }
   if (!profile || !draft) {
-    return <main className="mx-auto max-w-[1180px] px-8 py-7 text-[14px] text-muted-foreground">Loading…</main>;
+    return <main className="mx-auto max-w-[1180px] px-8 py-7 text-[14px] text-muted-foreground max-md:px-4">Loading…</main>;
   }
 
   const dirty = JSON.stringify(draft) !== JSON.stringify(toInput(profile));
@@ -136,8 +136,8 @@ export default function Profile() {
   }
 
   return (
-    <main className="mx-auto max-w-[1180px] px-8 py-7 pb-28">
-      <div className="mb-6 flex items-end justify-between gap-6">
+    <main className="mx-auto max-w-[1180px] px-8 py-7 pb-28 max-md:px-4">
+      <div className="mb-6 flex items-end justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-4">
         <div>
           <h1 className="m-0 text-[28px] font-semibold tracking-[-0.02em] text-foreground">Profile</h1>
           <p className="mt-1 max-w-[640px] text-[13.5px] text-muted-foreground">
@@ -152,7 +152,7 @@ export default function Profile() {
         </button>
       </div>
 
-      <div className="grid grid-cols-[1fr_360px] items-start gap-6">
+      <div className="grid grid-cols-[1fr_360px] items-start gap-6 max-lg:grid-cols-[minmax(0,1fr)]">
         {/* Sections */}
         <div className="flex flex-col gap-5">
           {SECTIONS.map((section) => {
@@ -170,7 +170,7 @@ export default function Profile() {
                 ) : (
                   <ul className="m-0 list-none px-[22px] pb-2">
                     {entries.map((entry, i) => (
-                      <li key={entry.id} className="group grid grid-cols-[1fr_auto] gap-4 border-t border-border py-3.5 first:border-t-0 first:pt-0">
+                      <li key={entry.id} className="group grid grid-cols-[1fr_auto] gap-4 max-sm:grid-cols-[minmax(0,1fr)] max-sm:gap-1.5 border-t border-border py-3.5 first:border-t-0 first:pt-0">
                         <div className="min-w-0">
                           <div className="text-[14px] font-semibold text-foreground">
                             {entry.title}
@@ -183,7 +183,7 @@ export default function Profile() {
                             <div className="mt-1.5 line-clamp-4 whitespace-pre-wrap text-[13px] leading-[1.55] text-secondary-foreground">{entry.description}</div>
                           )}
                         </div>
-                        <div className="flex items-start gap-0.5 opacity-60 transition-opacity group-hover:opacity-100 focus-within:opacity-100">
+                        <div className="flex items-start gap-0.5 max-sm:-ml-1.5 opacity-60 transition-opacity pointer-coarse:opacity-100 group-hover:opacity-100 focus-within:opacity-100">
                           <IconButton label={`Move ${entry.title} up`} disabled={i === 0} onClick={() => move(section, i, -1)} path="M8 12V4M4.5 7.5L8 4l3.5 3.5" />
                           <IconButton label={`Move ${entry.title} down`} disabled={i === entries.length - 1} onClick={() => move(section, i, 1)} path="M8 4v8M4.5 8.5L8 12l3.5-3.5" />
                           <IconButton label={`Edit ${entry.title}`} onClick={() => setEditor({ entry, section })} path="M3 13h2.5L13 5.5 10.5 3 3 10.5z" />

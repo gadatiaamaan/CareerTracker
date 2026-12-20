@@ -83,7 +83,7 @@ export function EntryModal({ entry, section: initialSection, onClose, onSaved }:
           </select>
         </ModalField>
       )}
-      <div className="grid grid-cols-2 gap-x-4">
+      <div className="grid grid-cols-2 gap-x-4 max-sm:grid-cols-1">
         <ModalField label={<>{meta.titleLabel} <span className="text-indigo">*</span></>}>
           <input autoFocus value={title} onChange={(e) => setTitle(e.target.value)} placeholder={meta.titlePlaceholder} maxLength={255} className={boxInputCls} />
         </ModalField>
@@ -103,7 +103,7 @@ export function EntryModal({ entry, section: initialSection, onClose, onSaved }:
           {section === 'EDUCATION' ? 'I’m currently studying here' : 'I currently do this'}
         </label>
       )}
-      <div className="grid grid-cols-2 gap-x-4">
+      <div className="grid grid-cols-2 gap-x-4 max-sm:grid-cols-1">
         <ModalField label="Location">
           <input value={location} onChange={(e) => setLocation(e.target.value)} placeholder="Austin, TX or Remote" maxLength={255} className={boxInputCls} />
         </ModalField>

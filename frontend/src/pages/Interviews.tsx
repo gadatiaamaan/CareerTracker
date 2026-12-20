@@ -119,10 +119,10 @@ export default function Interviews() {
   }, [tab, search, upcoming, past, noDate, today]);
 
   return (
-    <main className="mx-auto max-w-[1180px] px-8 py-11 pb-20">
+    <main className="mx-auto max-w-[1180px] px-8 py-11 pb-20 max-md:px-4 max-md:pt-6">
 
       {/* Page header */}
-      <section className="mb-7 flex items-end justify-between gap-6">
+      <section className="mb-7 flex items-end justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-4">
         <div>
           <h1 className="mb-1 text-[30px] font-semibold leading-none tracking-[-0.02em] text-foreground">
             Interviews
@@ -148,9 +148,9 @@ export default function Interviews() {
       {nextUpcoming && (
         <section className="relative mb-9 overflow-hidden rounded-[14px] border border-border bg-card p-[22px_24px] shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
           <div className="absolute bottom-0 left-0 top-0 w-0.75 bg-intv" />
-          <div className="flex items-center gap-6">
+          <div className="flex items-center gap-6 max-md:flex-col max-md:items-start max-md:gap-3">
             {/* Date block */}
-            <div className="min-w-[110px] border-r border-border pr-6 text-center">
+            <div className="min-w-[110px] border-r border-border pr-6 text-center max-md:border-r-0 max-md:text-left">
               <div className="mb-1 text-[11px] font-semibold uppercase tracking-[0.08em] text-intv">Up next</div>
               {nextUpcoming.interviewDate ? (
                 <div className="font-mono text-[22px] font-medium leading-none tracking-[-0.04em] text-foreground">
@@ -207,7 +207,7 @@ export default function Interviews() {
           ))}
         </div>
 
-        <div className="relative min-w-[220px] max-w-xs flex-1">
+        <div className="relative min-w-[220px] max-w-xs flex-1 max-md:max-w-none max-md:basis-full">
           <svg className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/60" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
             <circle cx="7" cy="7" r="4.5" /><path d="M10.5 10.5L13.5 13.5" />
           </svg>
@@ -347,9 +347,9 @@ function InterviewRow({ iv, isPast, onEdit, onDeleteRequest }: {
     <div
       onClick={() => navigate(`/interviews/${iv.id}`)}
       className={cn(
-        'grid cursor-pointer items-center gap-4 border-b border-border px-5 py-4 transition-colors last:border-b-0 hover:bg-[#fbfaf6]',
+        'grid cursor-pointer grid-cols-[36px_1fr_auto_auto] items-center gap-4 border-b border-border px-5 py-4 transition-colors last:border-b-0 hover:bg-[#fbfaf6]',
+        'max-md:grid-cols-[36px_minmax(0,1fr)_auto] max-md:gap-x-3 max-md:gap-y-1.5 max-md:px-4',
       )}
-      style={{ gridTemplateColumns: '36px 1fr auto auto' }}
     >
 
       {/* Avatar */}
@@ -366,7 +366,7 @@ function InterviewRow({ iv, isPast, onEdit, onDeleteRequest }: {
           {iv.roundName}
         </div>
         <div className="flex items-center gap-2 text-[12.5px] text-muted-foreground">
-          <span className="font-medium text-secondary-foreground">{iv.companyName}</span>
+          <span className="shrink-0 font-medium text-secondary-foreground">{iv.companyName}</span>
           <span className="text-muted-foreground/40">·</span>
           <span className="truncate">{iv.jobTitle}</span>
         </div>
@@ -376,7 +376,7 @@ function InterviewRow({ iv, isPast, onEdit, onDeleteRequest }: {
       </div>
 
       {/* Date */}
-      <div className="shrink-0 text-right">
+      <div className="shrink-0 text-right max-md:col-start-2 max-md:row-start-2 max-md:text-left">
         {iv.interviewDate ? (
           <span className={cn('font-mono text-[13px]', isPast ? 'text-muted-foreground' : 'text-foreground')}>
             {formatWeekdayDate(iv.interviewDate)}
@@ -389,7 +389,7 @@ function InterviewRow({ iv, isPast, onEdit, onDeleteRequest }: {
       </div>
 
       {/* Kebab button */}
-      <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
+      <div className="shrink-0 max-md:col-start-3 max-md:row-start-1" onClick={(e) => e.stopPropagation()}>
         <button
           ref={btnRef}
           aria-label="Interview actions"

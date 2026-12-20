@@ -31,11 +31,11 @@ export function Modal({ title, subtitle, onClose, children, footer, widthClass =
         aria-modal="true"
         aria-labelledby={titleId}
         className={cn(
-          'relative z-10 flex max-h-[calc(100vh-48px)] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-[#ddd7c7] bg-card shadow-[0_24px_64px_-16px_rgba(31,29,26,.30),0_8px_24px_-8px_rgba(31,29,26,.16)]',
+          'relative z-10 flex max-h-[calc(100dvh-48px)] max-w-[calc(100vw-32px)] flex-col overflow-hidden rounded-2xl border border-[#ddd7c7] bg-card shadow-[0_24px_64px_-16px_rgba(31,29,26,.30),0_8px_24px_-8px_rgba(31,29,26,.16)]',
           widthClass,
         )}
       >
-        <header className="flex items-start justify-between gap-3 px-6 pb-1.5 pt-[22px]">
+        <header className="flex items-start justify-between gap-3 px-6 pb-1.5 pt-[22px] max-md:px-4">
           <div>
             <h2 id={titleId} className="text-[18px] font-semibold tracking-[-0.01em] text-foreground">{title}</h2>
             {subtitle && <p className="mt-1 text-[13px] text-muted-foreground">{subtitle}</p>}
@@ -51,9 +51,9 @@ export function Modal({ title, subtitle, onClose, children, footer, widthClass =
             </svg>
           </button>
         </header>
-        <div className="overflow-y-auto px-6 pb-2 pt-4">{children}</div>
+        <div className="overflow-y-auto px-6 pb-2 pt-4 max-md:px-4">{children}</div>
         {footer && (
-          <footer className="flex items-center justify-end gap-2 border-t border-border bg-secondary px-6 py-4">{footer}</footer>
+          <footer className="flex flex-wrap items-center justify-end gap-2 border-t border-border bg-secondary px-6 py-4 max-md:px-4 max-md:py-3">{footer}</footer>
         )}
       </div>
     </div>

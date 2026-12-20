@@ -255,7 +255,7 @@ A single row (enforced by the database).
 - **Safe display:** Job descriptions, cover letters, and notes are shown as plain text with line breaks preserved. They are never rendered as HTML.
 - **Errors:** Every API error returns `{ "status", "error", "message" }`. Invalid input returns 400, a missing record 404, and a conflict (duplicate company name, deleting a company with jobs) 409. Input the server can read but cannot use (an unreadable page or PDF, text that is not a posting) returns 422. AI features return 503 when not configured and 502 when the AI service fails.
 - **Performance:** Pages and search results load in under 1 second with 1,000 jobs.
-- **Layout:** Designed for desktop browsers (1280px wide).
+- **Layout:** Designed for desktop (1280px wide) and adapts down to 320px phones: the navigation becomes a menu, tables become lists, and columns and form rows stack.
 
 ## 8. Milestones
 

@@ -56,7 +56,7 @@ function StatusBadge({ status }: { status: string }) {
 
 function StatCardSkeleton() {
   return (
-    <div className="rounded-[14px] border border-border bg-card p-[20px_22px_22px]">
+    <div className="rounded-[14px] border border-border bg-card p-[20px_22px_22px] max-md:p-3.5">
       <div className="mb-4 h-3 w-20 animate-pulse rounded bg-secondary" />
       <div className="h-9 w-12 animate-pulse rounded bg-secondary" />
       <div className="mt-2.5 h-3 w-24 animate-pulse rounded bg-secondary" />
@@ -85,8 +85,8 @@ function ProgressStrip({ stats }: { stats: SearchStats }) {
     { label: 'Offers', value: stats.offers, hint: 'all time' },
   ];
   return (
-    <section className="mb-6 grid grid-cols-[1.4fr_1fr_1fr_1fr] overflow-hidden rounded-[14px] border border-border bg-card shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
-      <div className="px-[22px] py-4">
+    <section className="mb-6 grid grid-cols-[1.4fr_1fr_1fr_1fr] max-md:grid-cols-3 overflow-hidden rounded-[14px] border border-border bg-card shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
+      <div className="px-[22px] py-4 max-md:col-span-3 max-md:border-b max-md:border-border max-md:px-4">
         <div className="flex items-baseline justify-between text-[12.5px] font-medium text-secondary-foreground">
           This week
           <Link to="/profile" className="text-[12px] font-normal text-muted-foreground no-underline hover:text-foreground">
@@ -106,7 +106,7 @@ function ProgressStrip({ stats }: { stats: SearchStats }) {
         </div>
       </div>
       {items.map((item) => (
-        <div key={item.label} className="border-l border-border px-[22px] py-4">
+        <div key={item.label} className="border-l border-border px-[22px] py-4 max-md:px-3 max-md:nth-2:border-l-0">
           <div className="text-[12.5px] font-medium text-secondary-foreground">{item.label}</div>
           <div className="mt-1.5 font-mono text-[24px] font-medium leading-none text-foreground">{item.value}</div>
           <div className="mt-2 text-[11.5px] text-muted-foreground">{item.hint}</div>
@@ -127,7 +127,7 @@ function FollowUpRow({ job }: { job: Job }) {
       <div className="min-w-0">
         <div className="truncate text-[14px] font-medium text-foreground">{job.jobTitle}</div>
         <div className="mt-0.5 flex items-center gap-2 text-[12.5px] text-muted-foreground">
-          {job.companyName}
+          <span className="truncate">{job.companyName}</span>
           <span className="text-muted-foreground/40">·</span>
           <StatusBadge status={job.appliedStatus} />
         </div>
@@ -149,7 +149,7 @@ function DeadlineRow({ job, overdue = false }: { job: Job; overdue?: boolean }) 
       <div className="min-w-0">
         <div className="truncate text-[14px] font-medium leading-snug text-foreground">{job.jobTitle}</div>
         <div className="mt-0.5 flex items-center gap-2 text-[12.5px] text-muted-foreground">
-          {job.companyName}
+          <span className="truncate">{job.companyName}</span>
           <span className="text-muted-foreground/40">·</span>
           <StatusBadge status={job.appliedStatus} />
         </div>
@@ -187,15 +187,15 @@ export default function Dashboard() {
 
   return (
     <>
-    <main className="mx-auto max-w-[1180px] px-8 py-[44px] pb-20">
+    <main className="mx-auto max-w-[1180px] px-8 py-[44px] pb-20 max-md:px-4 max-md:pt-6">
 
       {/* Page header */}
-      <section className="mb-9 flex items-end justify-between gap-6">
+      <section className="mb-9 flex items-end justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-4">
         <div>
           <h1 className="mb-1 text-[30px] font-semibold leading-none tracking-[-0.02em] text-foreground">
             Dashboard
           </h1>
-          <p className="flex items-center gap-0 text-[14px] text-muted-foreground">
+          <p className="flex flex-wrap items-center gap-0 text-[14px] text-muted-foreground">
             {DATE_LABEL}
             <span className="mx-2 inline-block size-[3px] rounded-full bg-muted-foreground/40" />
             {loading ? '—' : totalApps} active applications
@@ -215,19 +215,19 @@ export default function Dashboard() {
       )}
 
       {/* Stats row */}
-      <section className="mb-10 grid grid-cols-6 gap-3">
+      <section className="mb-10 grid grid-cols-6 gap-3 max-lg:grid-cols-3 max-md:mb-6 max-md:gap-2">
         {loading
           ? Array.from({ length: STATUSES.length }).map((_, i) => <StatCardSkeleton key={i} />)
           : STATUSES.map((status) => (
             <div
               key={status}
-              className="rounded-[14px] border border-border bg-card p-[20px_22px_22px] shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)] transition-colors hover:border-[#ddd7c7]"
+              className="rounded-[14px] border border-border bg-card p-[20px_22px_22px] max-md:p-3.5 shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)] transition-colors hover:border-[#ddd7c7]"
             >
-              <div className="mb-4 flex items-center gap-2 text-[12.5px] font-medium tracking-[0.005em] text-secondary-foreground">
+              <div className="mb-4 flex items-center gap-2 text-[12.5px] max-md:mb-2.5 max-md:gap-1.5 font-medium tracking-[0.005em] text-secondary-foreground">
                 <span className={cn('size-[7px] shrink-0 rounded-full', STATUS_SWATCH[status])} />
                 {status}
               </div>
-              <div className="font-mono text-[34px] font-medium leading-none tracking-[-0.03em] text-foreground">
+              <div className="font-mono text-[34px] max-md:text-[26px] font-medium leading-none tracking-[-0.03em] text-foreground">
                 {pad(summary?.statusCounts[status] ?? 0)}
               </div>
               <div className="mt-2.5 text-[12px] text-muted-foreground">
@@ -258,7 +258,7 @@ export default function Dashboard() {
       )}
 
       {/* Two-column grid */}
-      <section className="grid grid-cols-2 gap-5">
+      <section className="grid grid-cols-2 gap-5 max-lg:grid-cols-[minmax(0,1fr)]">
 
         {/* Upcoming deadlines */}
         <article className="overflow-hidden rounded-[14px] border border-border bg-card shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
@@ -394,7 +394,7 @@ export default function Dashboard() {
       </section>
 
       {/* Quick add */}
-      <section className="mt-6 grid grid-cols-[1fr_auto] items-center gap-5 rounded-[14px] border border-border bg-card px-[22px] py-5 shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
+      <section className="mt-6 grid grid-cols-[1fr_auto] items-center gap-5 max-md:grid-cols-1 max-md:px-4 rounded-[14px] border border-border bg-card px-[22px] py-5 shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)]">
         <div className="flex items-center gap-3.5">
           <div className="grid size-[38px] shrink-0 place-items-center rounded-[10px] bg-accent text-accent-foreground">
             <svg width="18" height="18" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
@@ -408,7 +408,7 @@ export default function Dashboard() {
             </p>
           </div>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Button variant="outline" onClick={() => setShowAutofill(true)} className="gap-[7px] rounded-[9px] px-[14px] text-[13.5px]">
             <svg className="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
               <path d="M7 9l2-2a2.5 2.5 0 0 1 3.5 3.5l-2 2a2.5 2.5 0 0 1-3.5 0" />

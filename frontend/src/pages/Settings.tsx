@@ -31,7 +31,7 @@ export default function Settings() {
   }
 
   return (
-    <main className="mx-auto max-w-[880px] px-8 py-[44px] pb-20">
+    <main className="mx-auto max-w-[880px] px-8 py-[44px] pb-20 max-md:px-4 max-md:pt-6">
       <header className="mb-8">
         <h1 className="mb-1 text-[30px] font-semibold leading-none tracking-[-0.02em] text-foreground">Settings</h1>
         <p className="text-[14px] text-muted-foreground">Your data, sample data, and AI features.</p>
@@ -49,7 +49,7 @@ export default function Settings() {
         {/* Your data */}
         <Card>
           <CardHead title="Your data" subtitle={BROWSER_DEMO ? 'In this demo, everything is stored in your browser tab.' : "Everything is stored in this app's own database."} />
-          <div className="grid grid-cols-5 gap-3 px-[22px] pb-5">
+          <div className="grid grid-cols-5 gap-3 px-[22px] pb-5 max-md:grid-cols-3">
             <Count label="Jobs" value={data?.jobs} />
             <Count label="Companies" value={data?.companies} />
             <Count label="Interviews" value={data?.interviews} />

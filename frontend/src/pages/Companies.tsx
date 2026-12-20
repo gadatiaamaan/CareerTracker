@@ -62,7 +62,7 @@ function EditCompanyModal({ company, onClose, onSave }: EditModalProps) {
         role="dialog"
         aria-modal="true"
         aria-labelledby="edit-modal-title"
-        className="relative z-10 flex w-[540px] max-w-[calc(100vw-32px)] max-h-[calc(100vh-48px)] flex-col overflow-hidden rounded-2xl border border-[#ddd7c7] bg-card shadow-[0_24px_64px_-16px_rgba(31,29,26,.30),0_8px_24px_-8px_rgba(31,29,26,.16)]"
+        className="relative z-10 flex w-[540px] max-w-[calc(100vw-32px)] max-h-[calc(100dvh-48px)] flex-col overflow-hidden rounded-2xl border border-[#ddd7c7] bg-card shadow-[0_24px_64px_-16px_rgba(31,29,26,.30),0_8px_24px_-8px_rgba(31,29,26,.16)]"
       >
         <header className="flex items-start justify-between gap-3 px-6 pt-[22px] pb-1.5">
           <div>
@@ -151,7 +151,7 @@ function CompanyCard({ company, onEdit, onDelete, onNavigate }: CompanyCardProps
   return (
     <div
       onClick={() => onNavigate(company.id, company.companyName)}
-      className="relative flex min-h-[192px] cursor-pointer flex-col rounded-[14px] border border-border bg-card p-[18px_20px_16px] shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)] transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-[#ddd7c7]"
+      className="relative flex min-h-[192px] max-sm:min-h-0 cursor-pointer flex-col rounded-[14px] border border-border bg-card p-[18px_20px_16px] shadow-[0_1px_0_rgba(31,29,26,.02),0_1px_2px_rgba(31,29,26,.03)] transition-[border-color,transform] duration-150 hover:-translate-y-px hover:border-[#ddd7c7]"
     >
       {/* Top row */}
       <div className="mb-3.5 flex items-start justify-between gap-3">
@@ -236,7 +236,7 @@ function AddCard({ onClick }: { onClick: () => void }) {
   return (
     <button
       onClick={onClick}
-      className="group flex min-h-[192px] flex-col items-center justify-center gap-2 rounded-[14px] border-[1.5px] border-dashed border-[#ddd7c7] bg-transparent p-[18px] text-center text-muted-foreground transition-[border-color,background,color] duration-150 hover:border-indigo hover:bg-indigo/[0.03] hover:text-indigo"
+      className="group flex min-h-[192px] max-sm:min-h-0 flex-col items-center justify-center gap-2 rounded-[14px] border-[1.5px] border-dashed border-[#ddd7c7] bg-transparent p-[18px] text-center text-muted-foreground transition-[border-color,background,color] duration-150 hover:border-indigo hover:bg-indigo/[0.03] hover:text-indigo"
     >
       <div className="grid size-8 place-items-center rounded-[9px] border border-[#ddd7c7] bg-card text-secondary-foreground transition-[border-color,color,background] group-hover:border-indigo group-hover:bg-white group-hover:text-indigo">
         <svg className="size-3.5" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round">
@@ -307,10 +307,10 @@ export default function Companies() {
 
   return (
     <>
-      <main className="mx-auto max-w-295 px-8 py-11 pb-20">
+      <main className="mx-auto max-w-295 px-8 py-11 pb-20 max-md:px-4 max-md:pt-6">
 
         {/* Page header */}
-        <section className="mb-7 flex items-end justify-between gap-6">
+        <section className="mb-7 flex items-end justify-between gap-6 max-md:flex-col max-md:items-start max-md:gap-4">
           <div>
             <h1 className="m-0 mb-1 text-[30px] font-semibold tracking-[-0.02em]">Companies</h1>
             <p className="m-0 text-[14px] text-muted-foreground">
@@ -331,7 +331,7 @@ export default function Companies() {
         {/* Toolbar */}
         <section className="mb-6 flex flex-wrap items-center gap-2.5">
           {/* Search */}
-          <div className="relative min-w-70 max-w-105 flex-1">
+          <div className="relative min-w-70 max-w-105 flex-1 max-md:min-w-0 max-md:max-w-none">
             <svg
               className="pointer-events-none absolute left-3 top-1/2 size-3.5 -translate-y-1/2 text-muted-foreground/50"
               viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5"
@@ -349,7 +349,7 @@ export default function Companies() {
             />
           </div>
 
-          <div className="h-5.5 w-px bg-[#ddd7c7]" />
+          <div className="h-5.5 w-px bg-[#ddd7c7] max-md:hidden" />
 
           {/* Sort button */}
           <button
@@ -368,13 +368,13 @@ export default function Companies() {
 
         {/* Grid */}
         {loading ? (
-          <div className="grid grid-cols-3 gap-4">
+          <div className="grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
             {Array.from({ length: 6 }).map((_, i) => (
-              <div key={i} className="min-h-[192px] animate-pulse rounded-[14px] border border-border bg-card" />
+              <div key={i} className="min-h-[192px] max-sm:min-h-0 animate-pulse rounded-[14px] border border-border bg-card" />
             ))}
           </div>
         ) : (
-          <section className="grid grid-cols-3 gap-4">
+          <section className="grid grid-cols-3 gap-4 max-lg:grid-cols-2 max-sm:grid-cols-1">
             {filtered.map(company => (
               <CompanyCard key={company.id} company={company} onEdit={setEditingCompany} onDelete={handleDelete} onNavigate={handleNavigate} />
             ))}
