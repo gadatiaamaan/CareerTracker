@@ -12,7 +12,7 @@ MyCareerTrack is a single-user personal job application tracker with a profile t
 
 - Show a plan before starting a larger change, split into small steps that can each be run and tested.
 - Write tests for the PRD's acceptance checks along with the feature. Tick a check in `prd.md` only when its test passes or it has been verified by hand.
-- Run `./mvnw test`, `bun run lint`, and `bun run build` before calling a step done.
+- Run `./mvnw test`, `bun run lint`, `bun run test`, and `bun run build` before calling a step done.
 - Do not change the PRD's rules, add a major dependency, or build something from the PRD's Future Enhancements without asking.
 - Keep this file current when commands, structure, or conventions change.
 
@@ -44,7 +44,7 @@ MyCareerTrack/
 ├── TESTING.md           # Manual feature walkthrough using the sample data
 ├── docs/                # OVERVIEW.md, USER_GUIDE.md, SETUP.md (with screenshots/); update them when screens, setup, or facts change
 ├── render.yaml          # Render Blueprint (private app; optional public demo)
-├── netlify.toml         # Optional Netlify frontend; passes /api to the Render service
+├── netlify.toml         # Public demo: the frontend built with VITE_DEMO=true, no server
 ├── LICENSE              # MIT
 ├── docker-compose.yml   # Local PostgreSQL; `--profile app` also runs the built app image
 ├── Dockerfile           # Production image: builds the frontend, bundles it into the JAR
@@ -122,7 +122,7 @@ docker build -t mycareertrack .                 # production image (frontend + b
 docker compose --profile app up -d --build      # app + database at http://localhost:8080
 ```
 
-Hosting checklist: set `APP_PASSWORD`, `SESSION_COOKIE_SECURE=true` behind HTTPS, `FORWARD_HEADERS_STRATEGY=native` behind a proxy, and the `DB_*` variables. With the Netlify frontend, also set `CORS_ALLOWED_ORIGIN` to its address. See the README for details.
+Hosting checklist: set `APP_PASSWORD`, `SESSION_COOKIE_SECURE=true` behind HTTPS, `FORWARD_HEADERS_STRATEGY=native` behind a proxy, and the `DB_*` variables. The Netlify site is separate: a browser-only demo (`frontend/src/demo`). See the README for details.
 
 ## Frontend Commands
 
@@ -239,6 +239,7 @@ Services always use `HttpStatus.NOT_FOUND` (404) for missing entities, never `BA
 - `src/components/job/` — Job Detail cards: `FitCard`, `TailoredResumeCard`, `FollowUpCard`, `ActivityTimeline`
 - `src/components/profile/` — `EntryModal`, `ImportModal`, `SkillsEditor`
 - `src/hooks/` — `useAppInfo` (`aiEnabled`, `publicDemo`, `info.data`, `refresh`; AI controls such as `AiButton` disable themselves with `aiDisabledReason` when AI is off) and `useToasts` (`{ toasts, showToast(type, message) }`, auto-dismiss after 4s; render with `<ToastStack toasts={toasts} />`)
+- `src/demo/` — the public demo's in-browser stand-in for the API, used only when `VITE_DEMO=true`. It repeats the rules in `server/`, so change both together and run `bun run test`. `seed.json` is the sample data recorded from the real API; record it again when `SampleData` changes
 - `src/api/` — one file per backend resource (`jobs.ts`, `companies.ts`, `dashboard.ts`, `interviews.ts`, `profile.ts`, `auth.ts`, `app.ts`) plus `client.ts` and `samples.ts` (URLs and loaders for the sample files in `public/samples/`). All HTTP calls live here and nowhere else.
 - `src/lib/` — `utils.ts` (`cn`), `dates.ts` (local-date parsing and formatting, month inputs, `isoDaysFromToday`), `status.ts` (`STATUSES`, `PIPELINE`, `CLOSED_STATUSES`, `statusSwatch`), `avatar.ts` (`companyAvatar(id)`, `companyInitial(name)`), `formStyles.ts` (shared input, textarea, and button classes), `profile.ts` (section metadata, `entryDates`, `profileChecklist`), `resume.ts` (`parseResume`), and `companies.ts` (`findCompany` and `findJob`: match an extracted company or job by name, ignoring case and suffixes like "Inc."). Put shared helpers here instead of copying them into pages.
 

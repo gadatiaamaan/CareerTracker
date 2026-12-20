@@ -133,7 +133,8 @@ All tailoring works from the job's saved description and the profile. The AI may
 - **Sign-in:** With `APP_PASSWORD` set, every API route except sign-in and the health check requires a session. Sessions use an HTTP-only, `SameSite=Lax` cookie (also `Secure` when `SESSION_COOKIE_SECURE=true`), and the session ID changes on sign-in. After 5 failed attempts from one address within 15 minutes, sign-in is refused with 429. A successful sign-in clears the count.
 - **Job-link autofill** refuses private, loopback, and link-local addresses (including redirects to them), so a hosted server cannot be used to reach internal services.
 - **Demo:** With the `demo` profile, the sample data (Section 5.10) is loaded on first start into an empty database, and not again once the user has removed it. `DEMO_RESET_CRON` makes a public demo: the data is reset to the sample on every start and on that schedule, and the app tells visitors it is a shared demo.
-- **Hosting platforms:** A `DATABASE_URL` in the `postgres://user:password@host:port/database` form is accepted when `DB_URL` is not set. A Render Blueprint (`render.yaml`) describes a private deployment. The frontend can also be hosted on Netlify (`netlify.toml`), which passes `/api` to that server; `CORS_ALLOWED_ORIGIN` names the one other origin allowed to call the API.
+- **Hosting platforms:** A `DATABASE_URL` in the `postgres://user:password@host:port/database` form is accepted when `DB_URL` is not set. A Render Blueprint (`render.yaml`) describes a private deployment. `CORS_ALLOWED_ORIGIN` names the one other origin allowed to call the API.
+- **Browser demo:** `netlify.toml` publishes a demo that needs no server. The frontend answers its own API calls in the browser with the sample data and the same rules, with AI off. Changes last until the tab is closed.
 - **Waking up:** While the server can't be reached on load, the app shows a starting screen and keeps retrying, then offers **Try again** after two and a half minutes.
 
 ### 5.10 Sample Data and Your Data
@@ -332,6 +333,7 @@ Checked items are covered by automated tests (`server/src/test`) or were verifie
 - [x] With `APP_PASSWORD` set, the API returns 401 without a session; the health check and sign-in status do not. Signing out ends the session.
 - [x] After 5 failed sign-ins, the next attempt returns 429.
 - [x] Sign-in from another origin works only for `CORS_ALLOWED_ORIGIN`.
+- [x] The browser demo answers like the API, keeps changes across a refresh, and makes no server calls.
 - [x] While the server is asleep, the app shows the starting screen, then opens by itself when the server answers.
 - [x] Autofill refuses `localhost`, private, and link-local addresses such as `169.254.169.254`.
 - [x] The Docker image serves the app, answers deep links such as `/jobs/3/resume`, and reports healthy.

@@ -1,0 +1,1336 @@
+{
+ "capturedOn": "2026-12-20",
+ "companies": [
+  {
+   "id": 1,
+   "companyName": "Fernwood Health",
+   "about": "Patient-engagement platform for community clinics. Series B, about 150 people, remote-first. Recruiter: Alana."
+  },
+  {
+   "id": 2,
+   "companyName": "Lattice Lane",
+   "about": "Design-collaboration tools. Known for a strong design-systems team. Hybrid in Denver."
+  },
+  {
+   "id": 3,
+   "companyName": "Kitebird Learning",
+   "about": "K–12 tutoring marketplace. Small product team; stack is TypeScript, React, and Node.js."
+  },
+  {
+   "id": 4,
+   "companyName": "Juniper Ridge Outdoors",
+   "about": "Outdoor-gear retailer rebuilding its online store. Great employee discount."
+  },
+  {
+   "id": 5,
+   "companyName": "Aurora Grid Energy",
+   "about": "Energy-usage analytics for utilities. Lots of data visualization work."
+  },
+  {
+   "id": 6,
+   "companyName": "Saltbox Media",
+   "about": "Local-news publisher. Mission-driven, slower hiring process."
+  },
+  {
+   "id": 7,
+   "companyName": "Pebblestone Insurance",
+   "about": "Digital-first renters insurance. Two postings for the same role over time."
+  },
+  {
+   "id": 8,
+   "companyName": "Sundial Payments",
+   "about": "Invoicing and payments for freelancers. Fast-growing, on-call rotation."
+  },
+  {
+   "id": 9,
+   "companyName": "Ironleaf Security",
+   "about": "Browser-security products. Values security fundamentals in frontend roles."
+  },
+  {
+   "id": 10,
+   "companyName": "100% Remote Labs",
+   "about": "Fully remote agency building web apps for nonprofits."
+  },
+  {
+   "id": 11,
+   "companyName": "Northstar Freightworks",
+   "about": "Route-planning software for regional freight carriers."
+  },
+  {
+   "id": 12,
+   "companyName": "Meadowlark Games",
+   "about": "Indie game studio. The web platform team runs accounts, store, and community."
+  },
+  {
+   "id": 13,
+   "companyName": "Copperhill Civic Tech",
+   "about": "Builds accessible government services. Accessibility is a core hiring criterion."
+  },
+  {
+   "id": 14,
+   "companyName": "Bramble Bank",
+   "about": "Digital bank for small businesses. Offer received; strong benefits."
+  },
+  {
+   "id": 15,
+   "companyName": "Fjordline Travel",
+   "about": "Trip-planning app. Interviewed for a frontend role."
+  },
+  {
+   "id": 16,
+   "companyName": "Glassbeam Robotics",
+   "about": "Lab automation robots. Internal tools team."
+  },
+  {
+   "id": 17,
+   "companyName": "Quarry Hill Ventures",
+   "about": "Pre-seed startup in logistics. Founding-engineer role."
+  },
+  {
+   "id": 18,
+   "companyName": "Wren Analytics",
+   "about": "Product analytics startup. On the watch list; no openings yet."
+  }
+ ],
+ "jobs": [
+  {
+   "id": 1,
+   "jobTitle": "Senior Frontend Engineer, Design Systems",
+   "archived": false,
+   "companyId": 2,
+   "appliedStatus": "Wishlist",
+   "jobDescription": "## About Lattice Lane\nLattice Lane is hiring a Senior Frontend Engineer, Design Systems to own the component library used by every product team.\n\n## What you'll do\n- Build and document accessible React components\n- Partner with designers on tokens and theming\n- Improve bundle size and rendering performance\n\n## What we're looking for\n- 5+ years building production React apps\n- Deep TypeScript knowledge\n- Experience with WCAG\n\n## Nice to have\n- Storybook\n- Experience leading a design-system migration\n\n## Compensation and benefits\n$150,000 – $175,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": null,
+   "deadline": "2026-12-20",
+   "jobUrl": "https://careers.lattice-lane.example/jobs/senior-frontend-engineer-design-systems",
+   "jobSource": "LinkedIn",
+   "salaryRange": "$150,000 – $175,000",
+   "createdAt": "2026-12-15T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": 88,
+   "tailoredResume": null,
+   "fitAnalysis": {
+    "score": 88,
+    "verdict": "Strong match: your accessibility work and React depth line up with this design-systems role.",
+    "matchedSkills": [
+     "React",
+     "TypeScript",
+     "Accessibility (WCAG)",
+     "Figma",
+     "Jest"
+    ],
+    "missingSkills": [
+     "Storybook"
+    ],
+    "strengths": [
+     "Led WCAG 2.1 AA fixes across 60 screens",
+     "Seven years of production React and TypeScript"
+    ],
+    "gaps": [
+     "No component-library ownership listed",
+     "Storybook is not on your profile"
+    ],
+    "suggestions": [
+     "Lead with the accessibility remediation at Tallgrass",
+     "Mention the a11y-check-action project"
+    ],
+    "analyzedAt": "2026-12-18T10:00:00"
+   },
+   "statusHistory": [
+    {
+     "id": 1,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-15T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 2,
+   "jobTitle": "Full-Stack Engineer",
+   "archived": false,
+   "companyId": 3,
+   "appliedStatus": "Wishlist",
+   "jobDescription": "## About Kitebird Learning\nKitebird Learning is hiring a Full-Stack Engineer to build the tools tutors and families use every day.\n\n## What you'll do\n- Ship features across React, Node.js, and PostgreSQL\n- Design REST and GraphQL APIs\n- Talk to tutors and turn feedback into improvements\n\n## What we're looking for\n- 3+ years of full-stack TypeScript\n- Experience with PostgreSQL\n\n## Nice to have\n- Edtech experience\n- Next.js\n\n## Compensation and benefits\n$125,000 – $145,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": null,
+   "deadline": "2026-12-22",
+   "jobUrl": "https://careers.kitebird-learning.example/jobs/full-stack-engineer",
+   "jobSource": "Wellfound",
+   "salaryRange": "$125,000 – $145,000",
+   "createdAt": "2026-12-17T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 2,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-17T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 3,
+   "jobTitle": "Software Engineer, E-commerce",
+   "archived": false,
+   "companyId": 4,
+   "appliedStatus": "Wishlist",
+   "jobDescription": "## About Juniper Ridge Outdoors\nJuniper Ridge Outdoors is hiring a Software Engineer, E-commerce to rebuild our online store on a modern stack.\n\n## What you'll do\n- Build product, cart, and checkout pages in Next.js\n- Improve Core Web Vitals\n- Integrate with payment and inventory APIs\n\n## What we're looking for\n- Experience with React or Next.js\n- Comfort with REST APIs\n\n## Nice to have\n- Headless commerce\n- A/B testing\n\n## Compensation and benefits\n$120,000 – $140,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": null,
+   "deadline": "2026-12-23",
+   "jobUrl": "https://careers.juniper-ridge-outdoors.example/jobs/software-engineer-e-commerce",
+   "jobSource": "Company site",
+   "salaryRange": "$120,000 – $140,000",
+   "createdAt": "2026-12-18T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 3,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-18T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 4,
+   "jobTitle": "Frontend Engineer, Data Visualization",
+   "archived": false,
+   "companyId": 5,
+   "appliedStatus": "Wishlist",
+   "jobDescription": "## About Aurora Grid Energy\nAurora Grid Energy is hiring a Frontend Engineer, Data Visualization to turn energy-usage data into charts utilities can act on.\n\n## What you'll do\n- Build interactive charts and dashboards\n- Work with D3 and React\n- Make large datasets fast in the browser\n\n## What we're looking for\n- Experience with D3 or a similar charting library\n- Strong React and TypeScript\n\n## Nice to have\n- Energy or utilities domain\n- WebGL\n\n## Compensation and benefits\n$130,000 – $150,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": null,
+   "deadline": "2026-12-25",
+   "jobUrl": "https://careers.aurora-grid-energy.example/jobs/frontend-engineer-data-visualization",
+   "jobSource": "Built In Colorado",
+   "salaryRange": "$130,000 – $150,000",
+   "createdAt": "2026-12-19T10:00:00",
+   "interviews": [],
+   "notes": [
+    {
+     "id": 1,
+     "note": "Ask about the data-viz team size. Portfolio should include the Trailcast maps.",
+     "createdAt": "2026-12-19T12:00:00",
+     "updatedAt": null
+    }
+   ],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 4,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-19T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 5,
+   "jobTitle": "React Developer",
+   "archived": false,
+   "companyId": 6,
+   "appliedStatus": "Wishlist",
+   "jobDescription": "## About Saltbox Media\nSaltbox Media is hiring a React Developer to build the reading experience for our newsrooms.\n\n## What you'll do\n- Build fast, accessible article pages\n- Maintain the CMS editor in React\n\n## What we're looking for\n- 2+ years with React\n- Care for accessibility and performance\n\n## Nice to have\n- Newsroom or publishing experience\n\n## Compensation and benefits\n$105,000 – $120,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": null,
+   "deadline": "2026-12-19",
+   "jobUrl": "https://careers.saltbox-media.example/jobs/react-developer",
+   "jobSource": "Indeed",
+   "salaryRange": "$105,000 – $120,000",
+   "createdAt": "2026-12-11T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 5,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-11T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 6,
+   "jobTitle": "Software Engineer II",
+   "archived": false,
+   "companyId": 7,
+   "appliedStatus": "Wishlist",
+   "jobDescription": null,
+   "coverLetter": null,
+   "appliedDate": null,
+   "deadline": null,
+   "jobUrl": "https://careers.pebblestone.example/jobs/4821",
+   "jobSource": "LinkedIn",
+   "salaryRange": null,
+   "createdAt": "2026-12-20T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 6,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-20T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 7,
+   "jobTitle": "Senior Full-Stack Engineer",
+   "archived": false,
+   "companyId": 1,
+   "appliedStatus": "Applied",
+   "jobDescription": "## About Fernwood Health\nFernwood Health is hiring a Senior Full-Stack Engineer to help community clinics keep patients on track with their care.\n\n## What you'll do\n- Build patient and clinic-staff features in React and TypeScript\n- Design GraphQL APIs on Node.js\n- Own reliability and observability for your services\n- Mentor engineers on testing practices\n\n## What we're looking for\n- 5+ years of full-stack experience\n- React, TypeScript, Node.js, and PostgreSQL\n- Experience with healthcare data\n\n## Nice to have\n- HIPAA experience\n- Playwright or Cypress\n\n## Compensation and benefits\n$155,000 – $180,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": "I'm excited to apply for the Senior Full-Stack Engineer role at Fernwood Health. Helping community clinics keep patients on track is work I know well and care about.\n\nAt Tallgrass Health Analytics I built a patient-scheduling web app in React and TypeScript that 40 clinics use every day, and it cut no-shows by 18%. Behind it, I designed GraphQL APIs on Node.js and PostgreSQL that serve 2 million requests a day with p95 latency under 120 ms.\n\nI also brought Playwright end-to-end testing into our CI pipeline, which roughly halved production regressions, and led our WCAG 2.1 AA accessibility work. I'd bring the same focus on reliability, testing, and inclusive design to Fernwood's patient and clinic tools.\n\nI'd love to talk about how I can help your team ship features clinics can depend on.",
+   "appliedDate": "2026-12-20",
+   "deadline": "2026-12-30",
+   "jobUrl": "https://careers.fernwood-health.example/jobs/senior-full-stack-engineer",
+   "jobSource": "Referral",
+   "salaryRange": "$155,000 – $180,000",
+   "createdAt": "2026-12-16T10:00:00",
+   "interviews": [],
+   "notes": [
+    {
+     "id": 3,
+     "note": "Submitted with the tailored resume and cover letter. Follow up with Alana next week.",
+     "createdAt": "2026-12-20T12:00:00",
+     "updatedAt": "2026-12-20T14:00:00"
+    },
+    {
+     "id": 2,
+     "note": "Referred by Sam Okafor (former Tallgrass teammate). Sam says the team ships weekly.",
+     "createdAt": "2026-12-17T12:00:00",
+     "updatedAt": null
+    }
+   ],
+   "followUpDate": "2026-12-27",
+   "fitScore": 91,
+   "tailoredResume": "# Morgan Ellis\nFull-Stack Engineer · React, TypeScript, Node.js, accessible product UI\nDenver, CO · morgan.ellis@example.com · (555) 010-4417 · morganellis.example.com\n\n## Summary\nFull-stack engineer who builds patient-facing health software in React, TypeScript, and Node.js, with a record of reliable GraphQL APIs and well-tested, accessible interfaces.\n\n## Skills\nReact · TypeScript · Node.js · GraphQL · PostgreSQL · Playwright · Jest · AWS · Accessibility (WCAG)\n\n## Experience\n### Full-Stack Engineer — Tallgrass Health Analytics\nDenver, CO · Apr 2022 – Nov 2026\n- Built a patient-scheduling web app in React and TypeScript used by 40 clinics, cutting no-shows by 18%\n- Designed GraphQL APIs on Node.js and PostgreSQL serving 2M requests a day with p95 latency under 120 ms\n- Added Playwright end-to-end tests to CI, roughly halving production regressions in two quarters\n- Led WCAG 2.1 AA accessibility fixes across 60 screens and trained the team on screen-reader testing\n### Software Engineer — Larimer Transit Authority\nDenver, CO · Jul 2019 – Mar 2022\n- Shipped a real-time bus tracker in React with WebSockets, used by 90,000 riders a month\n- Migrated the legacy PHP fare portal to Node.js and TypeScript with no downtime\n- Automated transit-schedule feed validation in Python, catching errors before they reached riders\n\n## Projects\n### Trailcast\nFeb 2024 – Present · trailcast.example.com\n- Progressive web app that forecasts trail conditions from weather and elevation data\n- Built with Next.js, a Python API, and PostGIS; about 2,400 monthly users\n### a11y-check-action\nJun 2023 – Oct 2023\n- Open-source GitHub Action that runs automated accessibility checks on every pull request\n- Used by 30+ repositories; reports issues as inline review comments\n\n## Education\n### B.S. Information Science — Rockridge State University\nGreeley, CO · Aug 2015 – May 2019\n- Capstone: accessibility audit tool for transit websites, built with React\n\n## Certifications\n### Certified Professional in Accessibility Core Competencies (CPACC) — International Association of Accessibility Professionals\nSep 2023\n### AWS Certified Cloud Practitioner — Amazon Web Services\nMar 2024\n",
+   "fitAnalysis": {
+    "score": 91,
+    "verdict": "Excellent match: patient-scheduling work at Tallgrass is almost exactly this role.",
+    "matchedSkills": [
+     "React",
+     "TypeScript",
+     "Node.js",
+     "GraphQL",
+     "PostgreSQL",
+     "Playwright"
+    ],
+    "missingSkills": [
+     "HIPAA"
+    ],
+    "strengths": [
+     "Built a patient-scheduling app used by 40 clinics",
+     "GraphQL APIs at 2M requests a day"
+    ],
+    "gaps": [
+     "HIPAA compliance is not mentioned on your profile"
+    ],
+    "suggestions": [
+     "Quantify the no-show reduction in your opening line",
+     "Ask your referrer about the team's on-call load"
+    ],
+    "analyzedAt": "2026-12-19T10:00:00"
+   },
+   "statusHistory": [
+    {
+     "id": 7,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-16T10:00:00"
+    },
+    {
+     "id": 8,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-12-20T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 8,
+   "jobTitle": "Full-Stack Developer",
+   "archived": false,
+   "companyId": 10,
+   "appliedStatus": "Applied",
+   "jobDescription": "## About 100% Remote Labs\n100% Remote Labs is hiring a Full-Stack Developer to build web apps for nonprofit clients.\n\n## What you'll do\n- Build client projects in React and Node.js\n- Estimate and scope work with clients\n\n## What we're looking for\n- 3+ years of full-stack JavaScript\n- Clear written communication\n\n## Nice to have\n- Nonprofit experience\n\n## Compensation and benefits\n$110,000 – $130,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": "2026-12-19",
+   "deadline": null,
+   "jobUrl": "https://careers.100-remote-labs.example/jobs/full-stack-developer",
+   "jobSource": "Wellfound",
+   "salaryRange": "$110,000 – $130,000",
+   "createdAt": "2026-12-18T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": "2026-12-26",
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 9,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-18T10:00:00"
+    },
+    {
+     "id": 10,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-12-19T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 9,
+   "jobTitle": "Frontend Platform Engineer",
+   "archived": false,
+   "companyId": 8,
+   "appliedStatus": "Applied",
+   "jobDescription": "## About Sundial Payments\nSundial Payments is hiring a Frontend Platform Engineer to own the build tooling and shared UI every product team relies on.\n\n## What you'll do\n- Maintain the monorepo build and CI\n- Own shared React components\n- Improve developer experience\n\n## What we're looking for\n- Experience with build tooling (Vite, webpack)\n- Strong TypeScript and React\n\n## Nice to have\n- Payments experience\n\n## Compensation and benefits\n$145,000 – $165,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": "I'm applying for the Frontend Platform Engineer role at Sundial Payments. I enjoy making other engineers faster, and I'd welcome the chance to do that full-time.\n\nAt Tallgrass Health Analytics I added Playwright end-to-end testing to our CI pipeline and helped the team adopt it, which roughly halved production regressions. I've worked in React and TypeScript for seven years, across health tech and public transit.\n\nI'd be glad to talk about how I could help your product teams ship with confidence.",
+   "appliedDate": "2026-12-11",
+   "deadline": null,
+   "jobUrl": "https://careers.sundial-payments.example/jobs/frontend-platform-engineer",
+   "jobSource": "LinkedIn",
+   "salaryRange": "$145,000 – $165,000",
+   "createdAt": "2026-12-09T10:00:00",
+   "interviews": [],
+   "notes": [
+    {
+     "id": 4,
+     "note": "Applied on LinkedIn. No response yet; follow-up is overdue.",
+     "createdAt": "2026-12-11T12:00:00",
+     "updatedAt": null
+    }
+   ],
+   "followUpDate": "2026-12-18",
+   "fitScore": 72,
+   "tailoredResume": null,
+   "fitAnalysis": {
+    "score": 72,
+    "verdict": "Good match on React and TypeScript; build-tooling depth is the main question.",
+    "matchedSkills": [
+     "React",
+     "TypeScript",
+     "CI/CD",
+     "Jest"
+    ],
+    "missingSkills": [
+     "Vite / webpack internals",
+     "Monorepo tooling"
+    ],
+    "strengths": [
+     "CI improvements with Playwright"
+    ],
+    "gaps": [
+     "No build-tooling ownership on your profile"
+    ],
+    "suggestions": [
+     "Describe how you set up the Playwright CI pipeline"
+    ],
+    "analyzedAt": "2026-12-12T10:00:00"
+   },
+   "statusHistory": [
+    {
+     "id": 11,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-09T10:00:00"
+    },
+    {
+     "id": 12,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-12-11T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 10,
+   "jobTitle": "Software Engineer, Web Security",
+   "archived": false,
+   "companyId": 9,
+   "appliedStatus": "Applied",
+   "jobDescription": "## About Ironleaf Security\nIronleaf Security is hiring a Software Engineer, Web Security to build the dashboard customers use to manage browser policies.\n\n## What you'll do\n- Build secure React interfaces\n- Design APIs with security reviews\n- Threat-model new features\n\n## What we're looking for\n- Web security fundamentals (XSS, CSRF, CSP)\n- React and TypeScript\n\n## Nice to have\n- Security certifications\n- Go\n\n## Compensation and benefits\n$140,000 – $160,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": "2026-12-13",
+   "deadline": null,
+   "jobUrl": "https://careers.ironleaf-security.example/jobs/software-engineer-web-security",
+   "jobSource": "Company site",
+   "salaryRange": "$140,000 – $160,000",
+   "createdAt": "2026-12-12T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": "2026-12-20",
+   "fitScore": 64,
+   "tailoredResume": null,
+   "fitAnalysis": {
+    "score": 64,
+    "verdict": "Partial match: strong frontend skills, but the posting leans on security expertise you haven't listed.",
+    "matchedSkills": [
+     "React",
+     "TypeScript",
+     "REST APIs"
+    ],
+    "missingSkills": [
+     "Web security (CSP, CSRF)",
+     "Go",
+     "Threat modeling"
+    ],
+    "strengths": [
+     "Production React at scale"
+    ],
+    "gaps": [
+     "No security-focused work on your profile"
+    ],
+    "suggestions": [
+     "Add any security work you've done (auth flows, CSP) to your profile before the screen"
+    ],
+    "analyzedAt": "2026-12-14T10:00:00"
+   },
+   "statusHistory": [
+    {
+     "id": 13,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-12T10:00:00"
+    },
+    {
+     "id": 14,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-12-13T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 11,
+   "jobTitle": "Senior Software Engineer, Routing",
+   "archived": false,
+   "companyId": 11,
+   "appliedStatus": "Applied",
+   "jobDescription": "## About Northstar Freightworks\nNorthstar Freightworks is hiring a Senior Software Engineer, Routing to make route planning faster for dispatchers.\n\n## What you'll do\n- Build map-based planning tools\n- Optimize routing APIs\n\n## What we're looking for\n- 5+ years of software engineering\n- Experience with maps or geospatial data\n\n## Nice to have\n- PostGIS\n- Python\n\n## Compensation and benefits\n$150,000 – $170,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": "2026-11-30",
+   "deadline": null,
+   "jobUrl": "https://careers.northstar-freightworks.example/jobs/senior-software-engineer-routing",
+   "jobSource": "Built In Colorado",
+   "salaryRange": "$150,000 – $170,000",
+   "createdAt": "2026-11-28T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": "2026-12-23",
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 15,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-11-28T10:00:00"
+    },
+    {
+     "id": 16,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-11-30T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 12,
+   "jobTitle": "Web Platform Engineer",
+   "archived": false,
+   "companyId": 12,
+   "appliedStatus": "Interview",
+   "jobDescription": "## About Meadowlark Games\nMeadowlark Games is hiring a Web Platform Engineer to run the accounts, store, and community site for our players.\n\n## What you'll do\n- Build account and store features in React and Node.js\n- Keep the site fast on launch days\n\n## What we're looking for\n- Full-stack TypeScript\n- Experience with high-traffic sites\n\n## Nice to have\n- Love of indie games\n- Payments integrations\n\n## Compensation and benefits\n$135,000 – $155,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": "2026-12-04",
+   "deadline": null,
+   "jobUrl": "https://careers.meadowlark-games.example/jobs/web-platform-engineer",
+   "jobSource": "Referral",
+   "salaryRange": "$135,000 – $155,000",
+   "createdAt": "2026-12-02T10:00:00",
+   "interviews": [
+    {
+     "id": 1,
+     "roundName": "Recruiter Screen",
+     "interviewDate": "2026-12-10",
+     "notes": "Talked with Jess (recruiter). Team of 6, launch in spring. Salary band confirmed."
+    },
+    {
+     "id": 2,
+     "roundName": "Technical Interview",
+     "interviewDate": "2026-12-20",
+     "notes": "Live coding in TypeScript, 60 minutes. Review React performance and caching."
+    },
+    {
+     "id": 3,
+     "roundName": "Onsite / Final",
+     "interviewDate": "2026-12-29",
+     "notes": null
+    }
+   ],
+   "notes": [
+    {
+     "id": 5,
+     "note": "Prep: read their launch-day postmortem blog post.",
+     "createdAt": "2026-12-18T12:00:00",
+     "updatedAt": null
+    }
+   ],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 17,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-02T10:00:00"
+    },
+    {
+     "id": 18,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-12-04T10:00:00"
+    },
+    {
+     "id": 19,
+     "fromStatus": "Applied",
+     "toStatus": "Interview",
+     "changedAt": "2026-12-10T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 13,
+   "jobTitle": "Frontend Engineer, Accessibility",
+   "archived": false,
+   "companyId": 13,
+   "appliedStatus": "Interview",
+   "jobDescription": "## About Copperhill Civic Tech\nCopperhill Civic Tech is hiring a Frontend Engineer, Accessibility to make government services usable by everyone.\n\n## What you'll do\n- Build accessible forms and flows\n- Audit and fix accessibility issues\n- Coach teams on inclusive design\n\n## What we're looking for\n- Deep WCAG knowledge\n- React and TypeScript\n- Screen-reader testing\n\n## Nice to have\n- CPACC or similar certification\n- Government experience\n\n## Compensation and benefits\n$130,000 – $150,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": "I'm excited to apply for the Frontend Engineer, Accessibility role at Copperhill Civic Tech. Making public services usable by everyone is the work I most want to do.\n\nAt Tallgrass Health Analytics I led our WCAG 2.1 AA remediation across 60 screens and trained the team on screen-reader testing. Before that, at Larimer Transit Authority, I built a real-time bus tracker used by 90,000 riders a month. I'm a Certified Professional in Accessibility Core Competencies, and I maintain a11y-check-action, an open-source GitHub Action for automated accessibility checks.\n\nI'd love to help Copperhill build services that work for every resident.",
+   "appliedDate": "2026-12-08",
+   "deadline": null,
+   "jobUrl": "https://careers.copperhill-civic-tech.example/jobs/frontend-engineer-accessibility",
+   "jobSource": "Company site",
+   "salaryRange": "$130,000 – $150,000",
+   "createdAt": "2026-12-06T10:00:00",
+   "interviews": [
+    {
+     "id": 4,
+     "roundName": "Phone Screen",
+     "interviewDate": "2026-12-15",
+     "notes": "Hiring manager Dana. Asked about the WCAG remediation project; went well."
+    },
+    {
+     "id": 5,
+     "roundName": "Take-home Review",
+     "interviewDate": "2026-12-22",
+     "notes": "Walk through the accessible form take-home. Prepare to explain ARIA choices."
+    }
+   ],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": 95,
+   "tailoredResume": "# Morgan Ellis\nFull-Stack Engineer · React, TypeScript, Node.js, accessible product UI\nDenver, CO · morgan.ellis@example.com · (555) 010-4417 · morganellis.example.com\n\n## Summary\nAccessibility-focused frontend engineer (CPACC) who builds inclusive React and TypeScript interfaces for public-facing services.\n\n## Skills\nAccessibility (WCAG) · React · TypeScript · Playwright · Figma · Jest · Next.js\n\n## Experience\n### Full-Stack Engineer — Tallgrass Health Analytics\nDenver, CO · Apr 2022 – Nov 2026\n- Built a patient-scheduling web app in React and TypeScript used by 40 clinics, cutting no-shows by 18%\n- Designed GraphQL APIs on Node.js and PostgreSQL serving 2M requests a day with p95 latency under 120 ms\n- Added Playwright end-to-end tests to CI, roughly halving production regressions in two quarters\n- Led WCAG 2.1 AA accessibility fixes across 60 screens and trained the team on screen-reader testing\n### Software Engineer — Larimer Transit Authority\nDenver, CO · Jul 2019 – Mar 2022\n- Shipped a real-time bus tracker in React with WebSockets, used by 90,000 riders a month\n- Migrated the legacy PHP fare portal to Node.js and TypeScript with no downtime\n- Automated transit-schedule feed validation in Python, catching errors before they reached riders\n### Web Developer Intern — Pinewick Studio\nBoulder, CO · May 2018 – Aug 2018\n- Built accessible, responsive websites for six local nonprofits\n\n## Projects\n### Trailcast\nFeb 2024 – Present · trailcast.example.com\n- Progressive web app that forecasts trail conditions from weather and elevation data\n- Built with Next.js, a Python API, and PostGIS; about 2,400 monthly users\n### a11y-check-action\nJun 2023 – Oct 2023\n- Open-source GitHub Action that runs automated accessibility checks on every pull request\n- Used by 30+ repositories; reports issues as inline review comments\n\n## Education\n### B.S. Information Science — Rockridge State University\nGreeley, CO · Aug 2015 – May 2019\n- Capstone: accessibility audit tool for transit websites, built with React\n\n## Certifications\n### Certified Professional in Accessibility Core Competencies (CPACC) — International Association of Accessibility Professionals\nSep 2023\n### AWS Certified Cloud Practitioner — Amazon Web Services\nMar 2024\n\n## Volunteer Experience\n### Workshop Lead — Code Bridge Denver\nDenver, CO · Jan 2021 – Present\n- Teach a monthly JavaScript workshop for adults changing careers into tech\n",
+   "fitAnalysis": {
+    "score": 95,
+    "verdict": "Exceptional match: accessibility is your specialty, and you hold the CPACC.",
+    "matchedSkills": [
+     "Accessibility (WCAG)",
+     "React",
+     "TypeScript",
+     "Playwright",
+     "Figma"
+    ],
+    "missingSkills": [],
+    "strengths": [
+     "CPACC certified",
+     "Led WCAG 2.1 AA work across 60 screens",
+     "Built a11y-check-action"
+    ],
+    "gaps": [
+     "No government experience, though transit work is close"
+    ],
+    "suggestions": [
+     "Bring the transit accessibility capstone as a portfolio piece"
+    ],
+    "analyzedAt": "2026-12-09T10:00:00"
+   },
+   "statusHistory": [
+    {
+     "id": 20,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-12-06T10:00:00"
+    },
+    {
+     "id": 21,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-12-08T10:00:00"
+    },
+    {
+     "id": 22,
+     "fromStatus": "Applied",
+     "toStatus": "Interview",
+     "changedAt": "2026-12-15T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 14,
+   "jobTitle": "Senior Software Engineer, Digital Banking",
+   "archived": false,
+   "companyId": 14,
+   "appliedStatus": "Offer",
+   "jobDescription": "## About Bramble Bank\nBramble Bank is hiring a Senior Software Engineer, Digital Banking to build the web banking experience for small businesses.\n\n## What you'll do\n- Build banking features in React and Node.js\n- Work closely with compliance\n\n## What we're looking for\n- 5+ years of full-stack experience\n- Strong testing habits\n\n## Nice to have\n- Fintech experience\n\n## Compensation and benefits\n$158,000 – $172,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": "I'm applying for the Senior Software Engineer, Digital Banking role at Bramble Bank. Small businesses deserve banking software that is as clear as it is reliable.\n\nI've spent seven years building React and TypeScript products on Node.js and PostgreSQL, including GraphQL APIs that serve 2 million requests a day. I bring strong testing habits, from unit tests to Playwright end-to-end suites, and a focus on accessible design.\n\nI'd welcome the chance to discuss how I can help your customers manage their money with confidence.",
+   "appliedDate": "2026-11-20",
+   "deadline": null,
+   "jobUrl": "https://careers.bramble-bank.example/jobs/senior-software-engineer-digital-banking",
+   "jobSource": "LinkedIn",
+   "salaryRange": "$158,000 – $172,000",
+   "createdAt": "2026-11-17T10:00:00",
+   "interviews": [
+    {
+     "id": 6,
+     "roundName": "Phone Screen",
+     "interviewDate": "2026-11-26",
+     "notes": "Recruiter call; strong interest in accessibility background."
+    },
+    {
+     "id": 7,
+     "roundName": "Technical Interview",
+     "interviewDate": "2026-12-03",
+     "notes": "Pair-programmed a transactions table with pagination."
+    },
+    {
+     "id": 8,
+     "roundName": "Final Round",
+     "interviewDate": "2026-12-10",
+     "notes": "Met the CTO and two engineers. Asked about incident response."
+    }
+   ],
+   "notes": [
+    {
+     "id": 7,
+     "note": "Ask whether the start date can move two weeks later.",
+     "createdAt": "2026-12-18T12:00:00",
+     "updatedAt": null
+    },
+    {
+     "id": 6,
+     "note": "Offer: $165,000 base, 10% bonus, 4 weeks PTO. Decision due in one week.",
+     "createdAt": "2026-12-17T12:00:00",
+     "updatedAt": null
+    }
+   ],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 23,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-11-17T10:00:00"
+    },
+    {
+     "id": 24,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-11-20T10:00:00"
+    },
+    {
+     "id": 25,
+     "fromStatus": "Applied",
+     "toStatus": "Interview",
+     "changedAt": "2026-11-26T10:00:00"
+    },
+    {
+     "id": 26,
+     "fromStatus": "Interview",
+     "toStatus": "Offer",
+     "changedAt": "2026-12-17T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 15,
+   "jobTitle": "Frontend Engineer",
+   "archived": false,
+   "companyId": 15,
+   "appliedStatus": "Rejected",
+   "jobDescription": "## About Fjordline Travel\nFjordline Travel is hiring a Frontend Engineer to make trip planning delightful.\n\n## What you'll do\n- Build itinerary and booking flows\n- Work on mobile web performance\n\n## What we're looking for\n- React\n- Experience with maps\n\n## Nice to have\n- Travel industry\n\n## Compensation and benefits\n$120,000 – $135,000, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": "2026-11-10",
+   "deadline": null,
+   "jobUrl": "https://careers.fjordline-travel.example/jobs/frontend-engineer",
+   "jobSource": "Indeed",
+   "salaryRange": "$120,000 – $135,000",
+   "createdAt": "2026-11-08T10:00:00",
+   "interviews": [
+    {
+     "id": 9,
+     "roundName": "Technical Interview",
+     "interviewDate": "2026-11-17",
+     "notes": "Built a date-range picker. Ran out of time on keyboard support."
+    }
+   ],
+   "notes": [
+    {
+     "id": 8,
+     "note": "Rejected: they chose a candidate with React Native experience. Asked to stay in touch.",
+     "createdAt": "2026-11-25T12:00:00",
+     "updatedAt": null
+    }
+   ],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 27,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-11-08T10:00:00"
+    },
+    {
+     "id": 28,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-11-10T10:00:00"
+    },
+    {
+     "id": 29,
+     "fromStatus": "Applied",
+     "toStatus": "Interview",
+     "changedAt": "2026-11-17T10:00:00"
+    },
+    {
+     "id": 30,
+     "fromStatus": "Interview",
+     "toStatus": "Rejected",
+     "changedAt": "2026-11-25T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 16,
+   "jobTitle": "Software Engineer, Internal Tools",
+   "archived": false,
+   "companyId": 16,
+   "appliedStatus": "Rejected",
+   "jobDescription": "## About Glassbeam Robotics\nGlassbeam Robotics is hiring a Software Engineer, Internal Tools to build tools our lab technicians use daily.\n\n## What you'll do\n- Build internal dashboards\n- Integrate with robot telemetry\n\n## What we're looking for\n- Python\n- C++ experience\n\n## Nice to have\n- Robotics\n\n## Compensation and benefits\nCompetitive salary, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": "2026-11-15",
+   "deadline": null,
+   "jobUrl": "https://careers.glassbeam-robotics.example/jobs/software-engineer-internal-tools",
+   "jobSource": "LinkedIn",
+   "salaryRange": null,
+   "createdAt": "2026-11-14T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": 41,
+   "tailoredResume": null,
+   "fitAnalysis": {
+    "score": 41,
+    "verdict": "Weak match: the role centers on C++ and robotics telemetry.",
+    "matchedSkills": [
+     "Python"
+    ],
+    "missingSkills": [
+     "C++",
+     "Robotics",
+     "Telemetry pipelines"
+    ],
+    "strengths": [
+     "Python automation at Larimer Transit"
+    ],
+    "gaps": [
+     "No C++ or robotics experience"
+    ],
+    "suggestions": [
+     "Prioritize roles closer to web products"
+    ],
+    "analyzedAt": "2026-11-16T10:00:00"
+   },
+   "statusHistory": [
+    {
+     "id": 31,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-11-14T10:00:00"
+    },
+    {
+     "id": 32,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-11-15T10:00:00"
+    },
+    {
+     "id": 33,
+     "fromStatus": "Applied",
+     "toStatus": "Rejected",
+     "changedAt": "2026-11-29T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 17,
+   "jobTitle": "Founding Engineer",
+   "archived": false,
+   "companyId": 17,
+   "appliedStatus": "Withdrawn",
+   "jobDescription": "## About Quarry Hill Ventures\nQuarry Hill Ventures is hiring a Founding Engineer to build our first product from scratch.\n\n## What you'll do\n- Choose the stack and build the MVP\n- Talk to customers every week\n\n## What we're looking for\n- Full-stack generalist\n- Comfort with ambiguity\n\n## Nice to have\n- Logistics\n\n## Compensation and benefits\n$120,000 + equity, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": "2026-11-24",
+   "deadline": null,
+   "jobUrl": "https://careers.quarry-hill-ventures.example/jobs/founding-engineer",
+   "jobSource": "Referral",
+   "salaryRange": "$120,000 + equity",
+   "createdAt": "2026-11-23T10:00:00",
+   "interviews": [],
+   "notes": [
+    {
+     "id": 9,
+     "note": "Withdrew: the compensation was mostly equity, which doesn't work for me right now.",
+     "createdAt": "2026-12-01T12:00:00",
+     "updatedAt": null
+    }
+   ],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 34,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-11-23T10:00:00"
+    },
+    {
+     "id": 35,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-11-24T10:00:00"
+    },
+    {
+     "id": 36,
+     "fromStatus": "Applied",
+     "toStatus": "Withdrawn",
+     "changedAt": "2026-12-01T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 18,
+   "jobTitle": "Software Engineer II",
+   "archived": true,
+   "companyId": 7,
+   "appliedStatus": "Rejected",
+   "jobDescription": "## About Pebblestone Insurance\nPebblestone Insurance is hiring a Software Engineer II to build the policy-management app.\n\n## What you'll do\n- Build features in React\n\n## What we're looking for\n- 2+ years of React\n\n## Nice to have\n- Insurance\n\n## Compensation and benefits\nCompetitive salary, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": "2026-10-11",
+   "deadline": null,
+   "jobUrl": "https://Careers.Pebblestone.example/jobs/4821/?utm_source=linkedin&trk=feed",
+   "jobSource": "LinkedIn",
+   "salaryRange": null,
+   "createdAt": "2026-10-10T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 37,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-10-10T10:00:00"
+    },
+    {
+     "id": 38,
+     "fromStatus": "Wishlist",
+     "toStatus": "Applied",
+     "changedAt": "2026-10-11T10:00:00"
+    },
+    {
+     "id": 39,
+     "fromStatus": "Applied",
+     "toStatus": "Rejected",
+     "changedAt": "2026-10-26T10:00:00"
+    }
+   ]
+  },
+  {
+   "id": 19,
+   "jobTitle": "Senior Web Engineer",
+   "archived": true,
+   "companyId": 6,
+   "appliedStatus": "Wishlist",
+   "jobDescription": "## About Saltbox Media\nSaltbox Media is hiring a Senior Web Engineer to modernize our publishing platform.\n\n## What you'll do\n- Lead the CMS migration\n\n## What we're looking for\n- 6+ years of web development\n\n## Nice to have\n- Publishing\n\n## Compensation and benefits\nCompetitive salary, health, dental, and vision insurance, and a flexible hybrid or remote setup.",
+   "coverLetter": null,
+   "appliedDate": null,
+   "deadline": "2026-11-10",
+   "jobUrl": "https://careers.saltbox-media.example/jobs/senior-web-engineer",
+   "jobSource": "Indeed",
+   "salaryRange": null,
+   "createdAt": "2026-10-31T10:00:00",
+   "interviews": [],
+   "notes": [],
+   "followUpDate": null,
+   "fitScore": null,
+   "tailoredResume": null,
+   "fitAnalysis": null,
+   "statusHistory": [
+    {
+     "id": 40,
+     "fromStatus": null,
+     "toStatus": "Wishlist",
+     "changedAt": "2026-10-31T10:00:00"
+    }
+   ]
+  }
+ ],
+ "profile": {
+  "fullName": "Morgan Ellis",
+  "headline": "Full-Stack Engineer · React, TypeScript, Node.js, accessible product UI",
+  "email": "morgan.ellis@example.com",
+  "phone": "(555) 010-4417",
+  "location": "Denver, CO",
+  "linkedinUrl": null,
+  "githubUrl": null,
+  "websiteUrl": "https://morganellis.example.com",
+  "summary": "Full-stack engineer with 7 years of experience shipping React and TypeScript products on Node.js and PostgreSQL, most recently in health tech and public transit. I care about fast, accessible interfaces, well-tested APIs, and making complicated workflows feel simple.",
+  "skills": [
+   "TypeScript",
+   "React",
+   "Node.js",
+   "PostgreSQL",
+   "GraphQL",
+   "Next.js",
+   "Python",
+   "Tailwind CSS",
+   "Playwright",
+   "Jest",
+   "REST APIs",
+   "Docker",
+   "AWS",
+   "CI/CD",
+   "Accessibility (WCAG)",
+   "Figma"
+  ],
+  "weeklyGoal": 6,
+  "updatedAt": "2026-12-20T06:45:59.989013",
+  "entries": [
+   {
+    "id": 1,
+    "section": "EXPERIENCE",
+    "title": "Full-Stack Engineer",
+    "organization": "Tallgrass Health Analytics",
+    "location": "Denver, CO",
+    "startDate": "2022-04-01",
+    "endDate": "2026-11-01",
+    "current": false,
+    "description": "Built a patient-scheduling web app in React and TypeScript used by 40 clinics, cutting no-shows by 18%\nDesigned GraphQL APIs on Node.js and PostgreSQL serving 2M requests a day with p95 latency under 120 ms\nAdded Playwright end-to-end tests to CI, roughly halving production regressions in two quarters\nLed WCAG 2.1 AA accessibility fixes across 60 screens and trained the team on screen-reader testing",
+    "url": null,
+    "position": 0
+   },
+   {
+    "id": 2,
+    "section": "EXPERIENCE",
+    "title": "Software Engineer",
+    "organization": "Larimer Transit Authority",
+    "location": "Denver, CO",
+    "startDate": "2019-07-01",
+    "endDate": "2022-03-01",
+    "current": false,
+    "description": "Shipped a real-time bus tracker in React with WebSockets, used by 90,000 riders a month\nMigrated the legacy PHP fare portal to Node.js and TypeScript with no downtime\nAutomated transit-schedule feed validation in Python, catching errors before they reached riders",
+    "url": null,
+    "position": 1
+   },
+   {
+    "id": 3,
+    "section": "EXPERIENCE",
+    "title": "Web Developer Intern",
+    "organization": "Pinewick Studio",
+    "location": "Boulder, CO",
+    "startDate": "2018-05-01",
+    "endDate": "2018-08-01",
+    "current": false,
+    "description": "Built accessible, responsive websites for six local nonprofits",
+    "url": null,
+    "position": 2
+   },
+   {
+    "id": 4,
+    "section": "PROJECT",
+    "title": "Trailcast",
+    "organization": null,
+    "location": null,
+    "startDate": "2024-02-01",
+    "endDate": null,
+    "current": true,
+    "description": "Progressive web app that forecasts trail conditions from weather and elevation data\nBuilt with Next.js, a Python API, and PostGIS; about 2,400 monthly users",
+    "url": "https://trailcast.example.com",
+    "position": 0
+   },
+   {
+    "id": 5,
+    "section": "PROJECT",
+    "title": "a11y-check-action",
+    "organization": null,
+    "location": null,
+    "startDate": "2023-06-01",
+    "endDate": "2023-10-01",
+    "current": false,
+    "description": "Open-source GitHub Action that runs automated accessibility checks on every pull request\nUsed by 30+ repositories; reports issues as inline review comments",
+    "url": null,
+    "position": 1
+   },
+   {
+    "id": 6,
+    "section": "EDUCATION",
+    "title": "B.S. Information Science",
+    "organization": "Rockridge State University",
+    "location": "Greeley, CO",
+    "startDate": "2015-08-01",
+    "endDate": "2019-05-01",
+    "current": false,
+    "description": "Capstone: accessibility audit tool for transit websites, built with React",
+    "url": null,
+    "position": 0
+   },
+   {
+    "id": 7,
+    "section": "CERTIFICATION",
+    "title": "Certified Professional in Accessibility Core Competencies (CPACC)",
+    "organization": "International Association of Accessibility Professionals",
+    "location": null,
+    "startDate": "2023-09-01",
+    "endDate": null,
+    "current": false,
+    "description": null,
+    "url": null,
+    "position": 0
+   },
+   {
+    "id": 8,
+    "section": "CERTIFICATION",
+    "title": "AWS Certified Cloud Practitioner",
+    "organization": "Amazon Web Services",
+    "location": null,
+    "startDate": "2024-03-01",
+    "endDate": null,
+    "current": false,
+    "description": null,
+    "url": null,
+    "position": 1
+   },
+   {
+    "id": 9,
+    "section": "VOLUNTEER",
+    "title": "Workshop Lead",
+    "organization": "Code Bridge Denver",
+    "location": "Denver, CO",
+    "startDate": "2021-01-01",
+    "endDate": null,
+    "current": true,
+    "description": "Teach a monthly JavaScript workshop for adults changing careers into tech",
+    "url": null,
+    "position": 0
+   }
+  ]
+ },
+ "linkedInPreview": {
+  "source": "linkedin",
+  "basics": {
+   "fullName": "Morgan Ellis",
+   "headline": "Full-Stack Engineer · React, TypeScript, Node.js, accessible product UI",
+   "email": "morgan.ellis@example.com",
+   "phone": "(555) 010-4417",
+   "location": "Denver, Colorado, United States",
+   "linkedinUrl": null,
+   "githubUrl": "https://github.com/morgan-ellis-example",
+   "websiteUrl": "https://morganellis.example.com",
+   "summary": "Full-stack engineer with 7 years of experience shipping React and TypeScript products on Node.js and PostgreSQL. I care about fast, accessible interfaces and well-tested APIs."
+  },
+  "skills": [
+   "TypeScript",
+   "React",
+   "Node.js",
+   "PostgreSQL",
+   "GraphQL",
+   "Next.js",
+   "Accessibility (WCAG)",
+   "Storybook",
+   "Redis",
+   "Terraform",
+   "D3.js"
+  ],
+  "entries": [
+   {
+    "section": "EXPERIENCE",
+    "title": "Full-Stack Engineer",
+    "organization": "Tallgrass Health Analytics",
+    "location": "Denver, Colorado, United States",
+    "startDate": "2022-04-01",
+    "endDate": "2026-11-01",
+    "current": false,
+    "description": "Built a patient-scheduling web app in React and TypeScript used by 40 clinics, cutting no-shows by 18%\nDesigned GraphQL APIs on Node.js and PostgreSQL serving 2M requests a day",
+    "url": null
+   },
+   {
+    "section": "EXPERIENCE",
+    "title": "Software Engineer",
+    "organization": "Larimer Transit Authority",
+    "location": "Denver, Colorado, United States",
+    "startDate": "2019-07-01",
+    "endDate": "2022-03-01",
+    "current": false,
+    "description": "Shipped a real-time bus tracker in React with WebSockets, used by 90,000 riders a month\nMigrated the legacy PHP fare portal to Node.js and TypeScript with no downtime",
+    "url": null
+   },
+   {
+    "section": "EXPERIENCE",
+    "title": "Freelance Web Developer",
+    "organization": "Self-employed",
+    "location": "Remote",
+    "startDate": "2018-09-01",
+    "endDate": "2019-06-01",
+    "current": false,
+    "description": "Built Next.js marketing sites and a Shopify storefront for four small businesses\nSet up analytics and Core Web Vitals monitoring; every site scored 95+ on Lighthouse performance",
+    "url": null
+   },
+   {
+    "section": "EXPERIENCE",
+    "title": "Web Developer Intern",
+    "organization": "Pinewick Studio",
+    "location": "Boulder, Colorado, United States",
+    "startDate": "2018-05-01",
+    "endDate": "2018-08-01",
+    "current": false,
+    "description": "Built accessible, responsive websites for six local nonprofits",
+    "url": null
+   },
+   {
+    "section": "EDUCATION",
+    "title": "B.S. Information Science",
+    "organization": "Rockridge State University",
+    "location": null,
+    "startDate": "2015-01-01",
+    "endDate": "2019-01-01",
+    "current": false,
+    "description": "Capstone: accessibility audit tool for transit websites, built with React\nWeb Development Club, Hackathon organizer",
+    "url": null
+   },
+   {
+    "section": "PROJECT",
+    "title": "Trailcast",
+    "organization": null,
+    "location": null,
+    "startDate": "2024-02-01",
+    "endDate": null,
+    "current": true,
+    "description": "Progressive web app that forecasts trail conditions from weather and elevation data\nBuilt with Next.js, a Python API, and PostGIS; about 2,400 monthly users",
+    "url": "https://trailcast.example.com"
+   },
+   {
+    "section": "PROJECT",
+    "title": "Budget Buddy CLI",
+    "organization": null,
+    "location": null,
+    "startDate": "2025-08-01",
+    "endDate": "2025-10-01",
+    "current": false,
+    "description": "Command-line tool in TypeScript that categorizes bank CSV exports and charts monthly spending",
+    "url": null
+   },
+   {
+    "section": "CERTIFICATION",
+    "title": "Certified Professional in Accessibility Core Competencies (CPACC)",
+    "organization": "International Association of Accessibility Professionals",
+    "location": null,
+    "startDate": "2023-09-01",
+    "endDate": null,
+    "current": false,
+    "description": null,
+    "url": null
+   },
+   {
+    "section": "CERTIFICATION",
+    "title": "Meta Front-End Developer Professional Certificate",
+    "organization": "Coursera",
+    "location": null,
+    "startDate": "2025-06-01",
+    "endDate": null,
+    "current": false,
+    "description": null,
+    "url": "https://coursera.example.org/verify/MFE-4417"
+   },
+   {
+    "section": "VOLUNTEER",
+    "title": "Workshop Lead",
+    "organization": "Code Bridge Denver",
+    "location": null,
+    "startDate": "2021-01-01",
+    "endDate": null,
+    "current": true,
+    "description": "Cause: Education\nTeach a monthly JavaScript workshop for adults changing careers into tech",
+    "url": null
+   },
+   {
+    "section": "VOLUNTEER",
+    "title": "Website Volunteer",
+    "organization": "Front Range Search and Rescue",
+    "location": null,
+    "startDate": "2024-03-01",
+    "endDate": null,
+    "current": true,
+    "description": "Cause: Disaster and Humanitarian Relief\nRebuilt the team's volunteer sign-up site and keep its incident map up to date",
+    "url": null
+   }
+  ],
+  "warnings": []
+ }
+}

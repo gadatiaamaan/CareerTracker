@@ -2,10 +2,13 @@
  * Shared HTTP helper for every API module.
  *
  * By default the app calls `/api` on its own origin: the Vite dev server proxies it to the backend, and in a
- * hosted deployment the backend serves the frontend itself, or Netlify passes `/api` on to it (netlify.toml). Set VITE_API_BASE_URL (e.g. in frontend/.env.local)
+ * hosted deployment the backend serves the frontend itself. Set VITE_API_BASE_URL (e.g. in frontend/.env.local)
  * only when the API lives on a different origin.
  */
 export const API_BASE_URL: string = import.meta.env.VITE_API_BASE_URL ?? '/api';
+
+/** The public demo answers API calls in the browser (src/demo). False in every other build. */
+export const BROWSER_DEMO = import.meta.env.VITE_DEMO === 'true';
 
 /** Fired when the API answers 401, so the app can show the sign-in page. */
 export const UNAUTHORIZED_EVENT = 'mycareertrack:unauthorized';
@@ -41,11 +44,18 @@ interface RequestOptions {
   errorMessage: string;
 }
 
-async function send(path: string, { method = 'GET', query, body, errorMessage }: RequestOptions): Promise<Response> {
+async function sendToDemo(path: string, { method = 'GET', query, body }: RequestOptions): Promise<Response> {
+  const { handleDemoRequest } = await import('@/demo');
+  const copy = body instanceof FormData ? body : body && JSON.parse(JSON.stringify(body));
+  return handleDemoRequest({ method, path, query: new URL(apiUrl(path, query)).searchParams, body: copy });
+}
+
+async function send(path: string, options: RequestOptions): Promise<Response> {
+  const { method = 'GET', query, body, errorMessage } = options;
   const isForm = body instanceof FormData;
   let res: Response;
   try {
-    res = await fetch(apiUrl(path, query), {
+    res = BROWSER_DEMO ? await sendToDemo(path, options) : await fetch(apiUrl(path, query), {
       method,
       credentials: 'include',
       headers: body !== undefined && !isForm ? { 'Content-Type': 'application/json' } : undefined,
@@ -60,7 +70,7 @@ async function send(path: string, { method = 'GET', query, body, errorMessage }:
       window.dispatchEvent(new Event(UNAUTHORIZED_EVENT));
     }
     const data = (await res.json().catch(() => null)) as { message?: string } | null;
-    // A proxy in front of the API (such as Netlify's, which waits 26 seconds) answers without a JSON message.
+    // A proxy in front of the API answers without a JSON message.
     const timedOut = res.status === 502 || res.status === 504;
     throw new ApiError(res.status, data?.message || (timedOut
       ? 'The server took too long to answer. Wait a moment, then refresh to see whether it finished.'

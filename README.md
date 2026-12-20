@@ -18,6 +18,7 @@ It's a full-stack application: a React + TypeScript frontend, a Spring Boot REST
 | | |
 |---|---|
 | **The short version** | [Overview](docs/OVERVIEW.md): what it does and how it's built, in two minutes |
+| **Try it now** | [Live demo](https://mycareertrack.netlify.app): sample data, in your browser, nothing to install |
 | **Use it yourself** | [Setup Guide](docs/SETUP.md): run it with one Docker command, or host it on Render |
 | **Learn the app** | [User Guide](docs/USER_GUIDE.md): every screen, with screenshots |
 | **Try every feature** | [Testing walkthrough](TESTING.md) using the built-in sample data |
@@ -370,9 +371,9 @@ Good to know before relying on it:
 - **Sleeping also signs you out,** because sessions are kept in the server's memory.
 - The app reads Render's `DATABASE_URL` directly, and `JAVA_TOOL_OPTIONS` keeps the JVM within the free plan's 512 MB.
 
-### Netlify frontend (optional)
+### Browser demo on Netlify
 
-[`netlify.toml`](netlify.toml) builds the React app on Netlify and passes `/api` to the Render service, which still runs the server and the database. `CORS_ALLOWED_ORIGIN` on the server must be the Netlify address. See [Use a Netlify address](docs/SETUP.md#use-a-netlify-address).
+[`netlify.toml`](netlify.toml) publishes the [live demo](https://mycareertrack.netlify.app): the same React app, built with `VITE_DEMO=true`, with a stand-in for the API that runs in the visitor's browser ([`frontend/src/demo`](frontend/src/demo)). It opens instantly and needs no server. The stand-in follows the same status, follow-up, and dashboard rules as the Java services; AI features are off, and changes last until the tab is closed. Run its tests with `cd frontend && bun run test`.
 
 ---
 

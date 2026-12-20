@@ -1,3 +1,4 @@
+import { BROWSER_DEMO } from '@/api/client';
 import { useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import type { DataSummary } from '@/api/app';
@@ -38,14 +39,16 @@ export default function Settings() {
 
       {publicDemo && (
         <div className="mb-6 rounded-[12px] border border-[#d8dafd] bg-[#eef0ff] px-4 py-3 text-[13.5px] text-[#3730a3]">
-          This is a public demo. Anyone can see and change this data, and it resets to the sample data on a schedule.
+          {BROWSER_DEMO
+            ? 'This is a demo. Your changes stay in this browser tab, and closing it brings the sample data back.'
+            : 'This is a public demo. Anyone can see and change this data, and it resets to the sample data on a schedule.'}
         </div>
       )}
 
       <div className="flex flex-col gap-5">
         {/* Your data */}
         <Card>
-          <CardHead title="Your data" subtitle="Everything is stored in this app's own database." />
+          <CardHead title="Your data" subtitle={BROWSER_DEMO ? 'In this demo, everything is stored in your browser tab.' : "Everything is stored in this app's own database."} />
           <div className="grid grid-cols-5 gap-3 px-[22px] pb-5">
             <Count label="Jobs" value={data?.jobs} />
             <Count label="Companies" value={data?.companies} />

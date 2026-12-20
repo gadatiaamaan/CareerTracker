@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { BROWSER_DEMO } from '@/api/client';
 import { LoadSampleButton, RemoveSampleModal } from '@/components/SampleDataActions';
 import { useAppInfo } from '@/hooks/useAppInfo';
 import { secondaryButtonCls } from '@/lib/formStyles';
@@ -33,6 +34,20 @@ export function DataBanner({ onDataChanged, onError }: { onDataChanged: () => vo
           <Link to="/profile" className={secondaryButtonCls}>Set up your profile</Link>
           <LoadSampleButton onLoaded={changed} onError={onError} />
         </div>
+      </section>
+    );
+  }
+
+  if (BROWSER_DEMO) {
+    return (
+      <section className="mb-7 flex items-center justify-between gap-4 rounded-[12px] border border-[#d8dafd] bg-[#eef0ff] px-4 py-3 text-[13.5px] text-[#3730a3]">
+        <p className="m-0">
+          This is a live demo with sample data, so feel free to change anything. It runs entirely in your browser; the full
+          app uses a Java Spring Boot API and PostgreSQL.
+        </p>
+        <a href="https://github.com/gadatiaamaan/MyCareerTrack" target="_blank" rel="noreferrer" className="shrink-0 text-[13px] font-medium text-[#3730a3] hover:underline">
+          View the code
+        </a>
       </section>
     );
   }
